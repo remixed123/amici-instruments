@@ -101,8 +101,9 @@
         <li class="subsection"><a href="#mono-model">8.2 MONO</a></li>
         <li class="subsection"><a href="#poly-model">8.3 POLY</a></li>
         <li class="subsection"><a href="#prog-model">8.4 Progressions</a></li>
-        <li class="subsection"><a href="#harmonic-rhythm">8.5 Harmonic Rhythm</a></li>
-        <li class="subsection"><a href="#worked-example">8.6 A Worked Example</a></li>
+        <li class="subsection"><a href="#prog-algo-model">8.5 PROG ALGO</a></li>
+        <li class="subsection"><a href="#harmonic-rhythm">8.6 Harmonic Rhythm</a></li>
+        <li class="subsection"><a href="#worked-example">8.7 A Worked Example</a></li>
         <li><a href="#modulate">9. MODULATE Tab</a></li>
         <li class="subsection"><a href="#lfo-grid">9.1 The LFO Grid</a></li>
         <li class="subsection"><a href="#lfo-card">9.2 Card Controls</a></li>
@@ -187,7 +188,7 @@
 
         <h3>The algorithmic sequencer</h3>
         <p>Dario's built-in sequencer is <strong>not a piano roll</strong>. You choose a rhythm generator and a pitch generator and steer them — Euclidean patterns, probability, random walks, Turing-machine melodies, acid lines, and a generative drum map that drives kick, snare and hat from one X/Y position.</p>
-        <p>On top of that sits a <strong>progression engine</strong>. Written in scale degrees rather than fixed notes, a progression moves the harmony through a chord sequence — turning a polyphonic track into a real chord progression and re-rooting a monophonic one to follow the changes. Nine curated genre banks ship, plus a generator that builds an endless supply of coherent progressions.</p>
+        <p>On top of that sits a <strong>progression engine</strong>. Written in scale degrees rather than fixed notes, a progression moves the harmony through a chord sequence — turning a polyphonic track into a real chord progression and making a monophonic line follow the changes. Nine curated genre banks ship, plus a generator that builds an endless supply of coherent progressions. <strong>PROG ALGO</strong> then sets <em>how</em> each track follows the chords: it can transpose the whole line, re-harmonise every note onto the chord, pin just the downbeats, or glide from chord to chord with smooth voice-leading. Each track picks its own, so one progression can be heard four different ways at once.</p>
         <p>Everything is snapped to one <strong>global Scale and Key</strong>, so all four tracks stay in tune with each other no matter how you set them — and a not-sure-where-to-start finder will suggest a scale and key from a genre or a feeling.</p>
 
         <h3>Built for playing live</h3>
@@ -614,7 +615,7 @@
           <strong>NOTE is how you match a third-party drum plug-in.</strong> Dario's own <a href="#drum-kit">Drum Kit</a> follows the General MIDI map, so the defaults line up with no work. A sampler or drum machine with its own layout won't — point each sound's NOTE at the pad you want and the lane plays it, with nothing to re-program inside the plug-in.
         </div>
         <div class="callout note">
-          <strong>Channel 1 is the safe default.</strong> Most plug-ins listen on channel 1, or on every channel — so a lane moved to another channel can go silent on a plug-in that only listens to one. Change it when you're driving a multitimbral plug-in from several voices, or when the voice's instrument is <a href="#midi-out">MIDI Out</a> on <em>Pass-through</em>: then this is the channel your external gear receives on.
+          <strong>Channel 1 is the safe default.</strong> Most plug-ins listen on channel 1, or on every channel — so a lane moved to another channel can go silent on a plug-in that only listens to one. Three reasons to change it: you're driving a <strong>multitimbral</strong> plug-in from several voices; the instrument expects the General MIDI <strong>percussion channel 10</strong>, which plenty of drum plug-ins, samplers and hardware drum machines listen on by default; or the voice's instrument is <a href="#midi-out">MIDI Out</a> on <em>Pass-through</em>, where this becomes the channel your external gear receives on.
         </div>
 
         <h4>Sliders (STEPS)</h4>
@@ -636,7 +637,7 @@
         <p>Sets each step's note (or, in POLY, the chord root). Every generator writes into a per-step pitch line you can view and hand-edit with the <strong>PITCH</strong> editor, and every note is snapped to the global Scale and Key.</p>
         <div class="img-slot" id="img-16">
           <div class="img-slot-top"><span class="img-slot-num">IMAGE 16</span><span class="img-slot-pri p-ess">Essential</span><code>images/dario-notes-page.png</code></div>
-          <p><strong>Shoot:</strong> A MONO lane's NOTES page with the PITCH editor showing a real melodic line — cells at varying heights, each showing its semitone offset and in-key note name, a few cells dimmed where the step is off. Put the lane on TURING or WALK so the line looks generated rather than drawn. Include the buttons row (ARP, CHORD, PROG, INV, OCTAVE, TIE, GATE) and the DICE button.</p>
+          <p><strong>Shoot:</strong> A MONO lane's NOTES page with the PITCH editor showing a real melodic line — cells at varying heights, each showing its semitone offset and in-key note name, a few cells dimmed where the step is off. Put the lane on TURING or WALK so the line looks generated rather than drawn. Include the buttons row (PROG, PROG ALGO, ARP, CHORD, INV, OCTAVE, TIE, GATE), with a progression on so PROG ALGO shows, and the DICE button.</p>
           <p><strong>Caption:</strong> The NOTES page: a per-step pitch line, with each cell showing its offset and the in-key note it lands on.</p>
         </div>
         <table class="param-table">
@@ -679,7 +680,8 @@
         <ul>
           <li><strong>ARP</strong> — an <strong>arpeggiator overlay</strong> that layers on top of whatever note source is chosen; it does <em>not</em> replace it. <span class="ui">OFF · UP · DOWN · UP-DN · DN-UP · RANDOM</span>. When on, the note source becomes the arp's <strong>moving root</strong> and the CHORD's tones are cycled across the steps — so you can arpeggiate a MANUAL line, a WALK or a TURING line. In MONO it's a classic single-note arpeggio; in POLY it voices each arp note as a chord. Its slider is <strong>OCTS</strong> (1–4).</li>
           <li><strong>CHORD</strong> — shown when the lane is POLY <em>or</em> ARP is on. The chord shape built on each root: the <strong>diatonic</strong> voicings <span class="ui">DIA</span> (triad), <span class="ui">DIA7</span> (seventh) and <span class="ui">DIA9</span> (ninth), which are always in key with the quality following the scale; plus the fixed "planing" shapes <span class="ui">MAJ · MIN · MAJ7 · MIN7 · DOM7 · SUS2 · SUS4 · 5TH</span>.</li>
-          <li><strong>PROG</strong> — a <strong>harmonic-progression overlay</strong> that moves the root through a chord sequence, <strong>one chord per loop</strong>. In POLY it becomes a chord progression; in MONO the melodic line keeps its shape but is <strong>re-rooted</strong> to each chord. See below.</li>
+          <li><strong>PROG</strong> — a <strong>harmonic-progression overlay</strong> that moves the harmony through a chord sequence, <strong>one chord per loop</strong>. In POLY it becomes a chord progression; in MONO the melodic line follows each chord in turn. See below.</li>
+          <li><strong>PROG ALGO</strong> — <em>how</em> the progression is applied to your line: <span class="ui">TRANSPOSE · REHARM · GUIDE · SMOOTH</span>. It appears next to PROG only while a progression is on, and lights when it's set to anything but TRANSPOSE. See <a href="#prog-algo">PROG ALGO</a> below.</li>
           <li><strong>INV</strong> — POLY chord inversion: <span class="ui">ROOT · 1ST · 2ND · 3RD</span>, lifting the lowest chord tones an octave. Same notes, different voicing and bass note — handy for smoother voice-leading through a progression. Disabled on a MONO lane.</li>
           <li><strong>OCTAVE</strong> — shifts the whole lane by <span class="ui">−4</span>…<span class="ui">+4</span> octaves.</li>
           <li><strong>TIE</strong> — a per-step editor: mark a step to tie into the next note. See <a href="#tie">7.5</a>.</li>
@@ -704,6 +706,33 @@
         </div>
         <div class="callout note">
           <strong>Who owns the slider row.</strong> On NOTES, both the note ALGO and PROG can fill the bottom slider row, but only one shows at a time: whichever you last tapped. Tap <span class="ui">ALGO</span> to reclaim the row for the generator's sliders, or <span class="ui">PROG</span> for the progression's. A small tag at the left of the row names whose sliders you're looking at.
+        </div>
+
+        <h4 id="prog-algo">PROG ALGO — how the progression is applied</h4>
+        <p>PROG chooses <em>which</em> chords. PROG ALGO chooses <em>how your line follows them</em>. Open it next to PROG and pick from the palette; each cell carries a one-line subtitle so you can choose without leaving the tab.</p>
+        <table class="param-table">
+          <thead>
+            <tr><th>Algorithm</th><th>Subtitle</th><th>What it does</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>TRANSPOSE</strong></td><td><span class="ui">SHIFT BY ROOT</span></td><td>Shifts the whole line by each chord's root, then re-snaps it to the scale. The line keeps its exact shape and moves up and down with the changes. The default, and the classic behaviour — most musical when the progression's roots are well spread.</td></tr>
+            <tr><td><strong>REHARM</strong></td><td><span class="ui">SNAP TO CHORD</span></td><td>Keeps the line in a <strong>stable register</strong> and snaps <strong>every</strong> note to the nearest tone of the current chord, so the line fully spells each chord.</td></tr>
+            <tr><td><strong>GUIDE</strong></td><td><span class="ui">BEATS TO CHORD</span></td><td>The middle ground. Snaps only the <strong>downbeats</strong> — steps 1 · 5 · 9 · 13 — to the chord and leaves the notes in between as your original melody. The strong beats carry the harmony while the tune stays recognisable.</td></tr>
+            <tr><td><strong>SMOOTH</strong></td><td><span class="ui">CONNECT CHORDS</span></td><td>Like REHARM, but each bar is moved by whole octaves to sit as close as possible to the bar before it, so the chords <strong>glide</strong> into each other instead of jumping register — connected voice-leading.</td></tr>
+          </tbody>
+        </table>
+        <p><strong>When it matters most.</strong> Some progressions put roots close together on alternating bars. HOUSE's <span class="ui">I–vi–ii–V</span> is the classic case: bars 1 and 3 (I and ii) sit a step apart, and so do bars 2 and 4 (vi and V). TRANSPOSE moves your line by almost the same amount on each pair, so four chords can <em>sound</em> like a two-bar loop. REHARM, GUIDE and SMOOTH fix it, because chords a step apart share no tones — in C major, I is C·E·G and ii is D·F·A — so neighbouring bars come out distinct.</p>
+        <ul>
+          <li>All four work in <strong>MONO and POLY</strong>, and the choice is saved per voice. Older Grooveboxes load on TRANSPOSE, so they sound exactly as they did.</li>
+          <li>Changing it by hand takes effect immediately and <strong>restarts the progression at its first chord</strong>, so you hear the new character from the top.</li>
+          <li>The chord tones that REHARM, GUIDE and SMOOTH snap to follow the <strong>CHORD</strong> voicing — a DIA triad, DIA7 or DIA9 — so DIA7 gives the line a seventh to land on as well.</li>
+          <li>PROG ALGO is also an <strong>LFO destination</strong>. Driven by an LFO it changes <em>without</em> restarting the progression, so a slow, SYNC'd LFO can sweep the line through all four over a loop. See <a href="#modulating-seq">7.7</a>.</li>
+        </ul>
+        <div class="callout tip">
+          <strong>Start with TRANSPOSE, then reach for GUIDE.</strong> If a progression sounds like it's going round in two bars instead of four, GUIDE is usually the fix that keeps your melody. Use REHARM when you want the line to spell out the chords, and SMOOTH for moving lines that should flow rather than leap.
+        </div>
+        <div class="callout note">
+          <strong>Block-chord pads: stay on TRANSPOSE.</strong> On a POLY lane, REHARM, GUIDE and SMOOTH snap each step's chord root to the nearest tone of the progression chord, and CHORD stacks on that. A flat line (every step on the root) can then land on the chord's 3rd or 5th rather than its root, so you hear a different chord from the one the progression names. TRANSPOSE always builds on the progression's root.
         </div>
 
         <h4>PITCH editor and DICE</h4>
@@ -780,7 +809,15 @@
           <li><strong>GATE</strong> — note length. Sweep it for breathing, gating rhythms.</li>
           <li><strong>CHANCE</strong> (PROB) — the per-step fire probability. It already re-rolls every bar, so modulating it live keeps the variation flowing.</li>
         </ul>
-        <p>For a strictly in-time feel on those two, run the LFO in <strong>SYNC</strong> mode. Manual moves are always immediate: drag a generator slider or tap steps on the grid and you hear it straight away.</p>
+        <p>On a MONO or POLY lane, an LFO can also reach the <strong>pitch and harmony movers</strong>. These change how the notes are voiced rather than rebuilding the pattern, so they're immediate too:</p>
+        <ul>
+          <li><strong>Octave</strong> and <strong>Arp Mode</strong> — always offered on a pitched lane.</li>
+          <li><strong>Prog Algo</strong> — while a progression is on. Sweeps TRANSPOSE → REHARM → GUIDE → SMOOTH and keeps the progression flowing rather than restarting it.</li>
+          <li><strong>Arp Octaves</strong> — once ARP is on.</li>
+          <li><strong>Inversion</strong> — POLY only; rolls the chord voicing.</li>
+        </ul>
+        <p>The stepped ones — Prog Algo, Arp Mode, Inversion, Octave — divide the LFO's range into equal slices, one per setting. These movers are LFO-only; PERFORM sliders don't offer them.</p>
+        <p>For a strictly in-time feel on GATE and CHANCE, or on any mover, run the LFO in <strong>SYNC</strong> mode. Manual moves are always immediate: drag a generator slider or tap steps on the grid and you hear it straight away.</p>
         <div class="callout tip">
           <strong>A slow LFO on notes-EUCLID ROTATE</strong> is a lovely way to let a Euclidean pool drift through the scale, bar by bar — the phrase keeps its shape and density while the actual notes move underneath it.
         </div>
@@ -799,11 +836,12 @@
           </thead>
           <tbody>
             <tr><td><strong>When?</strong></td><td>STEPS page</td><td>Which steps fire, and how they play — rhythm and groove.</td></tr>
-            <tr><td><strong>What pitch?</strong></td><td>NOTES page</td><td>Which note each firing step plays, and how it moves over time.</td></tr>
+            <tr><td><strong>What pitch?</strong></td><td>NOTES page</td><td>Which note each firing step plays, and how it moves over time — the progression (PROG) and how the line follows it (PROG ALGO).</td></tr>
             <tr><td><strong>How is it voiced?</strong></td><td>MONO / POLY</td><td>A single note, or a chord — plus its inversion.</td></tr>
           </tbody>
         </table>
         <p>Then everything is forced into the <strong>global Scale and Key</strong> before it sounds. That's the safety net: nothing is ever out of key.</p>
+        <p>That is what makes Dario's sequencer different from a piano roll. You never place notes on chords by hand. Instead you set a few independent layers — a rhythm, a pitch generator, a progression, a way of following it, a voicing — and Dario combines them, step by step, into music that stays in key and follows the changes. Change any one layer and the others carry on, so a single move gives you a new variation that still fits.</p>
         <div class="callout note">
           <strong>Theory note.</strong> This is the classic separation of rhythm, melody and harmony into orthogonal layers. Because pitch is always quantised to a single global diatonic collection, the harmonic field is fixed and consonant by construction; musical interest then comes from rhythm, register, density and harmonic motion rather than from chromatic pitch choice.
         </div>
@@ -823,17 +861,24 @@
         <p>On a MONO lane, each firing step plays exactly one note. The pipeline for a single step:</p>
         <ol>
           <li><strong>The note ALGO picks a pitch offset</strong> for this step — the value you drew in MANUAL, or a generated offset in semitones from the base note.</li>
-          <li><strong>PROG shifts it</strong>, if a progression is on: the current chord's root (a scale degree) is added, so the whole line is re-rooted to that chord for this bar.</li>
-          <li><strong>ARP overlays</strong>, if ARP is on: the CHORD's tones are cycled across the steps on top of the moving root, giving a classic arpeggio.</li>
+          <li><strong>PROG applies the current chord</strong>, if a progression is on, in the way <strong>PROG ALGO</strong> says:
+            <ul>
+              <li><strong>TRANSPOSE</strong> adds the chord's root (a scale degree), so the whole line is re-rooted to that chord for this bar.</li>
+              <li><strong>REHARM</strong> leaves the line where it is and moves every note to the nearest tone of the chord.</li>
+              <li><strong>GUIDE</strong> does the same on the downbeats only — steps 1, 5, 9 and 13 — and leaves the notes in between alone.</li>
+              <li><strong>SMOOTH</strong> works like REHARM, then moves the whole bar by octaves to sit closest to the previous bar.</li>
+            </ul>
+          </li>
+          <li><strong>ARP overlays</strong>, if ARP is on: the CHORD's tones are cycled across the steps on top of the line from stage 2, giving a classic arpeggio.</li>
           <li><strong>Snap to the global Scale and Key</strong> — and that's the note that plays.</li>
         </ol>
         <p>GATE, velocity, TIE and RATCHET then shape how long it lasts, how hard it hits, and how it joins the next note.</p>
-        <p>So on a MONO lane a progression <strong>re-roots your melody</strong>: the shape of the line stays the same, but each bar it's transposed to sit on the next chord's root — a moving bassline or a lead that follows the changes.</p>
+        <p>So on a MONO lane a progression makes your melody <strong>follow the changes</strong>. On TRANSPOSE the shape of the line stays the same and moves to each new root — a moving bassline, or a lead that tracks the changes. On the other three the line stays in one register and its notes bend onto each chord instead.</p>
 
         <h3 id="poly-model">8.3 POLY — A Chord per Step</h3>
         <p>On a POLY lane, each firing step plays a chord: a root note plus the notes stacked on top by the CHORD setting.</p>
-        <p>Steps 1–3 are identical to MONO — they produce the chord's <strong>root</strong> for this step. Then:</p>
-        <ol start="4">
+        <p>Steps 1–4 are identical to MONO — they produce the chord's <strong>root</strong> for this step, already snapped into key. Then:</p>
+        <ol start="5">
           <li><strong>CHORD builds the stack</strong> on that root.
             <ul>
               <li><strong>Diatonic</strong> (DIA / DIA7 / DIA9) stacks notes <em>by scale degree</em> — root, 3rd, 5th and so on — so the chord <strong>quality</strong> (major, minor, diminished) is chosen automatically to fit the key. Always in key.</li>
@@ -843,6 +888,7 @@
           <li><strong>INV applies the inversion</strong> — lifting the lowest tones an octave for the same chord with a different bass note, and smoother voice-leading.</li>
         </ol>
         <p>The key thing: with the diatonic shapes, Dario chooses each chord's quality for you from the scale. On the second degree of a major scale it builds a <strong>minor</strong> chord, on the fifth a <strong>major</strong> chord — exactly what a musician would do by hand.</p>
+        <p>With PROG ALGO on TRANSPOSE, each step's chord root is the progression chord's root moved by your line, so the stabs follow the progression directly. On REHARM, GUIDE or SMOOTH, a step's root is pulled onto one of the progression chord's tones — its root, 3rd or 5th — and CHORD stacks on <em>that</em>. The voicing's bass then moves with your line inside each chord, which is often a more interesting comping part than root-position stabs.</p>
         <div class="callout note">
           <strong>Theory note.</strong> DIA stacks scale degrees (0·2·4) so the triad quality is derived from the scale rather than imposed — true diatonic triads, sevenths and ninths (DIA7 = 0·2·4·6; DIA9 = 0·2·6·8, i.e. root·3rd·7th·9th with the 5th omitted). The fixed shapes are <em>planing</em> — parallel voicings of a constant interval set — and are intentionally allowed to leave the key. When a progression is active only the diatonic shapes are offered, guaranteeing functional, in-key harmony.
         </div>
@@ -852,7 +898,8 @@
         <ul>
           <li>A progression is written in <strong>scale degrees</strong> (roman numerals), not fixed notes. Degree 0 is the tonic — "home" — degree 4 is the fifth, and so on. Because it's stored as degrees, <strong>the same progression works in any Key and any Scale</strong>: change the global Key and the whole progression transposes with it, still correct.</li>
           <li>It advances <strong>one chord per loop of the lane</strong>.</li>
-          <li>In <strong>POLY</strong> it's a chord progression, each chord voiced diatonically. In <strong>MONO</strong> it re-roots the melody to each chord in turn.</li>
+          <li>In <strong>POLY</strong> it's a chord progression, each chord voiced diatonically. In <strong>MONO</strong> the melody follows each chord in turn.</li>
+          <li><strong>PROG ALGO</strong> decides <em>how</em> the line follows each chord — see <a href="#prog-algo-model">8.5</a>.</li>
         </ul>
         <table class="param-table">
           <thead>
@@ -860,9 +907,9 @@
           </thead>
           <tbody>
             <tr><td><strong>What plays</strong></td><td>One note per step</td><td>A chord per step</td></tr>
-            <tr><td><strong>What PROG does</strong></td><td>Transposes (re-roots) the melodic line each bar</td><td>Changes the chord each bar</td></tr>
+            <tr><td><strong>What PROG does</strong></td><td>Moves the melodic line onto each bar's chord — transposed, or snapped to its tones, per PROG ALGO</td><td>Changes the chord each bar</td></tr>
             <tr><td><strong>Typical use</strong></td><td>Basslines, moving leads that follow the changes</td><td>Pads, chord stabs, comping</td></tr>
-            <tr><td><strong>CHORD setting</strong></td><td>Only matters if ARP is on</td><td>Picks the diatonic voicing (DIA / DIA7 / DIA9)</td></tr>
+            <tr><td><strong>CHORD setting</strong></td><td>Sets the tones ARP cycles, and the tones REHARM / GUIDE / SMOOTH snap to</td><td>Picks the diatonic voicing (DIA / DIA7 / DIA9)</td></tr>
           </tbody>
         </table>
         <div class="callout note">
@@ -872,7 +919,26 @@
           <strong>Theory note — reduced scales.</strong> Progression degrees are resolved against the scale's seven-note harmonic parent: Major Pentatonic borrows Major, Minor Pentatonic and Blues borrow Natural Minor. This keeps "ii–V–I" meaning the <em>functional</em> ii, V and I even on a five- or six-note scale; the resulting chord tones are then snapped back into the actual scale. Without it, degree numbers would index the wrong notes.
         </div>
 
-        <h3 id="harmonic-rhythm">8.5 Harmonic Rhythm &amp; Layering</h3>
+        <h3 id="prog-algo-model">8.5 PROG ALGO — Four Ways to Follow the Changes</h3>
+        <p>A progression says <em>which</em> chord is sounding. It doesn't say what your line should do about it, and there's more than one good answer. A bass player might move the whole riff up to each new root. A keyboard player might keep their hand in place and shift each finger to the nearest chord note. A singer might land on the chord at the start of each beat and improvise in between. PROG ALGO gives you all of these, per voice:</p>
+        <table class="param-table">
+          <thead>
+            <tr><th>Algorithm</th><th>What happens to your line each bar</th><th>Sounds like</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>TRANSPOSE</strong></td><td>The whole line moves by the chord's root, keeping its exact shape, then snaps back into the scale.</td><td>A riff or bassline played in each new position</td></tr>
+            <tr><td><strong>REHARM</strong></td><td>The line stays in its register. Every note moves to the nearest tone of the current chord.</td><td>A line that spells out each chord — arpeggio-like, clearly harmonic</td></tr>
+            <tr><td><strong>GUIDE</strong></td><td>The line stays in its register. Only the downbeats (steps 1 · 5 · 9 · 13) move to the chord; the rest is your melody, untouched.</td><td>Your tune, anchored to the harmony on every beat</td></tr>
+            <tr><td><strong>SMOOTH</strong></td><td>As REHARM, then the whole bar shifts by octaves to sit closest to the bar before it.</td><td>A line that flows from chord to chord, with no register jumps</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Why there's more than one.</strong> TRANSPOSE is simple and strong when the roots are well spread, like a <span class="ui">i–VI–VII</span>. But when roots sit a step apart, it moves the line by nearly the same amount on neighbouring chords, and the progression's identity blurs — four chords can sound like two. The other three listen to the <em>chord's tones</em> rather than its root. Triads a step apart share no tones (C·E·G against D·F·A), so neighbouring bars stay distinct even when their roots are close.</p>
+        <div class="callout note">
+          <strong>Theory note.</strong> TRANSPOSE is <em>real transposition</em> of the motif by the chord's root, followed by diatonic re-quantisation. REHARM is <em>chord-tone quantisation</em>: each note is replaced by the nearest chord tone across octaves, so contour is preserved while the pitch content becomes the chord. GUIDE applies that quantisation only to the metrically strong positions, the classic <em>guide-tone</em> approach — harmony on the beat, passing and neighbour notes between. SMOOTH adds <em>voice-leading</em>: it picks the octave transposition of each bar that minimises the change in mean register from the previous bar, so motion between chords is as small as possible. The chord tones come from the CHORD voicing — DIA (1·3·5), DIA7 (1·3·5·7) or DIA9 (1·3·7·9) — resolved through the scale's harmonic parent like everything else in a progression.
+        </div>
+        <p>Every algorithm finishes with the same scale snap as everything else, so nothing leaves the key. And because the choice is <strong>per voice</strong>, the layers can each follow the same progression differently — which is where 8.6 comes in.</p>
+
+        <h3 id="harmonic-rhythm">8.6 Harmonic Rhythm &amp; Layering</h3>
         <p>A progression advances once per loop of the lane — and <strong>how long a loop is</strong> depends on STEPS-page settings:</p>
         <ul>
           <li><strong>LENGTH</strong> — a shorter lane means a shorter loop, so the progression <strong>changes chord more often</strong>.</li>
@@ -884,29 +950,48 @@
           <li>Give a pad a 16-step ×1 loop and a bass an 8-step ×1 loop on the same progression, and the bass moves through the changes <strong>twice</strong> for every once of the pad — locked together but interlocking rhythmically.</li>
           <li>Give two voices <strong>different LENGTHs</strong> — say 16 and 12 — and their loops drift in and out of phase over time, endlessly recombining, but never dissonantly, because both are in the same key.</li>
           <li>Keep everything else the same and change one voice's rhythm — EUCLID pulses, PROB density, a different PLAY DIR — and you get a variation on the same harmony: a counter-melody that's guaranteed to fit.</li>
+          <li>Keep the rhythm <em>and</em> the progression the same and change one voice's <strong>PROG ALGO</strong>. A bass on TRANSPOSE walks its riff through the roots, a lead on GUIDE keeps its tune and lands on the chord each beat, and a moving POLY comp on SMOOTH glides between voicings — three different responses to one set of changes.</li>
         </ul>
+        <p>So a melodic voice in Dario is built from <strong>stacked, independent layers</strong>, and each one is a separate place to make a variation:</p>
+        <table class="param-table">
+          <thead>
+            <tr><th>Layer</th><th>Set on</th><th>Change it and you change…</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Palette</strong></td><td>Scale + Key (master strip, global)</td><td>The notes every voice may use</td></tr>
+            <tr><td><strong>Rhythm</strong></td><td>STEPS: generator, LENGTH, DIV/MULT, PLAY DIR, GROOVE</td><td>When notes fire — and how fast the chords change</td></tr>
+            <tr><td><strong>Line</strong></td><td>NOTES: ALGO</td><td>The melodic shape</td></tr>
+            <tr><td><strong>Harmony</strong></td><td>NOTES: PROG</td><td>Which chords the part moves through</td></tr>
+            <tr><td><strong>Response</strong></td><td>NOTES: PROG ALGO</td><td>How the line follows those chords</td></tr>
+            <tr><td><strong>Colour</strong></td><td>NOTES: ARP, CHORD, INV, OCTAVE</td><td>Arpeggiation, chord voicing and register</td></tr>
+            <tr><td><strong>Articulation</strong></td><td>GATE, velocity, TIE, RATCHET</td><td>How each note is played</td></tr>
+          </tbody>
+        </table>
+        <p>Any layer can change while the others hold, and the shared palette means every combination stays consonant. Put a slow LFO on one layer — notes-EUCLID ROTATE, TURING CHANGE, or Prog Algo itself — and a part keeps evolving over a loop without ever drifting out of key or off the changes.</p>
         <div class="callout note">
           <strong>Why this works.</strong> Sharing one global Scale and Key fixes the harmonic field, so any combination of notes drawn from it is consonant. Varying only the rhythm over that shared field is exactly how counterpoint, arrangement and layering work — independent rhythmic lines built from the same pitch collection are <em>designed</em> to combine. Different LENGTH and DIV values create polymeter and phasing, a staple of techno, house and minimalist music. The consonance is guaranteed by the shared scale; the interest comes from the differing rhythms and loop lengths.
         </div>
 
         <h4>Independent by default</h4>
         <p>Each voice runs and advances its <em>own</em> progression on its <em>own</em> loop. So two voices with different progressions are two independent — but always in-key — harmonies layered together: lush and consonant, but not spelling one shared chord at the same time. In electronic music that's often exactly what you want, like a static vamp under an evolving pad.</p>
-        <p><strong>To lock voices to the same changes</strong> — pads, bassline and lead all following one progression — give each voice the <strong>same progression</strong> (same style and PRESET, or the same GEN VAR / LEN / COLOR) <em>and</em> the <strong>same LENGTH and DIV/MULT</strong> so their loops line up bar for bar. Keep the POLY voice's CHORD on DIA for correct in-key chord qualities.</p>
+        <p><strong>To lock voices to the same changes</strong> — pads, bassline and lead all following one progression — give each voice the <strong>same progression</strong> (same style and PRESET, or the same GEN VAR / LEN / COLOR) <em>and</em> the <strong>same LENGTH and DIV/MULT</strong> so their loops line up bar for bar. Keep the POLY voice's CHORD on DIA for correct in-key chord qualities. PROG ALGO <em>doesn't</em> need to match: the voices still change chord together, and each one just responds to the chord in its own way.</p>
 
-        <h3 id="worked-example">8.6 A Worked Example</h3>
+        <h3 id="worked-example">8.7 A Worked Example</h3>
         <p><strong>Global:</strong> Key <strong>A</strong>, Scale <strong>Natural Minor</strong>.</p>
         <ul>
           <li><strong>Voice 1 (pad), POLY</strong> — PROG = D&amp;B <span class="ui">i–VI–VII</span>, CHORD = DIA7, LENGTH 16, ×1.<br>Each bar plays a lush diatonic seventh chord: <strong>Am7 → Fmaj7 → G7</strong>, repeating. The qualities are chosen automatically from the scale — the i is minor, the VI a major seventh, the VII a dominant seventh — all in key, with no chord types to pick by hand.</li>
-          <li><strong>Voice 2 (bass), MONO</strong> — the same PROG <span class="ui">i–VI–VII</span>, note ALGO = MANUAL (a simple rhythmic root pattern), LENGTH 8, ×1.<br>The bass plays your pattern re-rooted to A, then F, then G — and because its loop is 8 steps, it moves through the changes twice as often as the pad, interlocking with it.</li>
+          <li><strong>Voice 2 (bass), MONO</strong> — the same PROG <span class="ui">i–VI–VII</span>, note ALGO = MANUAL (a simple rhythmic root pattern), PROG ALGO = TRANSPOSE, LENGTH 8, ×1.<br>The bass plays your pattern re-rooted to A, then F, then G — and because its loop is 8 steps, it moves through the changes twice as often as the pad, interlocking with it.</li>
           <li><strong>Voice 3 (lead), MONO</strong> — <em>no</em> PROG, note ALGO = EUCLID (COUNT 3), PLAY DIR PING PONG.<br>A repeating in-key melodic cell floating over the moving chords. It shares the key, so it consonantly fits <em>every</em> chord in the progression without being told about them.</li>
         </ul>
         <p>Three parts, one palette, different rhythms and loop lengths — related, evolving, and never out of tune.</p>
+        <p><strong>Now change one layer.</strong> Give Voice 3 the same <span class="ui">i–VI–VII</span> progression with PROG ALGO = <strong>GUIDE</strong>. Its EUCLID cell keeps its shape, but every downbeat now lands on a tone of the current chord — A, C or E under Am; F, A or C under F; G, B or D under G. The lead stops floating over the changes and starts answering them, while the notes between the beats stay as they were.</p>
+        <p>Leave the pad on TRANSPOSE, though. Its line is flat — every step on the root — and REHARM or SMOOTH would pull that single note to the <em>nearest</em> chord tone. Under F that's A, so the pad would stack Am7 instead of Fmaj7. The chord-tone algorithms come alive on a POLY lane when the line moves; for root-position block chords, TRANSPOSE is the one.</p>
 
         <h3>Quick reference — the processing order</h3>
         <p>The whole model on one page — the three independent layers at the top, then the exact order Dario applies to each firing step, followed through with a worked example in <strong>Key A, Natural Minor</strong>:</p>
         <figure class="manual-figure">
-          <img src="images/dario-note-pipeline.svg" alt="A layered diagram of Dario's note pipeline. At the top, three independent layers: WHEN (the STEPS page — which steps fire and how long the loop is), WHAT PITCH (the NOTES page — which note each firing step plays and how it moves via PROG), and HOW IT'S VOICED (MONO or POLY). Below, a four-stage pitch stack accumulating semitone offsets with a running MIDI value: stage 1 base note plus OCTAVE gives 72 (C5); stage 2 adds the note-ALGO per-step offset of +3 giving 75 (D#5); stage 3 adds the PROG root offset of +7 giving 82 (A#5); stage 4 adds the ARP chord tone, here +0. Stage 5 snaps to the global Scale and Key, shown as a twelve-semitone ruler with the seven notes of A natural minor lit — 82 (A#) sits exactly between A and B, so the tie rounds down to 81 (A5). Stage 6 branches: MONO plays that single note 81 (A5), while POLY stacks a diatonic chord on it — 81 A, 84 C, 88 E — which INV 1 then rotates to 84 C, 88 E, 93 A. Stage 7 applies GATE, velocity, GROOVE, RATCHET and TIE to shape playback.">
-          <figcaption>One firing step, end to end: rhythm, pitch and voicing are decided independently, offsets accumulate in semitones, and everything is forced into the global Scale and Key before it sounds.</figcaption>
+          <img src="images/dario-note-pipeline.svg" alt="A layered diagram of Dario's note pipeline. At the top, three independent layers: WHEN (the STEPS page — which steps fire and how long the loop is), WHAT PITCH (the NOTES page — which note each firing step plays and how it follows the chords via PROG and PROG ALGO), and HOW IT'S VOICED (MONO or POLY). Below, a four-stage pitch stack accumulating semitone offsets with a running MIDI value: stage 1 base note plus OCTAVE gives 72 (C5); stage 2 adds the note-ALGO per-step offset of +3 giving 75 (D#5); stage 3 applies the progression one of four PROG ALGO ways — TRANSPOSE adds the chord root, REHARM snaps every step to the nearest chord tone, GUIDE snaps only steps 1, 5, 9 and 13, SMOOTH snaps every step then shifts the bar by octaves toward the previous bar — and in this example TRANSPOSE adds +7 giving 82 (A#5); stage 4 adds the ARP chord tone, here +0. Stage 5 snaps to the global Scale and Key, shown as a twelve-semitone ruler with the seven notes of A natural minor lit — 82 (A#) sits exactly between A and B, so the tie rounds down to 81 (A5). Stage 6 branches: MONO plays that single note 81 (A5), while POLY stacks a diatonic chord on it — 81 A, 84 C, 88 E — which INV 1 then rotates to 84 C, 88 E, 93 A. Stage 7 applies GATE, velocity, GROOVE, RATCHET and TIE to shape playback. Two closing notes: one shared Scale and Key means four voices never clash, and LENGTH and DIV/MULT set the harmonic rhythm, so the same progression with different STEPS or PROG ALGO gives related, interlocking parts.">
+          <figcaption>One firing step, end to end: rhythm, pitch and voicing are decided independently, PROG ALGO sets how the line follows each chord, offsets accumulate in semitones, and everything is forced into the global Scale and Key before it sounds.</figcaption>
         </figure>
         <p>The same order in words:</p>
         <table class="param-table">
@@ -916,7 +1001,7 @@
           <tbody>
             <tr><td>1</td><td>Base note + <strong>OCTAVE</strong></td></tr>
             <tr><td>2</td><td>+ note-ALGO per-step offset (MANUAL / WALK / TURING / EUCLID / TECHNO)</td></tr>
-            <tr><td>3</td><td>+ PROG root offset (current degree → semitones, via the harmonic parent)</td></tr>
+            <tr><td>3</td><td><strong>PROG</strong>, applied by <strong>PROG ALGO</strong> (current degree resolved via the harmonic parent):<br>TRANSPOSE — + the chord's root offset<br>REHARM — every step snapped to the nearest chord tone<br>GUIDE — steps 1 · 5 · 9 · 13 snapped to the nearest chord tone<br>SMOOTH — every step snapped, then the bar shifted by octaves toward the previous bar</td></tr>
             <tr><td>4</td><td>+ ARP offset (this step's chord tone, if ARP is on)</td></tr>
             <tr><td>5</td><td><strong>Snap</strong> to Scale + Key (nearest in-scale note; ties round down)</td></tr>
             <tr><td>6</td><td>MONO plays that note; POLY builds the CHORD on it, then applies INV</td></tr>
@@ -998,7 +1083,7 @@
         <h4>BUILT-IN</h4>
         <ul>
           <li><strong>Mixer</strong> (voice LFOs) — Volume, Pan, FX 1 Send, FX 2 Send. These drive the voice's real PERFORM sliders, which you'll see move.</li>
-          <li><strong>Sequencer</strong> (voice LFOs) — the generator controls for that voice's current setup, so the list changes with the mode: <strong>GRIDS</strong> → X / Y / Chaos; <strong>EUCLID</strong> → Pulses / Rotate; <strong>PROB</strong> → Chance; <strong>WALK</strong> → Range / Gravity; <strong>TURING</strong> → Range / Change; <strong>TECHNO</strong> → Gravity / Jump. <strong>GATE</strong> is always available. A slow LFO here evolves the groove hands-off.</li>
+          <li><strong>Sequencer</strong> (voice LFOs) — the generator controls for that voice's current setup, so the list changes with the mode: <strong>GRIDS</strong> → X / Y / Chaos; <strong>EUCLID</strong> → Pulses / Rotate; <strong>PROB</strong> → Chance; <strong>WALK</strong> → Range / Gravity; <strong>TURING</strong> → Range / Change; <strong>TECHNO</strong> → Gravity / Jump. <strong>GATE</strong> is always available. On a MONO or POLY lane you also get the <strong>pitch and harmony movers</strong>: <strong>Octave</strong> and <strong>Arp Mode</strong> always, <strong>Prog Algo</strong> while a progression is on, <strong>Arp Octaves</strong> once ARP is on, and <strong>Inversion</strong> on POLY. A slow LFO here evolves the groove hands-off.</li>
           <li><strong>Sidechain</strong> (every LFO) — the global ducker envelope: Depth, Attack, Hold, Release. Unlike Mixer and Sequencer this target is global, so it appears on every LFO. A slow LFO on Depth makes the whole mix breathe, and it drives the live setting whether or not the sidechain is switched on.</li>
         </ul>
 
@@ -1015,7 +1100,7 @@
           <li><strong>Transport-locked.</strong> Every LFO advances only while the transport plays, holds still when stopped, and <strong>retriggers to its PHASE on Play</strong> — aligned to the shared downbeat under Link, the external Start under MIDI Clock In, or the first beat under the internal clock. SYNC only chooses whether the rate is a tempo division or a fixed Hz; both retrigger the same way.</li>
           <li><strong>GATE adds per-note key-sync</strong> (voice LFOs). With GATE on, the LFO also retriggers to its PHASE on every note the voice's <em>built-in</em> step sequencer plays — a filter sweep or tremolo that restarts on each hit. Notes from a hosted MIDI generator or external MIDI in don't trigger it.</li>
           <li><strong>They drive the real control.</strong> A mixer target moves the voice's actual PERFORM slider; a plug-in-parameter target moves that parameter, and any PERFORM slider mapped to it follows and locks.</li>
-          <li><strong>Sequencer targets change on the bar</strong> — see <a href="#modulating-seq">7.7</a>. GATE and CHANCE are the exceptions and move smoothly.</li>
+          <li><strong>Sequencer targets change on the bar</strong> — see <a href="#modulating-seq">7.7</a>. GATE, CHANCE and the pitch and harmony movers (Octave, Arp Mode, Arp Octaves, Inversion, Prog Algo) are the exceptions and apply straight away.</li>
           <li><strong>Colour follows the theme</strong> — voice LFOs take the voice colour, LFO A / B the distinct LFO accent.</li>
         </ul>
         <div class="callout note">
@@ -1309,7 +1394,7 @@
         <ul>
           <li><strong>FADE CYCLES</strong> — how many transport loops a FADE takes for this voice. Step through <span class="ui">1, 2, 3, 4, 6, 8, 12, 16, 32, 64, 128</span> (default <strong>2</strong>). Higher values give long, gradual swells; low values are quick fades.</li>
           <li><strong>ROLL → RATE</strong> — the roll subdivision: <span class="ui">1/8 · 1/16 · 1/16T · 1/32 · 1/32T</span>.</li>
-          <li><strong>ROLL → RAMP</strong> — the velocity shape while the roll is held: <strong>FLAT</strong> (constant), <strong>SAW</strong> (rises across each bar and resets), <strong>REV</strong> (falls across each bar), or <strong>SAW2</strong> (rises across two bars — a longer, slower build).</li>
+          <li><strong>ROLL → RAMP</strong> — the velocity shape while the roll is held: <strong>FLAT</strong> (constant), <strong>SAW</strong> (rises across each bar and resets), <strong>REV</strong> (falls across each bar), or <strong>SAW2</strong> (rises across two bars before resetting — a longer, slower build). The ramps start from a floor of about 30 % and <strong>reach full velocity at the top of each cycle</strong> — SAW and SAW2 on the last hit before the reset, REV at the start of each bar. FLAT is the loudest, holding full velocity the whole time. The build is shaped so perceived loudness climbs quickly out of the quiet end, so a ramp doesn't feel much softer than FLAT.</li>
           <li><strong>ROLL → LAUNCH/STOP</strong> — when the roll starts <em>and</em> stops: <strong>OFF</strong> (instantly), or snapped to the next <span class="ui">1/16 · BEAT · BAR</span> boundary.</li>
           <li><strong>ROLL → NOTE</strong> — which note the roll hammers. <strong>CURRENT</strong> (default) freezes whatever note the lane is playing when you tap. Or pin a note by <strong>GM drum name</strong> (Kick, Snare, Closed Hat…), a raw note number, or <strong>LEARN</strong> — tap LEARN, then trigger the pad or step you want and Dario captures the next note played into this voice. It defaults to <strong>Snare</strong> when a Dario Drum Kit is loaded. <em>(Hidden for Audio Input, External Instrument and MIDI Out voices.)</em></li>
         </ul>
@@ -1987,7 +2072,10 @@
         <p>It's global, and it's what guarantees four independent lanes never clash. Get it right up front and everything you sequence afterwards is in tune with everything else. If you're unsure, the Scale pill's <a href="#scale-finder">GENRE / EMOTION</a> tab will suggest a fitting combination in two taps.</p>
 
         <h3>Same progression, different STEPS</h3>
-        <p>The single most productive trick in Dario. Give a pad and a bass the <em>same</em> progression but different <strong>LENGTH</strong> and <strong>DIV/MULT</strong>, and they move through the changes at different rates — interlocking, related, and consonant by construction. See <a href="#harmonic-rhythm">8.5</a>.</p>
+        <p>The single most productive trick in Dario. Give a pad and a bass the <em>same</em> progression but different <strong>LENGTH</strong> and <strong>DIV/MULT</strong>, and they move through the changes at different rates — interlocking, related, and consonant by construction. See <a href="#harmonic-rhythm">8.6</a>.</p>
+
+        <h3>Same progression, different PROG ALGO</h3>
+        <p>If a four-chord progression sounds like it's going round in two bars, switch the lead to <strong>GUIDE</strong> or <strong>REHARM</strong>. And try one progression across several voices with a different PROG ALGO on each — one set of changes heard as a walking bass, a guide-tone lead and a smooth counter-line. See <a href="#prog-algo-model">8.5</a>.</p>
 
         <h3>Put a slow LFO on a generator parameter</h3>
         <p>An LFO on EUCLID <strong>PULSES</strong>, TURING <strong>CHANGE</strong>, or notes-EUCLID <strong>ROTATE</strong> makes a pattern that rewrites itself bar by bar while you work on something else. Because generator changes are bar-quantised, it never sounds like a glitch.</p>
@@ -2017,7 +2105,7 @@
           <li>Check <strong>MUTE</strong> isn't on for that voice, and that no <em>other</em> voice has <strong>SOLO</strong> engaged.</li>
           <li>On the SEQUENCE tab, confirm the lane's <strong>note source</strong> matches where the notes are coming from: <span class="ui">SEQ</span> for the built-in sequencer, <span class="ui">AUv3</span> for a hosted MIDI generator, <span class="ui">EXT</span> for a keyboard.</li>
           <li>In DRUMS mode, remember the lane needs a hosted instrument to make sound — there's no fallback synth.</li>
-          <li>Check the lane's <a href="#steps-page">STEPS <strong>CHANNEL</strong></a>. If it's set to anything but 1 and the instrument only listens on channel 1, the notes arrive on a channel the plug-in ignores and you hear nothing. Set it back to 1, or set the plug-in to omni.</li>
+          <li>Check the lane's <a href="#steps-page">STEPS <strong>CHANNEL</strong></a>. If it's set to anything but 1 and the instrument only listens on channel 1, the notes arrive on a channel the plug-in ignores and you hear nothing. Set it back to 1, or set the plug-in to omni — and if it's a drum plug-in or drum machine, try <strong>channel 10</strong>, the General MIDI percussion channel.</li>
           <li>On a DRUMS lane, check that sound's <a href="#steps-page">STEPS <strong>NOTE</strong></a> too — the lane may be firing a note the plug-in has nothing mapped to. The button lights whenever a sound is off its General MIDI default.</li>
           <li>If the voice's instrument is <a href="#midi-out">MIDI Out</a>, it makes no audio by design.</li>
           <li>If it's <a href="#audio-input">Audio Input</a> or <a href="#external-instrument">External Instrument</a>, open its window and check it has <strong>channels ticked</strong> — an empty selection is silent — and that <strong>Menu → Audio Engine → Audio Input</strong> points at the interface your source is plugged into.</li>
