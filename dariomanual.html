@@ -156,41 +156,6 @@
         <h2><span class="num">1</span>Welcome to Dario</h2>
         <p class="lead">Dario is a <strong>live-performance groovebox for iPad</strong> that hosts AUv3 plug-ins as its instruments and effects. You bring the plug-ins you already own; Dario gives them a performance surface, a sequencer, a mixer, a modulation rig and a save format — then gets out of the way so you can play them.</p>
 
-        <h3>Four tracks — which is not a four-part limit</h3>
-        <p class="lead">Dario has <strong>four tracks</strong>. Before that number puts you off: <strong>four Dario tracks is not a four-part limit.</strong> A track hosts <em>any</em> AUv3, so an eight-part drum machine or a multitimbral workstation takes <strong>one</strong> of the four and brings every one of its own internal parts with it.</p>
-        <p>Four tracks is the size of the <em>performance surface</em> — how many things you can grab, mute, fade, roll and mix with your hands — not a cap on how many parts are playing. A four-track setup can easily be twenty parts of music.</p>
-        <p>On screen the tracks are labelled <span class="ui">VOICE 1</span>–<span class="ui">VOICE 4</span>, and this guide follows that label. Each is a full track: an instrument slot, two insert effects, its own mixer channel, two sends, its own sequencer lane and its own pair of LFOs.</p>
-        <p>What a track <em>is</em> depends on what you put in it and how you sequence it:</p>
-        <ul>
-          <li>A <strong>drum track</strong> — a six-part percussion grid sequencer (<strong>KICK · SNARE · CH · OH · CLAP · TOM</strong>), each sound with its own pattern, generator and density. That is six parts from one track.</li>
-          <li>A <strong>monophonic instrument</strong> — one note per step, for basslines, acid lines and leads.</li>
-          <li>A <strong>polyphonic instrument</strong> — a chord per step, for pads, stabs and comping.</li>
-          <li>A <strong>multi-part plug-in</strong> — an 8-track AUv3 drum machine, a multitimbral synth, a hosted groovebox. It sequences and mixes internally and Dario treats the whole thing as one track.</li>
-          <li>Or a <strong>MIDI out to external hardware</strong>, sequencing a hardware synth or drum machine that has its own parts again.</li>
-          <li>Or an <strong>external instrument</strong> — Dario sequences that hardware synth <em>and</em> takes its audio back into the same track, so it runs through Dario's effects, sends and mixer like anything internal.</li>
-        </ul>
-
-        <h3>Four ways to drive a track</h3>
-        <p>Every track picks its own note source, so you can mix approaches freely across one setup:</p>
-        <table class="param-table">
-          <thead>
-            <tr><th>Source</th><th>What plays the track</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>Dario's sequencer</strong></td><td>The built-in four-lane algorithmic step sequencer, described below.</td></tr>
-            <tr><td><strong>A MIDI AUv3</strong></td><td>A hosted MIDI generator or processor — an arpeggiator, a Euclidean sequencer, a hosted step sequencer — feeding the track's instrument.</td></tr>
-            <tr><td><strong>External MIDI in</strong></td><td>A hardware keyboard, a pad controller, an external sequencer, or another app — playing the track live, with full velocity. Set each track to its own MIDI channel and one multitimbral source drives all four independently.</td></tr>
-            <tr><td><strong>MIDI out to hardware</strong></td><td>The reverse: load <a href="#midi-out">MIDI Out</a> into a track and it sequences and controls <em>external</em> gear instead of making sound — a hardware synth, a drum machine or another app. Whatever drives the track goes out to the device, and the mixer faders follow as standard CCs.</td></tr>
-          </tbody>
-        </table>
-        <p>A track can also take <strong>audio in</strong>: load <a href="#audio-input">Audio Input</a> to run a live hardware source — a synth, a drum machine, a mic, a modular rig — through the track's effects and mixer, or <a href="#external-instrument">External Instrument</a> to do both halves at once, MIDI out to the device and its audio back in.</p>
-        <p>That flexibility is the point. Use your preferred AUv3 instruments, effects, MIDI sequencers and generators; use Dario's own algorithmic sequencer; drive external hardware; or run all of it at once in the same setup.</p>
-
-        <h3>The algorithmic sequencer</h3>
-        <p>Dario's built-in sequencer is <strong>not a piano roll</strong>. You choose a rhythm generator and a pitch generator and steer them — Euclidean patterns, probability, random walks, Turing-machine melodies, acid lines, and a generative drum map that drives kick, snare and hat from one X/Y position.</p>
-        <p>On top of that sits a <strong>progression engine</strong>. Written in scale degrees rather than fixed notes, a progression moves the harmony through a chord sequence — turning a polyphonic track into a real chord progression and making a monophonic line follow the changes. Nine curated genre banks ship, plus a generator that builds an endless supply of coherent progressions. <strong>PROG ALGO</strong> then sets <em>how</em> each track follows the chords: it can transpose the whole line, re-harmonise every note onto the chord, pin just the downbeats, or glide from chord to chord with smooth voice-leading. Each track picks its own, so one progression can be heard four different ways at once.</p>
-        <p>Everything is snapped to one <strong>global Scale and Key</strong>, so all four tracks stay in tune with each other no matter how you set them — and a not-sure-where-to-start finder will suggest a scale and key from a genre or a feeling.</p>
-
         <h3>Built for playing live</h3>
         <p>Dario carries the performance features you'd expect on a current hardware groovebox or algorithmic sequencer:</p>
         <ul>
@@ -201,6 +166,27 @@
           <li><strong>A performance lock</strong> that blocks whichever actions you'd hate to trigger by accident mid-set, while leaving everything else playable.</li>
         </ul>
         <p>Ten <strong>LFOs</strong> add hands-off movement, and the whole rig — every plug-in <em>and</em> its own internal sound — saves as a <strong>Groovebox</strong> you can reload or share as a single file.</p>
+
+        <h3>The algorithmic sequencer</h3>
+        <p>Dario's built-in sequencer is <strong>not a piano roll</strong>. You choose a rhythm generator and a pitch generator and steer them — Euclidean patterns, probability, random walks, Turing-machine melodies, acid lines, and a generative drum map that drives kick, snare and hat from one X/Y position.</p>
+        <p>On top of that sits a <strong>progression engine</strong>. Written in scale degrees rather than fixed notes, a progression moves the harmony through a chord sequence — turning a polyphonic track into a real chord progression and making a monophonic line follow the changes. Nine curated genre banks ship, plus a generator that builds an endless supply of coherent progressions. And each track follows the chords its own way — transposed, re-harmonised, anchored on the beat, or gliding with smooth voice-leading — so one progression can be heard four ways at once.</p>
+        <p>Everything is snapped to one <strong>global Scale and Key</strong>, so all four tracks stay in tune with each other no matter how you set them — and a not-sure-where-to-start finder will suggest a scale and key from a genre or a feeling.</p>
+
+        <h3>Four tracks — which is not a four-part limit</h3>
+        <p>Dario has <strong>four tracks</strong>. Before that number puts you off: <strong>four Dario tracks is not a four-part limit.</strong> A track hosts <em>any</em> AUv3, so an eight-part drum machine or a multitimbral workstation takes <strong>one</strong> of the four and brings every one of its own internal parts with it.</p>
+        <p>Four tracks is the size of the <em>performance surface</em> — how many things you can grab, mute, fade, roll and mix with your hands — not a cap on how many parts are playing. A four-track setup can easily be twenty parts of music.</p>
+        <p>On screen the tracks are labelled <span class="ui">VOICE 1</span>–<span class="ui">VOICE 4</span>, and this guide follows that label. Each is a full track: an instrument slot, two insert effects, its own mixer channel, two sends, its own sequencer lane and its own pair of LFOs.</p>
+        <p>What a track <em>is</em> depends on what you put in it and how you sequence it:</p>
+        <ul>
+          <li>A <strong>drum track</strong> — a six-part percussion grid sequencer (<strong>KICK · SNARE · CH · OH · CLAP · TOM</strong>), each sound with its own pattern, generator and density. That is six parts from one track.</li>
+          <li>A <strong>monophonic instrument</strong> — one note per step, for basslines, acid lines and leads.</li>
+          <li>A <strong>polyphonic instrument</strong> — a chord per step, for pads, stabs and comping.</li>
+          <li>A <strong>multi-part plug-in</strong> — an 8-track AUv3 drum machine, a multitimbral synth, a hosted groovebox. It sequences and mixes internally and Dario treats the whole thing as one track.</li>
+          <li>Or a live <strong>audio input</strong> — a hardware synth, drum machine, mic or modular rig, running through the track's effects and mixer.</li>
+          <li>Or a <strong>MIDI out to external hardware</strong>, sequencing a hardware synth or drum machine that has its own parts again.</li>
+          <li>Or an <strong>external instrument</strong> — Dario sequences that hardware synth <em>and</em> takes its audio back into the same track, so it runs through Dario's effects, sends and mixer like anything internal.</li>
+        </ul>
+        <p>Each track picks what plays it — Dario's own sequencer, a hosted MIDI AUv3, or a keyboard or controller over MIDI — so you can mix approaches freely in one setup. See <a href="#note-source">7.1</a>.</p>
 
         <h3>Modulation and sidechain, built in</h3>
         <p><strong>Ten LFOs</strong> — two per track plus two general-purpose — each driving up to six destinations at once. As well as any hosted plug-in's parameters, they reach Dario's own mixer, its <em>sequencer generators</em> so patterns rewrite themselves bar by bar, and MIDI out to external gear. See <a href="#modulate">9. MODULATE Tab</a>.</p>
