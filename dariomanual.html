@@ -26,7 +26,7 @@
 <!-- ===========================================================================
      IMAGE PLACEHOLDERS — production notes, not shipping content.
      Each .img-slot block below marks a spot where a figure should go. They are
-     numbered (IMAGE 01 … IMAGE 42) and anchored, so dariomanual.html#img-17
+     numbered (IMAGE 01 … IMAGE 48) and anchored, so dariomanual.html#img-17
      jumps straight to one.
 
      To swap a placeholder for the real image, replace the whole
@@ -131,6 +131,8 @@
         <li class="subsection"><a href="#track-cog">14.3 Track Settings</a></li>
         <li class="subsection"><a href="#master-button">14.4 MB — Master Button</a></li>
         <li class="subsection"><a href="#snapshot">14.5 SS — Snapshot</a></li>
+        <li class="subsection"><a href="#snapshot-pads">14.6 Snapshot Pads</a></li>
+        <li class="subsection"><a href="#session-recording">14.7 Session Recording</a></li>
         <li><a href="#builtins">15. Built-in Plug-ins</a></li>
         <li class="subsection"><a href="#drum-kit">15.1 Dario Drum Kit</a></li>
         <li class="subsection"><a href="#poly-synth">15.2 Dario Poly Synth</a></li>
@@ -166,14 +168,17 @@
         <p>Dario carries the performance features you'd expect on a current hardware groovebox or algorithmic sequencer:</p>
         <ul>
           <li><strong>SS — Snapshot.</strong> Tap it to capture your entire rig, jam as freely and destructively as you like, then tap it again to snap everything back to that moment, instantly and with no audio gap. It captures the <em>internal state of every hosted plug-in</em> too — so you can re-program a hosted sequencer or re-dial a synth patch mid-jam and still get back. See <a href="#snapshot">14.5 SS — Snapshot</a>.</li>
+          <li><strong>Snapshot pads.</strong> Five numbered pads on the tab bar each hold a complete version of the rig, saved with the Groovebox. Tap one and Dario switches to it straight away or on the next beat, bar or phrase, so you can play a song's sections in any order and every change lands in time. See <a href="#snapshot-pads">14.6 Snapshot Pads</a>.</li>
           <li><strong>MB — Master Button.</strong> Arm it and your button presses queue instead of firing — mutes, fades, solos, rolls and mapped toggles all flash to show they're waiting. Tap MB again and every queued change commits <em>at the same instant</em>, so you can drop three parts out and launch a fill on the beat rather than chasing them one tap at a time. See <a href="#master-button">14.4 MB — Master Button</a>.</li>
           <li><strong>Live automation recording.</strong> Hit Record while the transport runs and move anything — a plug-in parameter, a send, a mixer fader. The movement is captured over the loop and plays back on the next pass. Touch the control again and you overdub just that one, leaving the rest intact. See <a href="#automation">13. Live Automation</a>.</li>
+          <li><strong>Session Recording.</strong> Tap <span class="ui">● REC</span> and Dario records the master mix to an audio file on your iPad — a whole set, or a loop cut exactly on the bar for use in another app. See <a href="#session-recording">14.7 Session Recording</a>.</li>
           <li><strong>FADE and ROLL</strong> per track — a tempo-locked fade that ends in a mute, and a latched fill you hand back to the pattern in time.</li>
           <li><strong>Grooveboxes.</strong> The whole rig — every plug-in <em>and</em> its own internal sound — saves as a Groovebox you can reload or share as a single file. See <a href="#grooveboxes">16. Grooveboxes</a>.</li>
         </ul>
 
         <h3>The algorithmic sequencer</h3>
-        <p>Dario's built-in sequencer is <strong>not a piano roll</strong>. You don't write notes — you set up generators and steer them, and the music writes itself in front of you.</p>
+        <p>Dario's built-in step sequencer gives you complete control over how your music is created. Program sequences manually by setting rhythms, pitches, velocities, ratchets and ties, or use algorithmic generators to create and evolve patterns automatically.</p>
+        <p>Combine both approaches freely. Program a kick pattern by hand while generating hi-hats, or pair a carefully crafted bassline with an evolving Turing-machine melody. Whether you prefer precise control, creative experimentation or something in between, Dario adapts to your workflow.</p>
         <ul>
           <li><strong>Patterns that play themselves.</strong> Euclidean rhythms, probability, Turing-machine melodies that mutate a little every pass, wandering random walks, 303-style acid lines, and a drum map that morphs kick, snare and hat together from one X/Y position.</li>
           <li><strong>Real chord progressions.</strong> Nine genre banks, from techno to Afro, plus a generator that writes endless progressions that resolve like real music. Each track follows the changes its own way — a bass walking its riff through the roots, a lead landing on the chord every beat, a line gliding smoothly from chord to chord.</li>
@@ -330,6 +335,7 @@
           <li><span class="ui">MODULATE</span> — ten LFO cards. See <a href="#modulate">10. MODULATE Tab</a>.</li>
         </ul>
         <p>All three tabs stay live: leaving PERFORM doesn't stop its automation, and leaving MODULATE doesn't stop its LFOs.</p>
+        <p>The right-hand end of the tab bar holds two things you can reach from any tab: the five <strong>Snapshot pads</strong>, numbered 1 to 5 (see <a href="#snapshot-pads">14.6 Snapshot Pads</a>), and the red <span class="ui">● REC</span> button that records the master mix to a file (see <a href="#session-recording">14.7 Session Recording</a>).</p>
 
         <h3 id="bottom-strip">4.3 The Bottom Strip</h3>
         <p>Always visible beneath every tab:</p>
@@ -340,7 +346,7 @@
         </div>
         <ul>
           <li><strong>Under each track</strong> — four equal buttons: <strong>MUTE</strong>, <strong>FADE</strong>, <strong>SOLO</strong> and <strong>ROLL</strong>. FADE and ROLL are covered in <a href="#live-tools">14. Live Performance Tools</a>.</li>
-          <li><strong>Under the effects column</strong> — the transport: a wide <strong>Play</strong>, then <strong>Record</strong> (arms automation while playing), <strong>SS</strong> (Snapshot) and <strong>MB</strong> (Master Button).</li>
+          <li><strong>Under the effects column</strong> — the transport: a wide <strong>Play</strong>, then <strong>Record</strong> (arms automation while playing), <strong>SS</strong> (Snapshot) and <strong>MB</strong> (Master Button). To record <em>audio</em> — the master mix to a file — use <span class="ui">● REC</span> on the tab bar instead; see <a href="#session-recording">14.7 Session Recording</a>.</li>
           <li><strong>Right edge</strong> — the master column, top to bottom: <strong>PAN</strong> (bipolar, up = Right, with a centre detent), <strong>GAIN</strong> (0–200 %), <strong>SC</strong> (sidechain — tap to toggle, long-press for settings) and <strong>CLR</strong> (arms tap-to-clear for automation; hold to clear all of it on the tab).</li>
         </ul>
         <div class="callout note">
@@ -896,7 +902,7 @@
           </tbody>
         </table>
         <p>Then everything is forced into the <strong>global Scale and Key</strong> before it sounds. That's the safety net: nothing is ever out of key.</p>
-        <p>That is what makes Dario's sequencer different from a piano roll. You never place notes on chords by hand. Instead you set a few independent layers — a rhythm, a pitch generator, a progression, a way of following it, a voicing — and Dario combines them, step by step, into music that stays in key and follows the changes. Change any one layer and the others carry on, so a single move gives you a new variation that still fits.</p>
+        <p>That is what makes Dario's sequencer different from a piano roll. You can still write every step by hand: MANUAL on STEPS and NOTES gives you the rhythm and pitches you draw. But you never have to fit notes to the chords yourself. You set a few independent layers — a rhythm, a pitch generator, a progression, a way of following it, a voicing — and Dario combines them, step by step, into music that stays in key and follows the changes. Change any one layer and the others carry on, so a single move gives you a new variation that still fits.</p>
         <div class="callout note">
           <strong>Theory note.</strong> This is the classic separation of rhythm, melody and harmony into orthogonal layers. Because pitch is always quantised to a single global diatonic collection, the harmonic field is fixed and consonant by construction; musical interest then comes from rhythm, register, density and harmonic motion rather than from chromatic pitch choice.
         </div>
@@ -1353,6 +1359,7 @@
         <h2><span class="num">13</span>Live Automation</h2>
         <p class="lead">Dario records <strong>control movements</strong> as you perform and plays them back in time with the sequencer — a live tool for jamming. Move a filter slider, a send, a mixer fader or a momentary button while recording, and that motion loops.</p>
         <p>This is the <em>performed</em> half of automation: you play a move and Dario keeps it. For automation you <em>draw</em>, step by step, see <a href="#param-locks">8. Parameter Locks</a>. The two coexist — a lock holds its target only from one locked step to the next, and your recorded moves ride it in between.</p>
+        <p>This Record button records control movements, not sound. To record the audio Dario is playing, use <span class="ui">● REC</span> on the tab bar — see <a href="#session-recording">14.7 Session Recording</a>.</p>
 
         <h3>Recording</h3>
         <ol>
@@ -1391,7 +1398,7 @@
 
       <section id="live-tools">
         <h2><span class="num">14</span>Live Performance Tools</h2>
-        <p class="lead">A set of hands-on tools for playing Dario live, all reachable from the always-visible bottom strip and the TRACK headers. They let you make big, timed and grouped moves — and take a safety net you can jump back to.</p>
+        <p class="lead">A set of hands-on tools for playing Dario live, all reachable from the always-visible bottom strip, the tab bar and the TRACK headers. They let you make big, timed and grouped moves, take a safety net you can jump back to, switch between saved versions of the rig in time, and record what you play.</p>
 
         <h3 id="fade">14.1 FADE — Timed Fade to Mute</h3>
         <p>Each track's <strong>FADE</strong> button (between MUTE and SOLO) performs a smooth, tempo-locked volume fade that finishes by flipping the track's mute:</p>
@@ -1482,13 +1489,352 @@
         <p><strong>Good to know:</strong></p>
         <ul>
           <li>Snapshot reverts settings and plug-in parameters, but leaves your <strong>plug-in line-up as-is</strong>. Swap or remove a plug-in during the jam and SS won't bring the old one back; slots that still hold the same plug-in do snap their knobs back.</li>
-          <li>The snapshot lives only for the current session and isn't saved into the Groovebox. Loading or resetting clears any held snapshot.</li>
+          <li>The snapshot lives only for the current session and isn't saved into the Groovebox. Loading or resetting clears any held snapshot. For versions you keep, use the <a href="#snapshot-pads">Snapshot pads</a>.</li>
+          <li>SS also brings back which tracks were <strong>rolling</strong> when you tapped it: rolls start or stop to match, using the restored ROLL settings.</li>
           <li>The <a href="#perf-lock">Performance Lock</a> is deliberately <strong>not</strong> part of a snapshot, so snapping back never changes whether you're locked.</li>
         </ul>
 
         <h3>Active-state flashing</h3>
         <p>The three transport-row toggles that put the app into a live or armed state — <strong>Record</strong>, <strong>SS</strong> and <strong>MB</strong> — <strong>flash</strong> while they're on, so it's obvious at a glance that something is engaged. Record flashes while recording automation; SS while a snapshot is held; MB while the latch is armed waiting for you to commit.</p>
         <p>The flash is a hard blink about three times a second, not a soft glow — it's meant to catch your eye across the room. <em>(That's separate from the gentler pulse a queued control shows while MB is armed.)</em></p>
+
+        <h3 id="snapshot-pads">14.6 Snapshot Pads</h3>
+        <p>Save up to <strong>five complete versions</strong> of your setup and switch between them while you play. A Snapshot pad remembers the whole rig — the mix, every track's sequence, the LFOs, the automation, the tempo and the sound of every plug-in. Tap a pad and Dario switches to that version, either straight away or exactly on the next beat or bar, so a change of section lands in time.</p>
+        <p>Use them for the parts of a song (intro, verse, drop, breakdown), for variations of one groove, or as safe "go back to this" points in a long jam.</p>
+        <div class="callout note">
+          <strong>Snapshot pads are not SS.</strong> <a href="#snapshot">SS</a> is a quick, single scratch snapshot: tap to capture, jam, tap to snap back. It's forgotten when you load another Groovebox. The Snapshot pads are a bank of five that you <strong>keep</strong>, saved with the Groovebox. Use both: SS for a quick "undo my jam", the pads for prepared variations.
+        </div>
+        <div class="img-slot" id="img-45">
+          <div class="img-slot-top"><span class="img-slot-num">IMAGE 45</span><span class="img-slot-pri p-ess">Essential</span><code>images/dario-snapshot-pads.png</code></div>
+          <p><strong>Shoot:</strong> A tight crop of the right-hand end of the tab bar: the five Snapshot pads and the ● REC button. Have pads 1–3 saved with different timings showing underneath (BAR, 4 BAR, NOW), pad 2 ringed as the current one, pad 3 caught mid-flash, and pads 4–5 empty. Shoot it on a running transport.</p>
+          <p><strong>Caption:</strong> The five Snapshot pads sit on the tab bar, just left of ● REC. The word under each number is when it switches.</p>
+        </div>
+
+        <h4>Quick start</h4>
+        <ol>
+          <li>Build a groove you like. <strong>Tap pad 1.</strong> It lights up and shows <span class="ui">BAR</span> underneath: that's when it will switch.</li>
+          <li>Change things — mute a track, change a sequence, open up a filter, add an LFO. When you like this version, <strong>tap pad 2</strong> to save it as well.</li>
+          <li>While the music plays, <strong>tap pad 1.</strong> It flashes, and on the next bar line the whole rig switches back to your first version. <strong>Tap pad 2</strong> and it moves to the second version on the following bar.</li>
+          <li><strong>Save the Groovebox.</strong> Your pads are saved with it and come back next time you load it.</li>
+        </ol>
+
+        <h4>The pads</h4>
+        <p>The five pads, numbered <strong>1</strong> to <strong>5</strong>, sit at the right of the tab bar next to <span class="ui">● REC</span>, so you can reach them from PERFORM, SEQUENCE and MODULATE. They use your theme's accent colour.</p>
+        <table class="param-table">
+          <thead>
+            <tr><th>The pad shows</th><th>What it means</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>A dim outlined number</td><td>Empty. Tap it to save the current setup into it.</td></tr>
+            <tr><td>A lit number with a word under it</td><td>Saved. The word is when it switches: <span class="ui">NOW</span>, <span class="ui">BEAT</span>, <span class="ui">BAR</span>, <span class="ui">2 BAR</span> or <span class="ui">4 BAR</span>.</td></tr>
+            <tr><td>A bright ring around it</td><td>The pad you most recently saved or switched to — "where you are".</td></tr>
+            <tr><td>Flashing</td><td>A switch is waiting for the next beat or bar. Tap it again to cancel.</td></tr>
+          </tbody>
+        </table>
+
+        <h4>Saving</h4>
+        <ul>
+          <li><strong>Tap an empty pad</strong> to save your whole setup into it. The pad lights straight away.</li>
+          <li><strong>To replace a saved pad</strong>, hold it and tap <span class="ui">SAVE OVER</span>. A plain tap on a saved pad always <em>switches to</em> it, never saves over it, so you can't wipe a pad by accident mid-set.</li>
+          <li>Saving doesn't interrupt the music, and you can save while playing or stopped.</li>
+        </ul>
+
+        <h4>Switching</h4>
+        <p><strong>Tap a saved pad</strong> to switch to it. When the change happens depends on the pad's timing:</p>
+        <table class="param-table">
+          <thead>
+            <tr><th>Timing</th><th>When the switch happens</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="ui">NOW</span></td><td>Straight away.</td></tr>
+            <tr><td><span class="ui">BEAT</span></td><td>On the next beat.</td></tr>
+            <tr><td><span class="ui">BAR</span> <em>(default)</em></td><td>On the next bar line.</td></tr>
+            <tr><td><span class="ui">2 BAR</span></td><td>On the next 2-bar line.</td></tr>
+            <tr><td><span class="ui">4 BAR</span></td><td>On the next 4-bar line — a typical phrase length.</td></tr>
+          </tbody>
+        </table>
+        <p>While a pad waits for its beat or bar, it <strong>flashes</strong>. Then:</p>
+        <ul>
+          <li><strong>Tap the flashing pad again</strong> to cancel. Nothing changes.</li>
+          <li><strong>Tap a different pad</strong> to change your mind. The new pad waits for its own next boundary instead.</li>
+          <li><strong>Press Stop</strong> and the waiting switch is cancelled.</li>
+        </ul>
+        <p>If the music is <strong>stopped</strong>, a tap switches straight away, whatever the timing.</p>
+        <p>Bars and beats follow Dario's own timeline — the same bars the <a href="#playheads">playheads</a>, automation and <a href="#session-recording">Session Recording</a> use. So <span class="ui">BAR</span> always means "the next time the playheads come round to the start of a bar", and <span class="ui">4 BAR</span> the next 4-bar line counted from when you pressed Play. If you change the tempo while a switch is waiting, it still lands on the right bar line.</p>
+
+        <h4>Pad options</h4>
+        <p><strong>Hold a pad</strong> to open its options card, just below the pads:</p>
+        <div class="img-slot" id="img-46">
+          <div class="img-slot-top"><span class="img-slot-num">IMAGE 46</span><span class="img-slot-pri p-rec">Recommended</span><code>images/dario-snapshot-pad-options.png</code></div>
+          <p><strong>Shoot:</strong> The options card open under a saved pad after a long-press: the RECALL TIMING row (NOW · BEAT · BAR · 2 BAR · 4 BAR) with 4 BAR selected, and the SAVE OVER and CLEAR buttons below it.</p>
+          <p><strong>Caption:</strong> Hold a pad to set when it switches, save over it, or clear it.</p>
+        </div>
+        <ul>
+          <li><strong>RECALL TIMING</strong> — tap <span class="ui">NOW</span>, <span class="ui">BEAT</span>, <span class="ui">BAR</span>, <span class="ui">2 BAR</span> or <span class="ui">4 BAR</span>. Each pad keeps its own timing, so pad 1 can switch NOW while pad 4 waits for a 4-bar line. You can set the timing before you've even saved into the pad.</li>
+          <li><strong>SAVE</strong> (on an empty pad) or <strong>SAVE OVER</strong> (on a saved pad) — save the current setup into it.</li>
+          <li><strong>CLEAR</strong> — empty the pad. Tap <span class="ui">CLEAR</span>, then <span class="ui">TAP TO CLEAR</span> to confirm. The pad keeps its timing.</li>
+        </ul>
+        <p>Tap outside the card, or the <strong>✕</strong>, to close it.</p>
+
+        <h4>What a pad remembers</h4>
+        <p>A Snapshot pad remembers everything <a href="#snapshot">SS</a> does:</p>
+        <table class="param-table">
+          <thead>
+            <tr><th>Area</th><th>What switches</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>The mix</strong></td><td>Each track's volume, pan, FX 1 and FX 2 sends, MUTE and SOLO, the master GAIN and PAN, and the sidechain settings.</td></tr>
+            <tr><td><strong>The sequences</strong></td><td>Each track's mode, its steps and notes, every generator and its settings, and the track's FADE and ROLL settings.</td></tr>
+            <tr><td><strong>Which tracks are rolling</strong></td><td>If a track's ROLL was on when you saved the pad, switching to the pad turns that roll on, using the pad's ROLL settings. Tracks that weren't rolling have their roll turned off. A roll you've already tapped off, which is just waiting to hand back on its beat or bar, counts as off when you save.</td></tr>
+            <tr><td><strong>Parameter Locks</strong></td><td>Every track's lanes and the FX track's lanes, including the FX track's own speed and direction.</td></tr>
+            <tr><td><strong>The modulation</strong></td><td>All ten LFOs and what they're assigned to.</td></tr>
+            <tr><td><strong>Your control setup</strong></td><td>Control assignments, button modes, custom control names, and recorded automation.</td></tr>
+            <tr><td><strong>The plug-ins' own sound</strong></td><td>The full internal state of every plug-in you've loaded, not just the controls Dario shows — so an instrument's patch, an effect's settings and a MIDI plug-in's pattern all switch with the pad.</td></tr>
+            <tr><td><strong>Globals</strong></td><td>Tempo, Scale and Key, and track and FX names.</td></tr>
+          </tbody>
+        </table>
+        <p><strong>What a pad doesn't change:</strong></p>
+        <ul>
+          <li><strong>Which plug-ins are loaded.</strong> A pad switches settings and sound, not the plug-in line-up. If you swap or remove a plug-in after saving a pad, that slot keeps the new plug-in untouched. Every slot that still holds the same plug-in switches its sound.</li>
+          <li><strong>Play and Stop.</strong> Switching never starts or stops the transport.</li>
+          <li>The <a href="#perf-lock">Performance Lock</a>, your <a href="#midi-learn">MIDI Control</a> mappings, and anything in the <a href="#menu">Menu</a> (theme, audio engine, clock and so on).</li>
+          <li><strong>SS.</strong> A held SS snapshot stays held, and a pad never changes it.</li>
+        </ul>
+        <p>Any <strong>FADE</strong> in progress, or <strong>MB</strong> latch that's armed, is cancelled when a pad switches, so the new version's mutes and levels land cleanly. Knobs mapped with MIDI Control pick up again from the new values, so nothing jumps when you next turn one.</p>
+
+        <h4>Saved with your Groovebox</h4>
+        <ul>
+          <li>Your pads are part of the <a href="#grooveboxes">Groovebox</a>: <strong>Save</strong> keeps them, and loading the Groovebox brings them back, with their timings.</li>
+          <li><strong>Sharing</strong> a Groovebox as a <code>.dario</code> file includes the pads, so whoever opens it gets your versions too.</li>
+          <li>Loading a different Groovebox, or starting a new one, replaces the pads with that Groovebox's pads (or five empty ones). Grooveboxes made before Snapshot pads existed load with five empty pads.</li>
+          <li>Each saved pad includes the sound of every plug-in, so a Groovebox with all five pads saved is bigger than one without.</li>
+        </ul>
+
+        <h4>Locking and MIDI control</h4>
+        <ul>
+          <li><strong>Performance Lock.</strong> Long-press the padlock and tick <strong>Snapshot Slots</strong>. While the lock is on, pads <strong>can't be saved, saved over, cleared or re-timed</strong> — tapping an empty pad does nothing, and holding a pad doesn't open its options. <strong>Switching still works</strong>, which is the point of the pads on stage. See <a href="#perf-lock">19. Performance Lock</a>.</li>
+          <li><strong>MIDI Learn.</strong> Make sure your controller is ticked under <strong>Menu → MIDI Control → Control Surfaces</strong>, arm the MIDI Learn dial, tap a pad, then press the button on your controller. The mapping appears as <strong>Snapshot 1</strong> to <strong>Snapshot 5</strong> in the MIDI Mappings list. A press does exactly what a tap does: save if the pad is empty, otherwise switch with the pad's timing, and press again while it flashes to cancel. See <a href="#midi-learn">17. MIDI Control</a>.</li>
+        </ul>
+
+        <h4>Recipes</h4>
+        <ul>
+          <li><strong>Song sections.</strong> Build the intro and save it to pad 1, then add parts and save the verse to pad 2, the chorus to pad 3 and a breakdown to pad 4. Set them all to <span class="ui">BAR</span> (or <span class="ui">4 BAR</span> for phrase-length changes). Now you can play the song in any order and every change lands on the bar.</li>
+          <li><strong>A safe home.</strong> Save your best version to pad 5 and set it to <span class="ui">NOW</span>. However far a jam goes, one tap brings it straight back.</li>
+          <li><strong>Build and drop.</strong> Save a stripped-back version to pad 3 and the full version to pad 4 with <span class="ui">4 BAR</span> timing. Tap pad 4 early in a build: it flashes through the build and drops in exactly on the phrase.</li>
+          <li><strong>A fill on cue.</strong> Save the bar before a drop to pad 3 with the snare's ROLL on (set to a SAW build), and the drop itself to pad 4 with ROLL off, both on <span class="ui">BAR</span> timing. Tap pad 3 for the build, then pad 4: the roll stops and the drop lands on the same bar line.</li>
+          <li><strong>Variations of one sound.</strong> Tweak a synth's patch between pads. Because pads remember each plug-in's own sound, switching pads changes the patch too.</li>
+          <li><strong>Record your arrangement.</strong> Arm <span class="ui">● REC</span> (<a href="#session-recording">Session Recording</a>) and play through your pads. The recording captures the switches exactly as you hear them.</li>
+        </ul>
+
+        <h4>Good to know</h4>
+        <ul>
+          <li><strong>Timing feel.</strong> A pad set to a beat or bar switches on the boundary, as tight as a hand-played change. A plug-in with a very large sound can take a moment longer to finish switching its own sound.</li>
+          <li><strong>Saving takes a moment.</strong> The pad lights at once while Dario gathers each plug-in's sound in the background. Switching to that pad works as soon as it's done — almost always before you'd tap it.</li>
+          <li><strong>Brushing a pad does nothing.</strong> A tap only counts if your finger lifts where it went down. Slide off a pad and nothing happens, so a stray touch on stage can't save or switch. Holding a pad opens its options without saving or switching.</li>
+          <li><strong>Five per Groovebox.</strong> There's no way to add more pads yet.</li>
+        </ul>
+
+        <h4>Troubleshooting</h4>
+        <ul>
+          <li><strong>I tapped a pad and nothing happened.</strong> If it's flashing, it's waiting for the next beat or bar — check the word under the number. If you tapped it again, you cancelled it. If the pad is empty and the Performance Lock has Snapshot Slots ticked, saving is blocked.</li>
+          <li><strong>A plug-in didn't change when I switched.</strong> The plug-in in that slot was swapped since the pad was saved, so it's a different plug-in and is left alone. Save over the pad to include the new one.</li>
+          <li><strong>My roll stopped (or started) when I switched.</strong> That's by design: a pad remembers which tracks were rolling when you saved it. To change that, set ROLL the way you want it and hold the pad to <span class="ui">SAVE OVER</span>. If a roll changed speed, the pad brought back that track's own ROLL settings (RATE, RAMP and NOTE) as they were when you saved it.</li>
+          <li><strong>The switch happened late after I changed the tempo a lot.</strong> The switch is counted in bars, so it still lands on the next bar line. At a much slower tempo that bar line is simply further away.</li>
+        </ul>
+
+        <h3 id="session-recording">14.7 Session Recording</h3>
+        <p>Record what Dario is playing straight to an audio file on your iPad, from any tab. Session Recording captures the <strong>master mix</strong> — every track, both FX buses and the MASTER effects, after the GAIN fader and master PAN. In other words, exactly what you hear. Use it to keep a jam, bounce a loop to use elsewhere, or record a whole live set.</p>
+        <div class="callout note">
+          <strong>Session Recording is not the Record button next to Play.</strong> The bottom-strip <strong>Record</strong> button records <a href="#automation">automation</a> — your control movements, replayed with the loop. Session Recording records <strong>audio</strong>, and has its own <span class="ui">● REC</span> button in the tab bar.
+        </div>
+        <table class="param-table">
+          <tbody>
+            <tr><td><strong>Where</strong></td><td>The <span class="ui">● REC</span> button at the right-hand end of the tab bar, visible on every tab.</td></tr>
+            <tr><td><strong>Tap REC</strong></td><td>Arm, start or stop a recording.</td></tr>
+            <tr><td><strong>Long-press REC</strong></td><td>Quick recording options.</td></tr>
+            <tr><td><strong>All settings</strong></td><td><strong>Menu → Recording Settings</strong>.</td></tr>
+            <tr><td><strong>Your recordings</strong></td><td>Menu → Recording Settings → <strong>Show Recordings</strong>, or the <strong>Files</strong> app (On My iPad › DARIO › Recordings).</td></tr>
+            <tr><td><strong>What's recorded</strong></td><td>The master stereo mix, after GAIN and PAN.</td></tr>
+            <tr><td><strong>Formats</strong></td><td>WAV, AIFF or CAF, at 16-bit, 24-bit or 32-bit float, at the sample rate Dario's engine runs at.</td></tr>
+          </tbody>
+        </table>
+
+        <h4>Quick start</h4>
+        <ol>
+          <li><strong>Tap <span class="ui">● REC</span></strong> at the right of the tab bar. With the default settings it shows <span class="ui">● ARMED</span> and pulses.</li>
+          <li><strong>Press Play.</strong> Recording starts exactly on the first beat. REC turns solid red and counts the time, for example <span class="ui">● 0:42</span>.</li>
+          <li><strong>Press Stop.</strong> Dario keeps recording for 2 more seconds so reverb and delay can ring out (<span class="ui">● TAIL</span>), then saves the file.</li>
+        </ol>
+        <p>A banner at the top of the screen confirms the file name and length. To hear it, open <strong>Menu → Recording Settings → Show Recordings</strong>. Your new recording is already loaded in the player at the top; tap ▶.</p>
+
+        <h4>The REC button</h4>
+        <p>REC sits at the right-hand end of the tab bar, so it's always one tap away whatever tab you're on. It's always record red, whatever theme you use.</p>
+        <table class="param-table">
+          <thead>
+            <tr><th>REC shows</th><th>What's happening</th><th>Tapping REC…</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="ui">● REC</span> <em>(red outline)</em></td><td>Ready.</td><td>Arms or starts a recording, depending on <strong>Start</strong> (below).</td></tr>
+            <tr><td><span class="ui">● ARMED</span> <em>(pulsing outline)</em></td><td>Waiting for you to press Play.</td><td>Disarms, and nothing is recorded.</td></tr>
+            <tr><td><span class="ui">● WAIT</span> <em>(solid red)</em></td><td>Recording is set to begin on the next bar line or the shared Ableton Link downbeat, and that moment hasn't arrived yet.</td><td>Cancels, and nothing is recorded.</td></tr>
+            <tr><td><span class="ui">● 3:12</span> <em>(solid red, counting)</em></td><td>Recording.</td><td>Stops and saves now.</td></tr>
+            <tr><td><span class="ui">● TAIL</span> <em>(solid red)</em></td><td>The transport has stopped and Dario is catching the reverb and delay tail.</td><td>Stops and saves now, cutting the tail short.</td></tr>
+          </tbody>
+        </table>
+        <p><strong>CLIP.</strong> A small yellow <span class="ui">CLIP</span> badge appears beside the time if a 16-bit or 24-bit recording goes over full scale, which means some peaks were flattened. Lower the GAIN fader, or record at <strong>32-bit Float</strong>, which can't clip.</p>
+
+        <h4>Recording settings</h4>
+        <p>You can set the options in two places:</p>
+        <ul>
+          <li><strong>Long-press REC</strong> for the quick options card. Each option is a row of buttons: tap one to choose it. <strong>Recordings ›</strong> at the bottom opens your recordings. Tap <strong>✕</strong> or anywhere outside the card to close it.</li>
+          <li><strong>Menu → Recording Settings</strong> has the same options with a short description of each choice, plus your recordings.</li>
+        </ul>
+        <div class="img-slot" id="img-47">
+          <div class="img-slot-top"><span class="img-slot-num">IMAGE 47</span><span class="img-slot-pri p-rec">Recommended</span><code>images/dario-rec-options.png</code></div>
+          <p><strong>Shoot:</strong> The quick options card open from a long-press on ● REC, showing every row — Format, Bit Depth, the Sample Rate read-out, Start, Stop with the Bars row visible (so set Stop to After Bars), Tail and Trim Leading Silence — and the Recordings › link at the bottom.</p>
+          <p><strong>Caption:</strong> Long-press ● REC for the recording options. The same options are in Menu → Recording Settings.</p>
+        </div>
+        <p>The options belong to Dario, not to a Groovebox, so they stay the same when you load a different Groovebox. If you change an option while recording, it applies to the next recording. The current one carries on with the settings it started with, including how it stops and its tail.</p>
+
+        <p><strong>File</strong></p>
+        <table class="param-table">
+          <thead>
+            <tr><th>Option</th><th>Choices</th><th>What it does</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Format</strong></td><td><span class="ui">WAV</span> <em>(default)</em> · <span class="ui">AIFF</span> · <span class="ui">CAF</span></td><td><strong>WAV</strong> opens almost everywhere. <strong>AIFF</strong> suits Apple and Logic workflows. <strong>CAF</strong> has no file-size limit, so it's the safest choice for very long sets.</td></tr>
+            <tr><td><strong>Bit Depth</strong></td><td><span class="ui">16-bit</span> · <span class="ui">24-bit</span> <em>(default)</em> · <span class="ui">32-bit Float</span></td><td><strong>16-bit</strong> is CD quality and the smallest file, with dither added for a clean result. <strong>24-bit</strong> is the studio standard. <strong>32-bit Float</strong> can't clip, so it's best if you'll mix or master the recording later.</td></tr>
+            <tr><td><strong>Sample Rate</strong></td><td>Shown only</td><td>Recordings use the rate Dario's engine runs at. Change it in <strong>Menu → Audio Engine Settings</strong>. Nothing is converted, so you get exactly what the engine made.</td></tr>
+          </tbody>
+        </table>
+        <ul>
+          <li>WAV and AIFF files stop at about <strong>4 GB</strong> — roughly 4 hours of 24-bit audio at 48 kHz, or about 1.5 hours of 32-bit float at 96 kHz. Choose <strong>CAF</strong> for anything longer.</li>
+          <li>AIFF at 32-bit Float is saved as an <strong>.aifc</strong> file, the AIFF variant that can hold float audio.</li>
+        </ul>
+
+        <p><strong>Start</strong> — when recording begins.</p>
+        <table class="param-table">
+          <thead>
+            <tr><th>Choice</th><th>What happens</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="ui">On Play</span> <em>(default)</em></td><td>Tapping REC arms it. Recording starts exactly on the first beat when you press Play. If the transport is already playing when you tap REC, recording starts straight away.</td></tr>
+            <tr><td><span class="ui">Immediately</span></td><td>Recording starts the moment you tap REC, whether or not the transport is playing. Use it to capture live input, or anything you play before pressing Play.</td></tr>
+            <tr><td><span class="ui">On Next Bar</span></td><td>While playing, tapping REC starts the recording on the next bar line (REC shows <span class="ui">WAIT</span> until then). While stopped, it arms like On Play and starts on Play.</td></tr>
+          </tbody>
+        </table>
+        <p>"On Play" covers every way the transport can start: the Play button, a mapped controller or MMC Play, an external <strong>MIDI Clock</strong> Start, or an <strong>Ableton Link</strong> session starting. With Ableton Link, recording starts on the shared downbeat. See <a href="#clock-sync">18. Clock &amp; Sync</a>.</p>
+
+        <p><strong>Stop</strong> — when recording ends.</p>
+        <table class="param-table">
+          <thead>
+            <tr><th>Choice</th><th>What happens</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="ui">On Stop</span> <em>(default)</em></td><td>Recording ends when the transport stops, plus the <strong>Tail</strong>.</td></tr>
+            <tr><td><span class="ui">Manual</span></td><td>Only tapping REC ends the recording. Stopping and starting the transport doesn't. Use it for a session with breaks in it.</td></tr>
+            <tr><td><span class="ui">After Bars</span></td><td>Recording ends by itself after the number of <strong>Bars</strong> you pick — <span class="ui">1, 2, 4, 8, 16, 32</span> or <span class="ui">64</span> (default <strong>8</strong>; the row appears only with After Bars). It's cut exactly on the bar with no tail, so the file loops cleanly. If you stop the transport first, the recording ends there, plus the tail.</td></tr>
+          </tbody>
+        </table>
+
+        <p><strong>Tail</strong> — what happens after the transport stops (with Stop set to On Stop, or After Bars stopped early).</p>
+        <table class="param-table">
+          <thead>
+            <tr><th>Choice</th><th>What happens</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="ui">Off</span></td><td>The recording ends the moment the transport stops.</td></tr>
+            <tr><td><span class="ui">2 s</span> <em>(default)</em></td><td>Keeps recording 2 seconds after Stop.</td></tr>
+            <tr><td><span class="ui">5 s</span></td><td>Keeps recording 5 seconds after Stop, for long reverbs.</td></tr>
+            <tr><td><span class="ui">Until Silent</span></td><td>Keeps recording until the output has been silent for a full second, up to 30 seconds.</td></tr>
+          </tbody>
+        </table>
+
+        <p><strong>Trim Leading Silence</strong> <em>(default Off)</em> — when on, the file starts at the first sound, so any silence before it is left out. It's handy with <span class="ui">Immediately</span>, or with a sound that fades in.</p>
+
+        <h4>Recipes</h4>
+        <ul>
+          <li><strong>Keep a whole jam.</strong> Start = On Play, Stop = On Stop, Tail = 2 s. Tap REC, press Play, and play. Press Stop when you're done.</li>
+          <li><strong>Bounce a perfect loop for another app.</strong> Start = On Play, Stop = After Bars, Bars = 4 (or however long your pattern is). Tap REC and press Play. The file ends exactly on the bar line, ready to loop.</li>
+          <li><strong>Capture a loop that's already running.</strong> Start = On Next Bar, Stop = After Bars. While the music plays, tap REC. It shows <span class="ui">WAIT</span>, starts on the next bar line and stops after the set number of bars.</li>
+          <li><strong>Record a live set with breaks.</strong> Start = Immediately, Stop = Manual, Format = CAF. Tap REC before you begin and tap it again when the set is over. Stopping and starting the transport between songs doesn't interrupt the recording.</li>
+          <li><strong>Catch a big reverb ending.</strong> Tail = Until Silent. After Stop, Dario keeps recording until the reverb has died away.</li>
+          <li><strong>Record in sync with other apps.</strong> Join the Ableton Link session (Menu → Clock &amp; Sync Settings), set Start = On Play, and tap REC. When the session starts, Dario starts on the shared downbeat, so your file lines up with recordings made in the other apps.</li>
+          <li><strong>Protect a recording on stage.</strong> Turn on the <strong>Session Recording</strong> lock (below) so a stray tap on REC can't stop it.</li>
+        </ul>
+
+        <h4>Your recordings</h4>
+        <p>Open <strong>Menu → Recording Settings</strong>. <strong>Recordings</strong> is the first section: tap <strong>Show Recordings</strong> and a wide panel slides out to the left of the Menu. You can also tap <strong>Recordings ›</strong> on the long-press card, which opens the Menu with the panel already out.</p>
+        <div class="img-slot" id="img-48">
+          <div class="img-slot-top"><span class="img-slot-num">IMAGE 48</span><span class="img-slot-pri p-rec">Recommended</span><code>images/dario-recordings-panel.png</code></div>
+          <p><strong>Shoot:</strong> The Recordings panel slid out to the left of the open Menu: the waveform player at the top with a long recording loaded and the play line partway through a build, and four or five recordings in the list below, one highlighted as loaded. Use a real set rather than a short loop, so the waveform shows the shape of the music.</p>
+          <p><strong>Caption:</strong> The Recordings panel: a waveform player at the top, and your recordings underneath.</p>
+        </div>
+        <p>Each recording in the list shows its <strong>full name</strong> (long names wrap rather than being cut off), then its date and time, length, format and size. <strong>Tap a recording</strong> to load it into the player; the loaded one is highlighted. For each one you can also:</p>
+        <ul>
+          <li><strong>▶ Play / ❚❚ Pause</strong> — play it straight away (this loads it into the player too). It plays through Dario's output alongside anything Dario is playing, and isn't itself recorded.</li>
+          <li><strong>Share</strong> (the share icon) — send it by AirDrop, save it to Files, or open it in another app.</li>
+          <li><strong>Rename</strong> (the pencil) — the name becomes an editable field right in the row; tap <strong>✓</strong> (or Done) to keep it or <strong>✕</strong> to back out. The file type stays the same.</li>
+          <li><strong>Delete</strong> (the bin) — the row asks you to confirm; tap <span class="ui">DELETE</span> to permanently remove it, or <strong>✕</strong> to keep it.</li>
+        </ul>
+        <p>Tap the sort button in the panel header to cycle <span class="ui">NEWEST</span> (the default), <span class="ui">OLDEST</span> and <span class="ui">A–Z</span>. Tap <strong>Hide Recordings</strong>, tap <strong>✕</strong>, or leave the Recording page to fold the panel away. Closing the Menu closes it too.</p>
+
+        <p><strong>The player</strong> sits at the top of the panel and stays in place while you scroll the list. When you open the panel, your newest recording is already loaded.</p>
+        <ul>
+          <li><strong>The waveform</strong> shows the whole recording, from start (left) to end (right). The <strong>solid shape</strong> is the music's average loudness, so builds, drops and breakdowns rise and fall clearly, even in a set that's hours long. The <strong>faint outline</strong> around it shows the loudest hits, such as kicks and snares. The scale fits each recording, from its quietest sections to its loudest, so even a set that's loud from start to finish shows where it eases off and where it peaks.</li>
+          <li><strong>Swipe through it</strong> — put your finger on the waveform and drag. The play line and the time follow your finger, and the sound stays silent while you drag. Let go and playback carries on from that point (if it was playing).</li>
+          <li><strong>Jump to a point</strong> — tap anywhere on the waveform.</li>
+          <li><strong>Transport</strong> — the time readout shows the position and total length. <span class="ui">−10</span> and <span class="ui">+10</span> skip back and forward ten seconds, and the large button plays and pauses.</li>
+        </ul>
+        <p>The first time you open a recording, the player shows <em>Drawing waveform…</em> for a moment — about a second for every ten minutes of audio. After that it opens instantly, and renaming a recording keeps its waveform.</p>
+
+        <p><strong>Names.</strong> Each new recording is named after the Groovebox, the tempo and the date and time, for example <code>Blank 120bpm 2026-11-28 14.03.22.wav</code>. If two recordings would get the same name, the second gets a number added. When renaming, characters a file name can't contain (such as <code>/</code> or <code>:</code>) are replaced with <code>-</code>.</p>
+        <p><strong>In the Files app.</strong> Recordings are ordinary audio files in the <strong>Files</strong> app under <strong>On My iPad › DARIO › Recordings</strong>. From there you can move them to iCloud Drive, copy them to a computer, or open them in any app that edits audio. Your Grooveboxes aren't in this folder; manage those from the <a href="#gb-browser">Groovebox browser</a>.</p>
+
+        <h4>Messages after a recording</h4>
+        <p>When a recording ends, a <strong>SESSION RECORDING</strong> banner appears at the top of the screen for a few seconds. Tap ✕ to dismiss it early.</p>
+        <table class="param-table">
+          <thead>
+            <tr><th>Message</th><th>Meaning</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Recording saved — <em>name</em> (<em>length</em>).</strong></td><td>All good.</td></tr>
+            <tr><td><strong>…The take clipped.</strong></td><td>Some peaks went over full scale (see CLIP above).</td></tr>
+            <tr><td><strong>…<em>n</em> ms were dropped.</strong></td><td>Dario couldn't keep up for a moment, and that much audio is missing from the file.</td></tr>
+            <tr><td><strong>Nothing was recorded.</strong></td><td>You cancelled before any audio arrived, for example while REC showed WAIT. No file is kept.</td></tr>
+            <tr><td><strong>Recording stopped — the device is almost full.</strong></td><td>Free space dropped below about 100 MB, so Dario saved what it had.</td></tr>
+            <tr><td><strong>Not enough free space to record.</strong></td><td>Dario needs at least 200 MB free to start recording.</td></tr>
+            <tr><td><strong>Recording stopped at the 4 GB file limit.</strong></td><td>A WAV or AIFF file reached its maximum size. Use CAF for longer recordings.</td></tr>
+            <tr><td><strong>Recording failed / stopped on a write error.</strong></td><td>The file couldn't be written. What was recorded before the error is kept.</td></tr>
+          </tbody>
+        </table>
+
+        <h4>Locking and MIDI control</h4>
+        <ul>
+          <li><strong>Performance Lock.</strong> Long-press the padlock (or open Menu → Performance Lock Settings) and tick <strong>Session Recording</strong>. While the lock is on, REC can still <strong>start</strong> a recording but <strong>can't stop or disarm</strong> one, so a stray tap can't end your set. The long-press card won't open, and the options in Menu → Recording Settings are greyed out. Your recordings stay available to play, share, rename or delete. Your <strong>Stop</strong> setting still applies — with On Stop or After Bars, the recording ends as usual. Unlock to stop it from REC. See <a href="#perf-lock">19. Performance Lock</a>.</li>
+          <li><strong>MIDI Learn.</strong> Arm the MIDI Learn dial, tap REC, then press the controller's button, and confirm with <strong>Save &amp; Finish</strong> (or <strong>Save &amp; Continue</strong> to map more). Each press works like one tap on REC. In the MIDI Mappings list it appears as <strong>Transport · Session Record</strong>. The Performance Lock applies to the mapped button too. See <a href="#midi-learn">17. MIDI Control</a>.</li>
+        </ul>
+
+        <h4>Good to know</h4>
+        <ul>
+          <li><strong>What isn't recorded:</strong> audio previewed in the Recordings panel, and sound from other apps that isn't routed through Dario.</li>
+          <li><strong>Changing the sample rate or buffer size</strong> in Audio Engine Settings ends the current recording and saves it first, because one file can't change rate partway through. The same happens if iPadOS restarts the audio system.</li>
+          <li><strong>Adding or removing a MASTER effect</strong> while recording leaves a very short gap in the recording, at the same moment you'd hear the audio pause.</li>
+          <li><strong>In the background</strong>, recording carries on for as long as Dario keeps playing — see <a href="#clock-sync">Play in Background</a>.</li>
+          <li><strong>Closing Dario</strong> with the app switcher ends and saves the recording. CAF is the most robust format if Dario is closed unexpectedly.</li>
+          <li><strong>After Bars</strong> counts bars at the tempo when the recording started. If you change tempo partway through, the length won't follow the new tempo.</li>
+          <li><strong>Starting on Play</strong> with Dario's own clock can leave a few milliseconds of silence before the first beat. Turn on <strong>Trim Leading Silence</strong> if you need the first sound at the very start of the file. With Ableton Link the start is sample-exact.</li>
+        </ul>
+
+        <h4>Questions</h4>
+        <ul>
+          <li><strong>I tapped REC and pressed Play, but nothing happened.</strong> Check that Start isn't set to On Next Bar with a long bar, and that REC showed ARMED before you pressed Play. If the Performance Lock's Session Recording option is on, REC still starts recordings, but you can't stop them from REC.</li>
+          <li><strong>Can I record each track separately?</strong> Not yet. Session Recording captures the master stereo mix. Separate track recordings (stems) are planned.</li>
+          <li><strong>Can I record before the GAIN fader?</strong> Not yet. The recording follows the GAIN fader, so you get what you hear. If it's too quiet or too loud, adjust GAIN and watch for the CLIP badge, or record at 32-bit Float and set the level later.</li>
+          <li><strong>Can I record MP3 or AAC?</strong> Not directly. Recordings are uncompressed for the best quality. Share them to another app to convert them.</li>
+          <li><strong>Why does the waveform look different from my audio editor?</strong> Most editors draw the loudest hits on a fixed scale, which turns a long, loud recording into one solid block. Dario draws the average loudness on a scale fitted to each recording, so you can see the shape of your set and find a section quickly. The faint outline still shows the loudest hits.</li>
+          <li><strong>Why don't I hear anything while I swipe the waveform?</strong> That's by design. Swiping is silent so you can find your place cleanly, and playback resumes from where you let go.</li>
+        </ul>
       </section>
 
       <section id="builtins">
@@ -1819,6 +2165,7 @@
             <tr><td><strong>Audio input</strong></td><td>Which tracks use <a href="#audio-input">Audio Input</a> or <a href="#external-instrument">External Instrument</a>, each one's channel selection and MONO/STEREO, and the rig's <strong>input device</strong> — remembered by the device itself and re-resolved against what's connected when you load.</td></tr>
             <tr><td><strong>Parameter Locks</strong></td><td>Every lane on all five tracks — its target, its sixteen values and lock flags, its ON/OFF state, and the FX track's CONFIG clock. See <a href="#param-locks">8</a>.</td></tr>
             <tr><td><strong>Modulation</strong></td><td>Every LFO's full state and its up-to-six targets.</td></tr>
+            <tr><td><strong>Snapshot pads</strong></td><td>All five <a href="#snapshot-pads">Snapshot pads</a> — each saved version of the rig, including every plug-in's sound — and each pad's timing.</td></tr>
             <tr><td><strong>Global</strong></td><td>Tempo, the Scale and Key, and the performance-lock scope and armed state.</td></tr>
           </tbody>
         </table>
@@ -1870,6 +2217,7 @@
           <li><strong>Track &amp; FX cards</strong> — the P sliders and B buttons, whether or not they're assigned to a plug-in parameter.</li>
           <li><strong>Mixer</strong> — each track's Volume, Pan, FX 1 Send and FX 2 Send.</li>
           <li><strong>Bottom strip</strong> — per-track MUTE / FADE / SOLO / ROLL, and the transport Play / Record / SS / MB.</li>
+          <li><strong>Tab bar</strong> — the five <a href="#snapshot-pads">Snapshot pads</a> (listed as <em>Snapshot 1–5</em>; a press works like a tap, with the pad's timing) and <span class="ui">● REC</span> (listed as <em>Transport · Session Record</em>).</li>
           <li><strong>Master column</strong> — the GAIN and PAN faders, and the SC and CLR buttons.</li>
           <li><strong>MODULATE</strong> — an LFO's shape (TYPE), RATE, RANGE, FADE and PHASE, and its ON/OFF, SYNC, BIPOLAR and GATE toggles.</li>
         </ul>
@@ -1992,6 +2340,8 @@
             <tr><td><strong>Sequencer</strong></td><td>The step patterns and their pickers become read-only.</td></tr>
             <tr><td><strong>LFOs</strong></td><td>The MODULATE cards become read-only — the LFOs keep <em>running</em>, you just can't edit them.</td></tr>
             <tr><td><strong>Track Settings</strong></td><td>The TRACK header cog won't open, so per-track settings like FADE length can't be changed mid-set.</td></tr>
+            <tr><td><strong>Session Recording</strong></td><td><span class="ui">● REC</span> can still <em>start</em> a recording, but can't stop or disarm one, and its long-press options won't open. A Stop setting of On Stop or After Bars still ends the recording. See <a href="#session-recording">14.7 Session Recording</a>.</td></tr>
+            <tr><td><strong>Snapshot Slots</strong></td><td>The Snapshot pads can't be saved, saved over, cleared or re-timed, and holding a pad won't open its options. <strong>Switching to a saved pad still works.</strong> See <a href="#snapshot-pads">14.6 Snapshot Pads</a>.</td></tr>
           </tbody>
         </table>
 
@@ -2097,6 +2447,7 @@
           </thead>
           <tbody>
             <tr><td><strong>Audio Engine</strong></td><td>Sample Rate, Buffer Size, a live Minimum Latency read-out, <strong>Audio Output</strong>, <strong>Audio Input</strong>, and <a href="#clock-sync">Play in Background</a>. <strong>Audio Output</strong> opens iOS's own route chooser — the built-in speaker, a USB or HDMI interface, AirPlay, or a Bluetooth speaker — with the current output shown live beside it. <strong>Audio Input</strong> is the single, global place to choose the hardware input device used by every <a href="#audio-input">Audio Input</a> / <a href="#external-instrument">External Instrument</a> track, with an orange caution note if the chosen device isn't connected or iOS won't honour the input/output combination.</td></tr>
+            <tr><td><strong>Recording</strong></td><td><a href="#session-recording">Session Recording</a>: <strong>Show Recordings</strong> (which slides the Recordings panel and its waveform player out to the left of the Menu), then Format, Bit Depth, a Sample Rate read-out, Start, Stop (with Bars), Tail and Trim Leading Silence. The same options are on a long-press of <span class="ui">● REC</span>. Under the Session Recording lock the options are greyed out, but your recordings stay available.</td></tr>
             <tr><td><strong>Clock &amp; Sync</strong></td><td>Two cards — a <strong>Clock Source</strong> card (what drives Dario's tempo and transport) and a separate <strong>Send MIDI Clock</strong> card whose destination checklist belongs to the toggle above it. See <a href="#clock-sync">18. Clock &amp; Sync</a>.</td></tr>
             <tr><td><strong>MIDI Control</strong></td><td><strong>Control Surfaces</strong> (a tick list of controllers, plus a Follow MMC Transport switch), a <strong>Knob Takeover</strong> picker, an <strong>Arm MIDI Learn</strong> action, and an expandable <strong>MIDI Mappings</strong> list with per-row delete and Clear All. See <a href="#midi-learn">17. MIDI Control (MIDI Learn)</a>.</td></tr>
             <tr><td><strong>Bluetooth MIDI Devices</strong></td><td>A row directly under MIDI Control that opens the system BLE-MIDI pairing list.</td></tr>
@@ -2129,6 +2480,12 @@
 
         <h3>Use SS before you experiment</h3>
         <p>Tap it before you start re-programming a hosted sequencer or re-dialling an effect, and you can always get back — see <a href="#snapshot">14.5 SS — Snapshot</a>.</p>
+
+        <h3>Keep a "home" on a Snapshot pad</h3>
+        <p>Save your best version to pad 5 and set it to NOW. However far a jam goes, one tap brings it straight back — and unlike SS, it's still there next time you load the Groovebox. See <a href="#snapshot-pads">14.6 Snapshot Pads</a>.</p>
+
+        <h3>Arm REC before you start</h3>
+        <p>With Start on On Play, tapping <span class="ui">● REC</span> costs nothing until you press Play — so arm it at the top of every jam and you'll never lose the good one. See <a href="#session-recording">14.7 Session Recording</a>.</p>
 
         <h3>Rename your tracks</h3>
         <p>A track called <span class="ui">BASS</span> or <span class="ui">LEAD</span> makes a complex rig far easier to navigate under pressure — see <a href="#custom-names">6.5 Custom Names</a>.</p>
