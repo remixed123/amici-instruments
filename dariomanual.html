@@ -23,37 +23,6 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="site.css">
 
-<!-- ===========================================================================
-     IMAGE PLACEHOLDERS — production notes, not shipping content.
-     Each .img-slot block below marks a spot where a figure should go. They are
-     numbered (IMAGE 01 … IMAGE 49) and anchored, so dariomanual.html#img-17
-     jumps straight to one.
-
-     To swap a placeholder for the real image, replace the whole
-     <div class="img-slot" id="img-NN"> … </div> block with:
-
-       <figure class="manual-figure">
-         <img src="images/FILENAME.png" alt="DESCRIBE THE SCREENSHOT">
-         <figcaption>THE CAPTION FROM THE PLACEHOLDER</figcaption>
-       </figure>
-
-     Use class="feature-figure" instead for a tall/portrait crop, and wrap two
-     or three figures in a div of class="figure-compare" to sit them side by side.
-
-     Delete this style block once every .img-slot has gone.
-     =========================================================================== -->
-<style>
-  .content .img-slot { border: 1.5px dashed #3a3a48; border-radius: 12px; background: #0e0e12; padding: 14px 16px; margin: 22px 0; }
-  .content .img-slot .img-slot-top { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-bottom: 9px; }
-  .content .img-slot .img-slot-num { font: 700 11px/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 1.2px; color: #050507; background: var(--osc-3); padding: 5px 8px; border-radius: 6px; }
-  .content .img-slot .img-slot-pri { font-size: 10px; font-weight: 700; line-height: 1; letter-spacing: 1px; text-transform: uppercase; padding: 4px 8px; border-radius: 999px; border: 1px solid; }
-  .content .img-slot .p-ess { color: var(--osc-2); border-color: rgba(123,217,87,0.45); background: rgba(123,217,87,0.08); }
-  .content .img-slot .p-rec { color: var(--osc-1); border-color: rgba(91,168,229,0.45); background: rgba(91,168,229,0.08); }
-  .content .img-slot .p-opt { color: var(--text-muted); border-color: var(--border); }
-  .content .img-slot code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; color: var(--text-dim); background: var(--bg-card-2); border: 1px solid var(--border); padding: 3px 7px; border-radius: 6px; }
-  .content .img-slot p { font-size: 13.5px; line-height: 1.55; margin: 0 0 6px; }
-  .content .img-slot p:last-child { margin-bottom: 0; }
-</style>
 </head>
 <body class="manual">
 
@@ -187,16 +156,16 @@
           <li><strong>Patterns that evolve on their own.</strong> Put a slow LFO on a generator and the pattern rewrites itself bar by bar. Changes land on the bar line, so it never sounds like a glitch.</li>
         </ul>
         <p>Underneath, one shared Scale and Key keeps all of it in tune, so you can push every control and still get music. See <a href="#melodic">9. How Melodic Sequencing Works</a>.</p>
+        <p><strong>Prefer a sequencer you already own?</strong> Any track can be played by AUv3 MIDI plug-ins instead of Dario's sequencer: a <strong>MIDI Generator</strong>, such as a step or generative sequencer, with an optional <strong>MIDI Effect</strong>, such as an arpeggiator, after it. They follow Dario's tempo and transport, and their editors open right on the SEQUENCE tab. Mix them freely: drive one track from Dario's sequencer and another from a hosted sequencer, or run a keyboard you play live through an arpeggiator. See <a href="#note-source">7.1 Note Source</a>.</p>
 
         <h3>Modulation and sidechain, built in</h3>
         <p><strong>Ten LFOs</strong> — two per track plus two general-purpose — each driving up to six destinations at once. As well as any hosted plug-in's parameters, they reach Dario's own mixer, its <em>sequencer generators</em> so patterns rewrite themselves bar by bar, and MIDI out to external gear. See <a href="#modulate">10. MODULATE Tab</a>.</p>
         <p>An <strong>integrated sidechain ducker</strong> gives you the pumping duck of a pad against a kick with no compressor to load or trigger bus to route — and its envelope is itself modulatable and playable from a slider. See <a href="#sidechain">6.4 Sidechain</a>.</p>
 
         <h3>A track can be anything</h3>
-        <p>Dario has <strong>four tracks</strong>. Before that number puts you off: <strong>four Dario tracks is not a four-part limit.</strong> A track hosts <em>any</em> AUv3, so an eight-part drum machine or a multitimbral workstation takes <strong>one</strong> of the four and brings every one of its own internal parts with it.</p>
-        <p>Four tracks is the size of the <em>performance surface</em> — how many things you can grab, mute, fade, roll and mix with your hands — not a cap on how many parts are playing. A four-track setup can easily be twenty parts of music.</p>
+        <p>Dario has <strong>four tracks</strong>. Before that number puts you off: <strong>four Dario tracks is not a four-part limit.</strong> A track hosts <em>any</em> AUv3, so an eight-part drum machine or a multitimbral workstation takes <strong>one</strong> of the four and brings every one of its own internal parts with it. A four-track setup can easily be twenty parts of music.</p>
         <p>There's a fifth track on the SEQUENCE tab: the <strong>FX track</strong>. It isn't a column on PERFORM — it's the effects column seen through the sequencer, with its own <a href="#param-locks">Parameter Lock</a> lanes for automating the whole rig. You mix it on PERFORM; you automate it on SEQUENCE.</p>
-        <p>On screen the tracks are labelled <span class="ui">VOICE 1</span>–<span class="ui">VOICE 4</span>, and this guide follows that label. Each is a full track: an instrument slot, two insert effects, its own mixer channel, two sends, its own sequencer lane and its own pair of LFOs.</p>
+        <p>On screen the tracks are labelled <span class="ui">TRACK 1</span>–<span class="ui">TRACK 4</span>. Each is a full track: an instrument slot, two insert effects, its own mixer channel, two sends, its own sequencer lane and its own pair of LFOs.</p>
         <p>What a track <em>is</em> depends on what you put in it and how you sequence it:</p>
         <ul>
           <li>A <strong>drum track</strong> — a six-part percussion grid sequencer (<strong>KICK · SNARE · CH · OH · CLAP · TOM</strong>), each sound with its own pattern, generator and density. That is six parts from one track.</li>
@@ -224,10 +193,10 @@
 
         <p>This guide covers every panel and control. If you're new to Dario, read <a href="#getting-started">3. Getting Started</a> and then work through the tabs. If you're after one feature, use the table of contents on the left.</p>
         <div class="callout note">
-          <strong>Dario, Bruno and Marco are family.</strong> Dario shares its visual language with the other Amici instruments, and its two built-in instruments are built from their engines — the <a href="#drum-kit">Dario Drum Kit</a> reuses Bruno's analog drum engines, and the <a href="#poly-synth">Dario Poly Synth</a> reuses Marco's synthesis blocks. You don't need either app to use them; they're included.
+          <strong>Dario, Bruno and Marco are family.</strong> <a href="bruno.html">Bruno</a> is a layered drum and pluck synth with four engines per drum, and <a href="marco.html">Marco</a> is a four-oscillator synth with independent shaping and dual hard sync. Both run as AUv3s inside Dario, and many of the Factory Grooveboxes are built around them, so with both installed those Grooveboxes load complete and ready to play. Get them on the App Store, separately or as the <a href="https://apps.apple.com/us/app-bundle/marco-synth-and-bruno-drum-synth-bundle/id6793535135" target="_blank" rel="noopener">Marco and Bruno bundle</a>.
         </div>
         <div class="callout tip">
-          <strong>You don't need to buy more plug-ins.</strong> Dario works with the AUv3s you already own, and ships with a drum kit, a polysynth, an effects chain and a MIDI monitor of its own. The Factory and Artist Grooveboxes are there to show what's possible, not to sell you a shopping list.
+          <strong>You don't need to buy more plug-ins.</strong> Dario works with the AUv3s you already own, and ships with a drum kit, a polysynth, an effects chain and a MIDI monitor of its own.
         </div>
       </section>
 
@@ -248,26 +217,7 @@
             <tr><td>iPad (base)</td><td>iPad (7th gen)</td><td>2019</td><td>A10 Fusion</td></tr>
           </tbody>
         </table>
-        <p>The single earliest-released iPad that can run Dario is the <strong>2018 iPad Pro</strong>.</p>
-
-        <h3>"Supported" and "runs comfortably" are not the same thing</h3>
-        <p>Dario is an out-of-process AUv3 <strong>host</strong>: it runs several third-party plug-ins as tracks and effects, sequences and mixes them, and drives live modulation on top. That workload is far heavier than a typical app.</p>
-        <ul>
-          <li>The <strong>2018 iPad Pro (A12X)</strong> is the oldest supported device but, thanks to its Pro-class chip, handles Dario's plug-in load well.</li>
-          <li>The <strong>iPad (7th gen, A10 Fusion, 3 GB RAM)</strong> is newer but has the weakest chip and least memory of any supported model — so it, not the 2018 Pro, is the real performance floor. Keep track and effect counts modest on it.</li>
-        </ul>
-        <p>As a rule of thumb, an <strong>A12-class chip or newer with at least 3 GB of RAM</strong> is the practical minimum for a full multi-track Groovebox. More capable iPads leave more headroom for dense setups and heavier plug-ins.</p>
-
-        <h3>Window scaling</h3>
-        <p>Dario's interface is a <strong>fixed landscape control surface</strong> designed at a floor size of 1000 × 720 pt. At that size or larger — any supported iPad full-screen — the layout fills the window normally. Make the window <strong>smaller</strong>, in Split View or Stage Manager, and the whole surface <strong>shrinks uniformly to fit</strong> rather than reflowing: text, sliders, buttons and spacing all scale down together. It is always on; there is no setting.</p>
-        <div class="img-slot" id="img-01">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 01</span><span class="img-slot-pri p-opt">Optional</span><code>images/dario-window-scaling.png</code></div>
-          <p><strong>Shoot:</strong> The same PERFORM screen twice, side by side: full-screen on the left, and Split View (roughly half width) on the right. Same Groovebox, same theme, so the only difference is the scale. The point is that nothing reflows or drops out — it just gets smaller.</p>
-          <p><strong>Caption:</strong> The whole control surface scales uniformly: the Split View layout is the full one, shrunk.</p>
-        </div>
-        <div class="callout note">
-          <strong>Scaling costs nothing musically.</strong> The shrink is a display transform only — it never touches the audio render thread, the sequencer clock, MIDI, or the hosted plug-ins' DSP. Touch mapping and plug-in window placement stay accurate at any scale.
-        </div>
+        <p>The single earliest-released iPad that can run Dario is the <strong>2018 iPad Pro</strong>. Hosting several plug-ins at once is demanding, so the newer but weaker <strong>iPad (7th gen, A10 Fusion)</strong> is the real performance floor, so keep the number of AUv3 plug-ins modest on it. For a Groovebox full of plug-ins, aim for an <strong>A12-class chip or newer with at least 3 GB of RAM</strong>.</p>
       </section>
 
       <section id="getting-started">
@@ -300,19 +250,17 @@
         <h2><span class="num">4</span>Interface Tour</h2>
         <p class="lead">Dario's screen has four fixed parts: the master strip across the top, a tab bar, the tab's own surface in the middle, and the bottom strip. The top and bottom strips are always visible, whichever tab you're on.</p>
 
-        <div class="img-slot" id="img-02">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 02</span><span class="img-slot-pri p-ess">Essential</span><code>images/dario-overview.png</code></div>
-          <p><strong>Shoot:</strong> Full-screen PERFORM tab on a loaded Factory Groovebox — all four tracks populated, plug-ins in the FX and MASTER slots, transport stopped. Classic theme. This is the establishing shot for the whole guide, so it wants a rig that looks busy and deliberate rather than empty. Consider adding callout labels for the four fixed parts: master strip, tab bar, tab surface, bottom strip. Save a few Snapshot pads first, so the right-hand end of the tab bar shows lit pads beside ● REC; label that pair as well.</p>
-          <p><strong>Caption:</strong> Dario's PERFORM tab: four tracks, the effects column, and the always-visible top and bottom strips.</p>
-        </div>
+        <figure class="manual-figure" id="img-02">
+          <img src="images/dario-overview.png" alt="Dario&#x27;s PERFORM tab: four tracks, the effects column, and the always-visible top and bottom strips." loading="lazy">
+          <figcaption>Dario's PERFORM tab: four tracks, the effects column, and the always-visible top and bottom strips.</figcaption>
+        </figure>
 
         <h3 id="master-strip">4.1 Master Strip</h3>
         <p>The strip across the top of the app, left to right:</p>
-        <div class="img-slot" id="img-03">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 03</span><span class="img-slot-pri p-ess">Essential</span><code>images/dario-master-strip.png</code></div>
-          <p><strong>Shoot:</strong> A tight, full-width crop of just the master strip — logo through to the hamburger. A Groovebox should be loaded so the pill shows a name, the Scale pill shows something other than the default, and the CPU/battery read-outs have real values. Crop tight: a wide, short image.</p>
-          <p><strong>Caption:</strong> The master strip, left to right: logo, Performance Lock, MIDI Learn, level meter, Groovebox, Scale, BPM, CPU and battery, and the menu.</p>
-        </div>
+        <figure class="manual-figure" id="img-03">
+          <img src="images/dario-master-strip.png" alt="The master strip, left to right: logo, Performance Lock, MIDI Learn, level meter, Groovebox, Scale, BPM, CPU and battery, and the menu." loading="lazy">
+          <figcaption>The master strip, left to right: logo, Performance Lock, MIDI Learn, level meter, Groovebox, Scale, BPM, CPU and battery, and the menu.</figcaption>
+        </figure>
         <ul>
           <li><strong>DARIO logo</strong> — the multi-coloured wordmark. It keeps its signature colours on every theme.</li>
           <li><strong>Performance Lock</strong> (padlock) — a live-use safety lock. Tap to arm or disarm; it shows a bold <span class="ui">🔒 LOCKED</span> chip when armed. Long-press to choose what it blocks. See <a href="#perf-lock">19. Performance Lock</a>.</li>
@@ -340,11 +288,10 @@
 
         <h3 id="bottom-strip">4.3 The Bottom Strip</h3>
         <p>Always visible beneath every tab:</p>
-        <div class="img-slot" id="img-04">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 04</span><span class="img-slot-pri p-rec">Recommended</span><code>images/dario-bottom-strip.png</code></div>
-          <p><strong>Shoot:</strong> Full-width crop of the bottom strip: the four tracks' MUTE / FADE / SOLO / ROLL rows, the transport block (Play, Record, SS, MB) and the right-edge master column (PAN, GAIN, SC, CLR). Catch it mid-performance — one track muted, another soloed — so the lit states are visible.</p>
-          <p><strong>Caption:</strong> The bottom strip stays visible on every tab: per-track buttons, the transport, and the master column.</p>
-        </div>
+        <figure class="manual-figure" id="img-04">
+          <img src="images/dario-bottom-strip.png" alt="The bottom strip stays visible on every tab: per-track buttons, the transport, and the master column." loading="lazy">
+          <figcaption>The bottom strip stays visible on every tab: per-track buttons, the transport, and the master column.</figcaption>
+        </figure>
         <ul>
           <li><strong>Under each track</strong> — four equal buttons: <strong>MUTE</strong>, <strong>FADE</strong>, <strong>SOLO</strong> and <strong>ROLL</strong>. FADE and ROLL are covered in <a href="#live-tools">14. Live Performance Tools</a>.</li>
           <li><strong>Under the effects column</strong> — the transport: a wide <strong>Play</strong>, then <strong>Record</strong> (arms automation while playing), <strong>SS</strong> (Snapshot) and <strong>MB</strong> (Master Button). To record <em>audio</em> — the master mix to a file — use <span class="ui">● REC</span> on the tab bar instead; see <a href="#session-recording">14.7 Session Recording</a>.</li>
@@ -357,11 +304,10 @@
 
         <h3 id="shared-controls">4.4 Shared Controls</h3>
         <p>The same building blocks appear throughout the app:</p>
-        <div class="img-slot" id="img-05">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 05</span><span class="img-slot-pri p-rec">Recommended</span><code>images/dario-shared-controls.png</code></div>
-          <p><strong>Shoot:</strong> A legend montage rather than a screen: one crop of each control in the table below, laid out in a row or grid and labelled — an empty dashed plug-in slot, a loaded slot, a plain vertical slider, a bipolar (Pan) slider, an assigned slider showing its link badge and slot number, a tile button in Momentary mode, a control carrying the red automation dot, a pill button, and the level meter. Assembled from crops, not one screenshot.</p>
-          <p><strong>Caption:</strong> The shared building blocks: slots, sliders, assignable controls and their badges.</p>
-        </div>
+        <figure class="manual-figure" id="img-05">
+          <img src="images/dario-shared-controls.png" alt="The shared building blocks: slots, sliders, assignable controls and their badges." loading="lazy">
+          <figcaption>The shared building blocks: slots, sliders, assignable controls and their badges.</figcaption>
+        </figure>
         <table class="param-table">
           <thead>
             <tr><th>Control</th><th>What it is</th></tr>
@@ -392,11 +338,10 @@
           <li><strong>Slide down</strong> to <strong>remove</strong> it.</li>
         </ul>
         <p>Dario's own plug-ins are pinned at the top of each picker, above the third-party list.</p>
-        <div class="img-slot" id="img-06">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 06</span><span class="img-slot-pri p-ess">Essential</span><code>images/dario-instrument-picker.png</code></div>
-          <p><strong>Shoot:</strong> The ADD INSTRUMENT picker open on a track's source slot, scrolled to the top so all of Dario's built-ins are visible and pinned above the third-party list — Dario Drum Kit, Dario Poly Synth, MIDI Out, Audio Input and External Instrument, each with its "Built-in ·" subtitle. A few recognisable third-party AUv3s should show below the divider.</p>
-          <p><strong>Caption:</strong> Dario's own instruments are pinned to the top of the picker, above every AUv3 on your iPad.</p>
-        </div>
+        <figure class="manual-figure" id="img-06">
+          <img src="images/dario-instrument-picker.png" alt="Dario&#x27;s own instruments are pinned to the top of the picker, above every AUv3 on your iPad." loading="lazy">
+          <figcaption>Dario's own instruments are pinned to the top of the picker, above every AUv3 on your iPad.</figcaption>
+        </figure>
 
         <h3>Plug-in windows</h3>
         <p>Hosted plug-ins open in floating windows you can drag and resize. Three settings under <strong>Menu → AUv3 Window Settings</strong> control them:</p>
@@ -409,11 +354,10 @@
           <strong>Open Windows is a resource dial.</strong> Every open window is live and drawing, so the cap is what keeps a rig with many plug-ins responsive. There's no dormant-placeholder state — a window is either open and running or closed.
         </div>
         <p>Hosted plug-in windows keep a neutral dark frame on every <a href="#themes">theme</a>, and the plug-in's own interface always draws in its own colours — Dario can't restyle a third-party plug-in.</p>
-        <div class="img-slot" id="img-07">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 07</span><span class="img-slot-pri p-rec">Recommended</span><code>images/dario-plugin-window.png</code></div>
-          <p><strong>Shoot:</strong> A third-party AUv3 open in a floating window over the PERFORM tab, so the neutral dark frame and the plug-in's own colours are both visible, and you can see Dario's surface still running behind it. Pick a plug-in whose UI is visually distinct from Dario's, and leave part of the track column showing.</p>
-          <p><strong>Caption:</strong> Hosted plug-ins open in floating windows over the app, in a neutral frame that doesn't fight the plug-in's own look.</p>
-        </div>
+        <figure class="manual-figure" id="img-07">
+          <img src="images/dario-plugin-window.png" alt="Hosted plug-ins open in floating windows over the app, in a neutral frame that doesn&#x27;t fight the plug-in&#x27;s own look." loading="lazy">
+          <figcaption>Hosted plug-ins open in floating windows over the app, in a neutral frame that doesn't fight the plug-in's own look.</figcaption>
+        </figure>
 
         <h3>Out-of-process hosting</h3>
         <p>Dario hosts AUv3s <strong>out of process</strong>, the same way AUM and Drambo do. Practically, that means a badly-behaved plug-in can crash without taking Dario down with it: the slot goes quiet, the rest of your rig keeps playing, and you can reload it.</p>
@@ -429,19 +373,17 @@
           <strong>Where the "fifth track" is.</strong> Elsewhere Dario describes the rig as five tracks. The fifth is the <strong>FX track</strong> — not a column here, but this same effects column (FX 1 / FX 2 / Master) seen through the sequencer, with its own SEQUENCE sub-tab, its own <a href="#param-locks">Parameter Lock</a> lanes and its own playhead. You mix it here; you automate it there.
         </div>
 
-        <div class="img-slot" id="img-08">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 08</span><span class="img-slot-pri p-ess">Essential</span><code>images/dario-perform.png</code></div>
-          <p><strong>Shoot:</strong> The PERFORM tab again, but framed on the surface itself rather than the whole app — four track columns and the FX 1 / FX 2 / MASTER column. Different Groovebox from IMAGE 02 if possible, with renamed tracks (DRUMS, BASS, PAD, LEAD) and several sliders showing assigned parameter names rather than P1–P8, so it reads as a real rig.</p>
-          <p><strong>Caption:</strong> The PERFORM tab: four tracks and the effects column.</p>
-        </div>
+        <figure class="manual-figure" id="img-08">
+          <img src="images/dario-perform.png" alt="The PERFORM tab: four tracks and the effects column." loading="lazy">
+          <figcaption>The PERFORM tab: four tracks and the effects column.</figcaption>
+        </figure>
 
         <h3 id="tracks">6.1 Tracks</h3>
         <p>Four tracks — <span class="osc-tag o1">TRACK 1</span> <span class="osc-tag o2">TRACK 2</span> <span class="osc-tag o3">TRACK 3</span> <span class="osc-tag o4">TRACK 4</span> — each a coloured column with the same layout. (The colours shown here are the Classic theme's; they follow whichever <a href="#themes">theme</a> you choose.)</p>
-        <div class="img-slot" id="img-09">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 09</span><span class="img-slot-pri p-ess">Essential</span><code>images/dario-track-column.png</code></div>
-          <p><strong>Shoot:</strong> A single track column, full height, cropped out of PERFORM and annotated with pointers to each part: the header with its cog, the three plug-in slots (instrument + two inserts), the two rows of P1–P8 sliders, the mixer row (FX 1, FX 2, Pan, Vol) and the six B1–B6 buttons. This is the anatomy diagram for the whole tab — worth annotating properly.</p>
-          <p><strong>Caption:</strong> One track, top to bottom: three plug-in slots, eight assignable sliders, the mixer row and six buttons.</p>
-        </div>
+        <figure class="manual-figure" id="img-09">
+          <img src="images/dario-track-column.png" alt="One track, top to bottom: three plug-in slots, eight assignable sliders, the mixer row and six buttons." loading="lazy" style="max-width: 274px; margin: 0 auto;">
+          <figcaption>One track, top to bottom: three plug-in slots, eight assignable sliders, the mixer row and six buttons.</figcaption>
+        </figure>
         <ul>
           <li><strong>Three plug-in slots</strong> — the first hosts an <strong>Instrument</strong> AUv3 (or one of Dario's built-in instruments, or a hardware input); the other two host <strong>Effect</strong> AUv3s as inserts.</li>
           <li><strong>Two rows of four sliders (P1–P8)</strong> — general-purpose sliders you can assign to any parameter of any plug-in in this track. Long-press to map. See <a href="#assign">12. Assigning Controls</a>.</li>
@@ -470,11 +412,10 @@
         <h3 id="sidechain">6.4 Sidechain</h3>
         <p>The <strong>SC</strong> button under the GAIN fader is Dario's MIDI-triggered ducker — the classic pumping duck of a pad or bass against a kick. <strong>Tap</strong> it to switch the ducking on and off; <strong>long-press</strong> for its settings.</p>
         <p>In the settings fly-out:</p>
-        <div class="img-slot" id="img-10">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 10</span><span class="img-slot-pri p-rec">Recommended</span><code>images/dario-sidechain.png</code></div>
-          <p><strong>Shoot:</strong> The sidechain fly-out from a long-press on SC, showing SOURCE SOUND (set to a named GM drum such as Kick, with the LEARN control visible) and the Depth / Attack / Hold / Release envelope faders. Ideally with a Dario Drum Kit loaded on the source track so the defaulting behaviour is what's on screen.</p>
-          <p><strong>Caption:</strong> Long-press SC for the ducker: which sound triggers it, and the shape of the duck.</p>
-        </div>
+        <figure class="manual-figure" id="img-10">
+          <img src="images/dario-sidechain.png" alt="Long-press SC for the ducker: which sound triggers it, and the shape of the duck." loading="lazy" style="max-width: 356px; margin: 0 auto;">
+          <figcaption>Long-press SC for the ducker: which sound triggers it, and the shape of the duck.</figcaption>
+        </figure>
         <ul>
           <li><strong>SOURCE SOUND</strong> narrows which of the source track's notes trigger the duck — by General MIDI drum name, a raw note number, <span class="ui">ANY</span> note, or tap-to-<strong>LEARN</strong> (trigger the pad or step you want and Dario captures it). It defaults to <strong>Kick</strong> when the source is a Dario Drum Kit.</li>
           <li><strong>Depth · Attack · Hold · Release</strong> shape the duck envelope.</li>
@@ -495,11 +436,10 @@
         <h3 id="playheads">6.6 Transport Playheads</h3>
         <p>A thin strip of step lights sits just below the tab bar — <strong>five playheads</strong>, one per track in the track colour, plus one for <strong>FX 1</strong>. While the transport plays, each lights its current step and advances, wrapping at the loop end so you can see when a lane is about to restart.</p>
         <p>This strip is <strong>visible on every tab</strong>, so you always have a transport reference no matter where you're working.</p>
-        <div class="img-slot" id="img-11">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 11</span><span class="img-slot-pri p-opt">Optional</span><code>images/dario-playheads.png</code></div>
-          <p><strong>Shoot:</strong> A very tight, full-width crop of the playhead strip below the tab bar while the transport is running — five rows of step lights (four track colours plus the FX track), each with its current step lit and the lanes visibly at different positions because their LENGTH and DIV/MULT differ. Freeze mid-bar so the offsets are obvious.</p>
-          <p><strong>Caption:</strong> Five playheads — one per track, plus the FX track on its own clock.</p>
-        </div>
+        <figure class="manual-figure" id="img-11">
+          <img src="images/dario-playheads.png" alt="Five playheads — one per track, plus the FX track on its own clock." loading="lazy">
+          <figcaption>Five playheads — one per track, plus the FX track on its own clock.</figcaption>
+        </figure>
         <p>Each track's playhead follows that track's own sequencer settings — <strong>DIV/MULT</strong> and <strong>LENGTH</strong> — when it's in <span class="ui">SEQ</span> mode. In <span class="ui">AUv3</span> or <span class="ui">EXT</span> mode, where the built-in pattern isn't the note source, it shows a neutral 16-step, one-bar reference instead. The fifth column is the <a href="#plock-fx">FX track</a>, which runs on its own clock — so it can step at a different speed and direction from everything else.</p>
       </section>
 
@@ -508,19 +448,17 @@
         <p class="lead">An <strong>algorithmic step sequencer</strong> in <strong>five sub-tabs</strong> — one for each of the four tracks, plus the <strong>FX track</strong> — so you work on one track full-size instead of cramming all of them onto one screen.</p>
         <p>The sub-tab bar sits under the playhead strip, coloured to match the tracks and lined up with the playhead columns above it. Each track decides <em>how</em> it's played and, for the built-in sequencer, <em>what</em> it plays: a rhythm layered with a pitch engine, all snapped to the global Scale and Key, plus <a href="#param-locks">Parameter Lock</a> lanes to automate anything per step. Everything here is saved with the <a href="#grooveboxes">Groovebox</a>.</p>
         <p>A sub-tab is a <strong>vertical mode column on the left</strong> and the editing <strong>body</strong> on the right.</p>
-        <div class="img-slot" id="img-12">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 12</span><span class="img-slot-pri p-ess">Essential</span><code>images/dario-sequence.png</code></div>
-          <p><strong>Shoot:</strong> A whole SEQUENCE sub-tab on a MONO track — the five-tab bar across the top with this track selected, the vertical SEQ / AUv3 / EXT column on the left, and the stacked STEPS → NOTES → PARAMETER LOCK lanes filling the body, each with its tinted header bar. Transport running so the playhead rings show. This is the establishing shot for section 7.</p>
-          <p><strong>Caption:</strong> One track, full-size: the mode column on the left, the stacked lanes on the right.</p>
-        </div>
+        <figure class="manual-figure" id="img-12">
+          <img src="images/dario-sequence.png" alt="One track, full-size: the mode column on the left, the stacked lanes on the right." loading="lazy">
+          <figcaption>One track, full-size: the mode column on the left, the stacked lanes on the right.</figcaption>
+        </figure>
 
         <h3 id="note-source">7.1 Note Source — SEQ / AUv3 / EXT</h3>
         <p>Three square buttons at the top of the <strong>left column</strong> pick the track's <strong>note source</strong>; exactly one is active. Below them the column shows that source's context — the DRUMS / MONO / POLY lane-type buttons under SEQ, or the hosted MIDI plug-in slots under AUv3 and EXT. Stacking the mode vertically leaves the full width for the sequencer.</p>
-        <div class="img-slot" id="img-13">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 13</span><span class="img-slot-pri p-rec">Recommended</span><code>images/dario-note-source.png</code></div>
-          <p><strong>Shoot:</strong> The left mode column with AUv3 active, showing the Generator and Processor slots loaded beneath it, and enough of the body to the right to show a plug-in editor docked into it. A second variant with EXT active shows the live-play path.</p>
-          <p><strong>Caption:</strong> The left column picks the note source and carries its context; the body shows the result.</p>
-        </div>
+        <figure class="manual-figure" id="img-13">
+          <img src="images/dario-note-source.png" alt="The left column picks the note source and carries its context; the body shows the result." loading="lazy">
+          <figcaption>The left column picks the note source and carries its context; the body shows the result.</figcaption>
+        </figure>
         <table class="param-table">
           <thead>
             <tr><th>Mode</th><th>What drives the track</th></tr>
@@ -578,11 +516,10 @@
           <li><strong>The sliders row</strong> — the current algorithm's continuous parameters, as small draggable sliders with <span class="ui">‹</span> <span class="ui">›</span> nudges and a live read-out.</li>
         </ol>
         <p>Each track has its own playhead; all of them lock to the shared transport.</p>
-        <div class="img-slot" id="img-14">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 14</span><span class="img-slot-pri p-ess">Essential</span><code>images/dario-steps-page.png</code></div>
-          <p><strong>Shoot:</strong> One track's STEPS lane, annotated with the three rows called out: the 16-step surface (with the white playhead ring on the sounding step and the beat accents visible), the buttons row (ALGO, VEL, DIV/MULT, PLAY DIR, GROOVE, LENGTH, RATCHET, CHANNEL) and the sliders row. Put the lane on EUCLID so PULSES and ROTATE are showing in the slider row.</p>
-          <p><strong>Caption:</strong> Every lane is three rows: the 16-step surface, the buttons row, and the current generator's sliders.</p>
-        </div>
+        <figure class="manual-figure" id="img-14">
+          <img src="images/dario-steps-page.png" alt="Every lane is three rows: the 16-step surface, the buttons row, and the current generator&#x27;s sliders." loading="lazy">
+          <figcaption>Every lane is three rows: the 16-step surface, the buttons row, and the current generator's sliders.</figcaption>
+        </figure>
 
         <h3 id="steps-page">7.3 STEPS — the Rhythm</h3>
 
@@ -617,11 +554,10 @@
           <li><strong>NOTE</strong> — <span class="ui">DRUMS</span> only, sitting to the right of CHANNEL: the <strong>MIDI note</strong> the selected <strong>SOUND</strong> sends to the track's instrument, so you can line each lane up with whatever pad your drum plug-in maps. It's a <strong>two-stage palette</strong> across the step surface — tap an <strong>octave</strong> first (<span class="ui">OCT −1</span> … <span class="ui">OCT 9</span>, the full MIDI range, with octaves 2 and 3 flagged as the <span class="ui">GM KIT</span> and <span class="ui">GM PERC</span> ranges), then the <strong>semitone</strong> (<span class="ui">C</span> … <span class="ui">B</span>). In the second stage a <span class="ui">‹ BACK</span> cell on the far left returns to the octave list, and <span class="ui">OCT −</span> / <span class="ui">OCT +</span> cells bracket the twelve notes so you can shift octave without leaving the note view. General MIDI drum names (Kick, Snare, CH, OH, Clap, Tom, Crash, Ride…) ride along as labels, so the standard kit notes are easy to find. The button shows the current note — <span class="ui">C2</span> — and lights when it's moved off that sound's GM default. Each sound keeps its own note.</li>
         </ul>
 
-        <div class="img-slot" id="img-15">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 15</span><span class="img-slot-pri p-rec">Recommended</span><code>images/dario-step-editor.png</code></div>
-          <p><strong>Shoot:</strong> The same lane with RATCHET (or VEL) armed, so the 16 cells have become a per-step editor — bars of different heights across the grid, with the values readable. This is the "the surface doubles as an editor" idea, which is hard to picture from text alone. RATCHET is the more visually obvious of the two.</p>
-          <p><strong>Caption:</strong> Tap a per-step button and the 16 cells become that editor — here, ratchet counts per step.</p>
-        </div>
+        <figure class="manual-figure" id="img-15">
+          <img src="images/dario-step-editor.png" alt="Tap a per-step button and the 16 cells become that editor — here, ratchet counts per step." loading="lazy">
+          <figcaption>Tap a per-step button and the 16 cells become that editor — here, ratchet counts per step.</figcaption>
+        </figure>
         <div class="callout tip">
           <strong>NOTE is how you match a third-party drum plug-in.</strong> Dario's own <a href="#drum-kit">Drum Kit</a> follows the General MIDI map, so the defaults line up with no work. A sampler or drum machine with its own layout won't — point each sound's NOTE at the pad you want and the lane plays it, with nothing to re-program inside the plug-in.
         </div>
@@ -646,11 +582,10 @@
 
         <h4>ALGO — the pitch generator</h4>
         <p>Sets each step's note (or, in POLY, the chord root). Every generator writes into a per-step pitch line you can view and hand-edit with the <strong>PITCH</strong> editor, and every note is snapped to the global Scale and Key.</p>
-        <div class="img-slot" id="img-16">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 16</span><span class="img-slot-pri p-ess">Essential</span><code>images/dario-notes-page.png</code></div>
-          <p><strong>Shoot:</strong> A MONO lane's NOTES page with the PITCH editor showing a real melodic line — cells at varying heights, each showing its semitone offset and in-key note name, a few cells dimmed where the step is off. Put the lane on TURING or WALK so the line looks generated rather than drawn. Include the buttons row (PROG, PROG ALGO, ARP, CHORD, INV, OCTAVE, TIE, GATE), with a progression on so PROG ALGO shows, and the DICE button.</p>
-          <p><strong>Caption:</strong> The NOTES page: a per-step pitch line, with each cell showing its offset and the in-key note it lands on.</p>
-        </div>
+        <figure class="manual-figure" id="img-16">
+          <img src="images/dario-notes-page.png" alt="The NOTES page: a per-step pitch line, with each cell showing its offset and the in-key note it lands on." loading="lazy">
+          <figcaption>The NOTES page: a per-step pitch line, with each cell showing its offset and the in-key note it lands on.</figcaption>
+        </figure>
         <table class="param-table">
           <thead>
             <tr><th>Generator</th><th>What it does</th><th>Sliders</th></tr>
@@ -707,11 +642,10 @@
           <li><strong>Nine curated genre styles</strong>, listed alphabetically — <span class="ui">AFRO · AMBIENT · D&amp;B · FUNK · HIP-HOP · HOUSE · POP · R&amp;B · TECHNO</span>. Each is a <strong>bank of 8</strong> progressions (a signature one first, then popular alternates), each shown as the genre word over its roman-numeral shape — TECHNO's default is <span class="ui">i–VII</span>.</li>
         </ul>
         <p><strong>Picking one.</strong> Open the PROG palette, then <strong>tap</strong> a style to load its signature progression, or <strong>slide up and down on its cell</strong> to scrub through that style's eight. The cell shows the current shape, an <span class="ui">n/8</span> index, and a vertical segmented bar, so it reads as a slider. The palette <strong>stays open</strong> so you can audition styles and variations; it closes when you tap PROG again or move to another button. With a curated style chosen, a single <strong>PRESET</strong> scrubber appears in the slider row so you can keep adjusting with the palette closed.</p>
-        <div class="img-slot" id="img-17">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 17</span><span class="img-slot-pri p-rec">Recommended</span><code>images/dario-prog-palette.png</code></div>
-          <p><strong>Shoot:</strong> The PROG palette open over the 16-step surface, showing OFF and GEN alongside the nine genre cells — each with its genre word, its roman-numeral shape, the n/8 index and the vertical segmented bar. Have one style selected so its cell is lit and the PRESET scrubber is visible in the slider row below.</p>
-          <p><strong>Caption:</strong> The PROG palette: nine genre banks of eight, each cell scrubbing through its progressions.</p>
-        </div>
+        <figure class="manual-figure" id="img-17">
+          <img src="images/dario-prog-palette.png" alt="The PROG palette: nine genre banks of eight, each cell scrubbing through its progressions." loading="lazy">
+          <figcaption>The PROG palette: nine genre banks of eight, each cell scrubbing through its progressions.</figcaption>
+        </figure>
         <div class="callout note">
           <strong>PROG constrains CHORD.</strong> While a progression is active, CHORD offers only the in-key diatonic voicings (DIA / DIA7 / DIA9) — and snaps to DIA if it was on a fixed shape — so a progression always tracks musically.
         </div>
@@ -774,11 +708,10 @@
           <li>Choosing GRIDS <strong>switches all three of KICK / SNARE / CH to GRIDS at once</strong> — they're one system and can't be half-on. Switch any one of them back to another ALGO to drop it out of the map while the other two keep running.</li>
         </ul>
         <p>You can see which generator each drum is using at a glance on the GRID view: each lane has a small <strong>ALGO button</strong> in the left gutter, lit when it's anything other than MANUAL. Tap it to jump to that sound's STEPS lane.</p>
-        <div class="img-slot" id="img-18">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 18</span><span class="img-slot-pri p-rec">Recommended</span><code>images/dario-grids.png</code></div>
-          <p><strong>Shoot:</strong> A DRUMS track with GRIDS running: the GRID view showing all six drum lanes, with KICK / SNARE / CH carrying interlocking generated patterns and their ALGO buttons lit in the left gutter, while OH / CLAP / TOM sit on their own patterns. Include the X · Y · CHAOS · FILL sliders. If it's easier to read as two shots, a second at a different X/Y position makes the map idea land.</p>
-          <p><strong>Caption:</strong> GRIDS drives KICK, SNARE and CH from one X / Y position, with FILL set per sound.</p>
-        </div>
+        <figure class="manual-figure" id="img-18">
+          <img src="images/dario-grids.png" alt="GRIDS drives KICK, SNARE and CH from one X / Y position, with FILL set per sound." loading="lazy">
+          <figcaption>GRIDS drives KICK, SNARE and CH from one X / Y position, with FILL set per sound.</figcaption>
+        </figure>
 
         <h4>The four controls</h4>
         <table class="param-table">
@@ -834,11 +767,10 @@
 
         <h3 id="plock-editor">8.2 The Lane Editor</h3>
         <p>The <strong>PARAMETER LOCK</strong> section sits at the bottom of each track's SEQUENCE sub-tab, under STEPS (and NOTES, on a MONO or POLY track).</p>
-        <div class="img-slot" id="img-43">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 43</span><span class="img-slot-pri p-ess">Essential</span><code>images/dario-parameter-lock.png</code></div>
-          <p><strong>Shoot:</strong> The PARAMETER LOCK section on a MONO track, with the STEPS grid above it in frame so the column alignment is obvious. Several lanes assigned so their tabs show real target names, one lane selected with a sparse pattern of locks (four or five locked steps at different heights, the rest unlocked), and the playhead ring visible. One other tab dimmed to show a bypassed lane.</p>
-          <p><strong>Caption:</strong> A lock lane: sixteen values over sixteen L toggles, column-aligned with the steps above.</p>
-        </div>
+        <figure class="manual-figure" id="img-43">
+          <img src="images/dario-parameter-lock.png" alt="A lock lane: sixteen values over sixteen L toggles, column-aligned with the steps above." loading="lazy">
+          <figcaption>A lock lane: sixteen values over sixteen L toggles, column-aligned with the steps above.</figcaption>
+        </figure>
         <ul>
           <li><strong>Lane tabs P1–P6</strong> — tap one to edit it. A tab shows its target's name once assigned (<span class="ui">Cutoff</span>, <span class="ui">FX 1 Send</span>, <span class="ui">CC 74</span>) and stays grey while empty. A bypassed lane reads dimmed.</li>
           <li><strong>ASSIGN / TARGET</strong> — opens the assign dialog for the selected lane. It reads ASSIGN when the lane is empty, TARGET once something's on it.</li>
@@ -865,11 +797,10 @@
         <div class="callout tip">
           <strong>The separate clock is the interesting part.</strong> Point an FX lane at Track 2's filter and you can sweep it on a half-speed, reversed playhead while Track 2's own notes run forward at full speed — cross-rhythm modulation a per-track lock can't give you.
         </div>
-        <div class="img-slot" id="img-44">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 44</span><span class="img-slot-pri p-rec">Recommended</span><code>images/dario-fx-subtab.png</code></div>
-          <p><strong>Shoot:</strong> The FX sub-tab: the sub-tab bar at the top with FX selected (the four track tabs visible alongside it, in their colours), the CONFIG row showing a DIV/MULT other than ×1 and a reversed PLAY DIR, and two or three lanes assigned to targets on different tracks so the cross-rig reach is evident.</p>
-          <p><strong>Caption:</strong> The FX sub-tab: six lock lanes that reach the whole rig, on their own clock.</p>
-        </div>
+        <figure class="manual-figure" id="img-44">
+          <img src="images/dario-fx-subtab.png" alt="The FX sub-tab: six lock lanes that reach the whole rig, on their own clock." loading="lazy">
+          <figcaption>The FX sub-tab: six lock lanes that reach the whole rig, on their own clock.</figcaption>
+        </figure>
 
         <h3 id="plock-live">8.5 Dropping Lanes In and Out</h3>
         <p>A lane's ON/OFF is itself assignable, so whole lanes of automation can come and go mid-set:</p>
@@ -1087,11 +1018,10 @@
           <li><strong>LFO A / LFO B</strong> — two general-purpose LFOs in their own accent colour. They can reach every plug-in on the PERFORM tab, including FX 1, FX 2 and Master, so there's no separate FX LFO.</li>
         </ul>
 
-        <div class="img-slot" id="img-19">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 19</span><span class="img-slot-pri p-ess">Essential</span><code>images/dario-modulate.png</code></div>
-          <p><strong>Shoot:</strong> The full MODULATE tab — the 2 × 5 grid of ten LFO cards. Have a mix of states: a few running with targets assigned, at least one switched off so the dimmed card with its still-bright ON/OFF button is visible, and the track cards clearly in their track colours against LFO A / B in the general accent.</p>
-          <p><strong>Caption:</strong> Ten LFOs in a fixed 2 × 5 grid: two per track, plus two general-purpose.</p>
-        </div>
+        <figure class="manual-figure" id="img-19">
+          <img src="images/dario-modulate.png" alt="Ten LFOs in a fixed 2 × 5 grid: two per track, plus two general-purpose." loading="lazy">
+          <figcaption>Ten LFOs in a fixed 2 × 5 grid: two per track, plus two general-purpose.</figcaption>
+        </figure>
         <h3 id="lfo-card">10.2 Card Controls</h3>
         <p><strong>Top row:</strong></p>
         <ul>
@@ -1114,18 +1044,16 @@
           </tbody>
         </table>
 
-        <div class="img-slot" id="img-20">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 20</span><span class="img-slot-pri p-rec">Recommended</span><code>images/dario-lfo-card.png</code></div>
-          <p><strong>Shoot:</strong> One LFO card, enlarged and annotated: the top row (wand, BIPOLAR, ON/OFF), the shape row, SYNC and GATE, and the four faders (RATE, RANGE with both handles apart, FADE, PHASE). Set SYNC on so RATE reads as a musical division rather than Hz.</p>
-          <p><strong>Caption:</strong> One LFO card: shape, sync, and the four faders that set rate, depth, fade-in and start phase.</p>
-        </div>
+        <figure class="manual-figure" id="img-20">
+          <img src="images/dario-lfo-card.png" alt="One LFO card: shape, sync, and the four faders that set rate, depth, fade-in and start phase." loading="lazy" style="max-width: 269px; margin: 0 auto;">
+          <figcaption>One LFO card: shape, sync, and the four faders that set rate, depth, fade-in and start phase.</figcaption>
+        </figure>
         <h3 id="lfo-assign">10.3 The Assign Card — Up to Six Targets</h3>
         <p>Tap <strong>Assign</strong>. One LFO can drive <strong>up to six destinations at once</strong>, listed under <strong>CURRENT TARGETS</strong>. Each target row has its own:</p>
-        <div class="img-slot" id="img-21">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 21</span><span class="img-slot-pri p-rec">Recommended</span><code>images/dario-lfo-assign.png</code></div>
-          <p><strong>Shoot:</strong> The Assign card with four or five varied targets in CURRENT TARGETS — a plug-in parameter, a Mixer target, a Sequencer target (GRIDS X, say) and the Sidechain — each showing its DEPTH, INV and ✕, with one INV engaged. Below the list, the PLUG-IN PARAMETER / BUILT-IN / SEND MIDI sections should be visible.</p>
-          <p><strong>Caption:</strong> One LFO, up to six destinations — each with its own depth and inversion.</p>
-        </div>
+        <figure class="manual-figure" id="img-21">
+          <img src="images/dario-lfo-assign.png" alt="One LFO, up to six destinations — each with its own depth and inversion." loading="lazy" style="max-width: 462px; margin: 0 auto;">
+          <figcaption>One LFO, up to six destinations — each with its own depth and inversion.</figcaption>
+        </figure>
         <ul>
           <li><strong>DEPTH</strong> (1–100 %) — how much of the LFO's swing that destination uses. 100 % is the full RANGE sweep; around 1 % is almost frozen.</li>
           <li><strong>INV</strong> — that destination follows the LFO inverted.</li>
@@ -1175,11 +1103,10 @@
 
         <h3 id="scale-manual">11.1 MANUAL</h3>
         <p>The classic picker: a <strong>Key</strong> palette (C…B) over a <strong>Scale</strong> palette of fourteen presets — Major, Natural Minor, the modes, Harmonic and Melodic Minor, the pentatonics, Blues, Whole Tone and Chromatic. Pick any key and any scale directly. This is the full, unconstrained picker; choose <strong>Chromatic</strong> for no snapping.</p>
-        <div class="img-slot" id="img-22">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 22</span><span class="img-slot-pri p-rec">Recommended</span><code>images/dario-scale-manual.png</code></div>
-          <p><strong>Shoot:</strong> The Scale fly-out on its MANUAL tab: the Key palette over the fourteen-scale palette, with a key and scale selected so the active states show. Pairs with IMAGE 23 — shoot both at the same size so they can sit side by side in a figure-compare.</p>
-          <p><strong>Caption:</strong> MANUAL: pick any key and any of the fourteen scales directly.</p>
-        </div>
+        <figure class="manual-figure" id="img-22">
+          <img src="images/dario-scale-manual.png" alt="MANUAL: pick any key and any of the fourteen scales directly." loading="lazy" style="max-width: 576px; margin: 0 auto;">
+          <figcaption>MANUAL: pick any key and any of the fourteen scales directly.</figcaption>
+        </figure>
 
         <h3 id="scale-finder">11.2 GENRE / EMOTION Finder</h3>
         <p>A filter finder that helps you land on a scale and key that fits the music you're making, without needing theory. Three columns work as filters, left to right:</p>
@@ -1189,11 +1116,10 @@
           <li><strong>SCALE + KEY</strong> — the concrete combinations matching the first two columns. Tap one to apply it; a check marks the active choice.</li>
         </ol>
         <p>Either filter can be left on ALL. Pick a genre to see its most-common scales and keys; pick an emotion to see the ones that evoke that feeling; pick both to see the overlap. If a combination has no matches, the result column says so and suggests widening a filter back to ALL. With both on ALL, it lists the whole curated set.</p>
-        <div class="img-slot" id="img-23">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 23</span><span class="img-slot-pri p-rec">Recommended</span><code>images/dario-scale-finder.png</code></div>
-          <p><strong>Shoot:</strong> The Scale fly-out on its GENRE / EMOTION tab, with a genre selected in the first column and an emotion in the second, so the third column shows a narrowed list of Scale + Key results with the active one ticked. Pick a combination that returns two or three results rather than one. Pairs with IMAGE 22.</p>
-          <p><strong>Caption:</strong> GENRE / EMOTION: filter by the music you're making, or the feeling you're after.</p>
-        </div>
+        <figure class="manual-figure" id="img-23">
+          <img src="images/dario-scale-finder.png" alt="GENRE / EMOTION: filter by the music you&#x27;re making, or the feeling you&#x27;re after." loading="lazy" style="max-width: 576px; margin: 0 auto;">
+          <figcaption>GENRE / EMOTION: filter by the music you're making, or the feeling you're after.</figcaption>
+        </figure>
         <div class="callout note">
           <strong>How the emotion filter matches.</strong> A feeling lives mainly in the <strong>mode</strong>, not the exact key — so choosing an emotion surfaces <em>every</em> key of that mode, not just one root. Choosing a genre narrows to that genre's own recommended combinations, in most-common-first order.
         </div>
@@ -1268,11 +1194,10 @@
         <h3>Opening the assign dialog</h3>
         <p><strong>Long-press</strong> an assignable control: the <strong>P1–P8</strong> sliders on a track, <strong>P1–P4</strong> on an FX card, or any of the tile <strong>buttons</strong>.</p>
         <p>A themed fly-out opens. Everything you set is <strong>staged</strong> — nothing changes until you tap <strong>SAVE</strong>. <strong>CANCEL</strong>, the <strong>✕</strong>, or tapping outside discards it. The sections, top to bottom:</p>
-        <div class="img-slot" id="img-24">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 24</span><span class="img-slot-pri p-ess">Essential</span><code>images/dario-assign-dialog.png</code></div>
-          <p><strong>Shoot:</strong> The assign fly-out from a long-press on a track P-slider, with all its sections visible: SLIDER NAME, PLUG-IN PARAMETER (a parameter already picked, so the section shows its selection and ✕), BUILT-IN and SEND MIDI. Showing two destinations filled at once makes the "several destinations from one control" point directly.</p>
-          <p><strong>Caption:</strong> Long-press any assignable control: one slider can drive a plug-in parameter, a built-in target and a MIDI message at once.</p>
-        </div>
+        <figure class="manual-figure" id="img-24">
+          <img src="images/dario-assign-dialog.png" alt="Long-press any assignable control: one slider can drive a plug-in parameter, a built-in target and a MIDI message at once." loading="lazy" style="max-width: 376px; margin: 0 auto;">
+          <figcaption>Long-press any assignable control: one slider can drive a plug-in parameter, a built-in target and a MIDI message at once.</figcaption>
+        </figure>
         <ul>
           <li><strong>SLIDER NAME / BUTTON NAME</strong> — an optional short label shown on the control. Leave it blank to fall back to the parameter name.</li>
           <li><strong>BEHAVIOUR</strong> (buttons only) — <strong>Toggle</strong> (a tap latches between min and max) or <strong>Momentary</strong> (max while held, back to min on release).</li>
@@ -1336,11 +1261,10 @@
             <tr><td><strong>Red dot</strong></td><td>Top-centre</td><td>The control has recorded <a href="#automation">automation</a>.</td></tr>
           </tbody>
         </table>
-        <div class="img-slot" id="img-25">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 25</span><span class="img-slot-pri p-rec">Recommended</span><code>images/dario-badges.png</code></div>
-          <p><strong>Shoot:</strong> A tight crop of two or three adjacent sliders carrying different badges: one with the link badge and its parameter name, one under LFO control showing the waveform badge (and visibly dimmed/locked), and one carrying the red automation dot. Side by side in one crop, so the badges can be compared.</p>
-          <p><strong>Caption:</strong> The badges: link for a mapped parameter, a waveform when an LFO owns it, a red dot for recorded automation.</p>
-        </div>
+        <figure class="manual-figure" id="img-25">
+          <img src="images/dario-badges.png" alt="The badges: link for a mapped parameter, a waveform when an LFO owns it, a red dot for recorded automation." loading="lazy" style="max-width: 192px; margin: 0 auto;">
+          <figcaption>The badges: link for a mapped parameter, a waveform when an LFO owns it, a red dot for recorded automation.</figcaption>
+        </figure>
         <p><strong>When an LFO owns a parameter.</strong> If an LFO is driving the same plug-in parameter a slider is mapped to, they'd fight over one value — so the LFO takes priority. The slider <strong>follows the LFO</strong> (you'll see it move), shows the waveform tag, and <strong>manual dragging is disabled</strong>. Turn the LFO off to take back hands-on control. Long-press still opens the assign dialog, so you can change or remove the mapping.</p>
         <p>The same rule applies to a <strong>SEND MIDI</strong> collision: if a slider sends a CC and that track's LFO is sweeping the same message, the LFO wins. A slider only locks against the <em>matching</em> target — a slider on CC 15 stays free while the LFO drives CC 16.</p>
 
@@ -1386,11 +1310,10 @@
           <li><strong>Everything on the tab</strong> — <strong>hold</strong> CLR to clear all automation on the PERFORM tab at once.</li>
         </ul>
         <p>You can also long-press a single slider or button and choose <strong>Clear Automation</strong> from its config dialog.</p>
-        <div class="img-slot" id="img-26">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 26</span><span class="img-slot-pri p-opt">Optional</span><code>images/dario-clr-armed.png</code></div>
-          <p><strong>Shoot:</strong> The PERFORM tab with CLR armed and lit, showing several automated controls wearing the red eraser. Worth catching because the armed state changes the look of every automated control at once, which is hard to picture from the text.</p>
-          <p><strong>Caption:</strong> With CLR armed, every automated control shows a red eraser — tap one to clear just its automation.</p>
-        </div>
+        <figure class="manual-figure" id="img-26">
+          <img src="images/dario-clr-armed.png" alt="With CLR armed, every automated control shows a red eraser — tap one to clear just its automation." loading="lazy">
+          <figcaption>With CLR armed, every automated control shows a red eraser — tap one to clear just its automation.</figcaption>
+        </figure>
         <div class="callout note">
           <strong>CLR is never batched</strong> by the Master Button — see <a href="#master-button">14.4 MB — Master Button</a>.
         </div>
@@ -1437,11 +1360,10 @@
 
         <h3 id="track-cog">14.3 Track Settings (the cog)</h3>
         <p>Each TRACK section header has a small <strong>cog</strong> on its far left. Tap it for that track's settings popover.</p>
-        <div class="img-slot" id="img-27">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 27</span><span class="img-slot-pri p-rec">Recommended</span><code>images/dario-track-cog.png</code></div>
-          <p><strong>Shoot:</strong> The track settings popover open from a TRACK header cog, showing FADE CYCLES and the four ROLL rows (RATE, RAMP, LAUNCH/STOP, NOTE). Have ROLL → NOTE set to a named GM drum rather than CURRENT, so the note picker's behaviour is visible, and shoot it on a track with a Dario Drum Kit loaded.</p>
-          <p><strong>Caption:</strong> The TRACK cog: fade length, and the four settings that shape this track's roll.</p>
-        </div>
+        <figure class="manual-figure" id="img-27">
+          <img src="images/dario-track-cog.png" alt="The TRACK cog: fade length, and the four settings that shape this track&#x27;s roll." loading="lazy" style="max-width: 296px; margin: 0 auto;">
+          <figcaption>The TRACK cog: fade length, and the four settings that shape this track's roll.</figcaption>
+        </figure>
         <ul>
           <li><strong>FADE CYCLES</strong> — how many transport loops a FADE takes for this track. Step through <span class="ui">1, 2, 3, 4, 6, 8, 12, 16, 32, 64, 128</span> (default <strong>2</strong>). Higher values give long, gradual swells; low values are quick fades.</li>
           <li><strong>ROLL → RATE</strong> — the roll subdivision: <span class="ui">1/8 · 1/16 · 1/16T · 1/32 · 1/32T</span>.</li>
@@ -1505,11 +1427,10 @@
         <div class="callout note">
           <strong>Snapshot pads are not SS.</strong> <a href="#snapshot">SS</a> is a quick, single scratch snapshot: tap to capture, jam, tap to snap back. It's forgotten when you load another Groovebox. The Snapshot pads are a bank of five that you <strong>keep</strong>, saved with the Groovebox. Use both: SS for a quick "undo my jam", the pads for prepared variations.
         </div>
-        <div class="img-slot" id="img-45">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 45</span><span class="img-slot-pri p-ess">Essential</span><code>images/dario-snapshot-pads.png</code></div>
-          <p><strong>Shoot:</strong> A tight crop of the right-hand end of the tab bar: the five Snapshot pads and the ● REC button. Have pads 1–3 saved with different timings showing underneath (BAR, 4 BAR, NOW), pad 2 ringed as the current one, pad 3 caught mid-flash, and pads 4–5 empty. Shoot it on a running transport.</p>
-          <p><strong>Caption:</strong> The five Snapshot pads sit on the tab bar, just left of ● REC. The word under each number is when it switches.</p>
-        </div>
+        <figure class="manual-figure" id="img-45">
+          <img src="images/dario-snapshot-pads.png" alt="The five Snapshot pads sit on the tab bar, just left of ● REC. The word under each number is when it switches." loading="lazy" style="max-width: 380px; margin: 0 auto;">
+          <figcaption>The five Snapshot pads sit on the tab bar, just left of ● REC. The word under each number is when it switches.</figcaption>
+        </figure>
 
         <h4>Quick start</h4>
         <ol>
@@ -1565,11 +1486,10 @@
 
         <h4>Pad options</h4>
         <p><strong>Hold a pad</strong> to open its options card, just below the pads:</p>
-        <div class="img-slot" id="img-46">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 46</span><span class="img-slot-pri p-rec">Recommended</span><code>images/dario-snapshot-pad-options.png</code></div>
-          <p><strong>Shoot:</strong> The options card open under a saved pad after a long-press: the RECALL TIMING row (NOW · BEAT · BAR · 2 BAR · 4 BAR) with 4 BAR selected, and the SAVE OVER and CLEAR buttons below it.</p>
-          <p><strong>Caption:</strong> Hold a pad to set when it switches, save over it, or clear it.</p>
-        </div>
+        <figure class="manual-figure" id="img-46">
+          <img src="images/dario-snapshot-pad-options.png" alt="Hold a pad to set when it switches, save over it, or clear it." loading="lazy" style="max-width: 376px; margin: 0 auto;">
+          <figcaption>Hold a pad to set when it switches, save over it, or clear it.</figcaption>
+        </figure>
         <ul>
           <li><strong>RECALL TIMING</strong> — tap <span class="ui">NOW</span>, <span class="ui">BEAT</span>, <span class="ui">BAR</span>, <span class="ui">2 BAR</span> or <span class="ui">4 BAR</span>. Each pad keeps its own timing, so pad 1 can switch NOW while pad 4 waits for a 4-bar line. You can set the timing before you've even saved into the pad.</li>
           <li><strong>SAVE</strong> (on an empty pad) or <strong>SAVE OVER</strong> (on a saved pad) — save the current setup into it.</li>
@@ -1670,11 +1590,10 @@
 
         <h4>The REC button</h4>
         <p>REC sits at the right-hand end of the tab bar, so it's always one tap away whatever tab you're on. It's always record red, whatever theme you use.</p>
-        <div class="img-slot" id="img-49">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 49</span><span class="img-slot-pri p-rec">Recommended</span><code>images/dario-rec-states.png</code></div>
-          <p><strong>Shoot:</strong> A legend montage rather than a screen: five tight crops of the REC button, side by side and labelled, one per state — <span class="ui">● REC</span> (outline), <span class="ui">● ARMED</span> (pulsing outline), <span class="ui">● WAIT</span>, a counting time such as <span class="ui">● 3:12</span> with the yellow CLIP badge beside it, and <span class="ui">● TAIL</span>. Shoot them all in one theme so only the state changes. WAIT needs Start set to On Next Bar at a slow tempo; CLIP needs a 24-bit recording with GAIN pushed hard.</p>
-          <p><strong>Caption:</strong> REC's five states, from ready to catching the tail.</p>
-        </div>
+        <figure class="manual-figure" id="img-49">
+          <img src="images/dario-rec-states.png" alt="REC&#x27;s five states, from ready to catching the tail." loading="lazy" style="max-width: 620px; margin: 0 auto;">
+          <figcaption>REC's five states, from ready to catching the tail.</figcaption>
+        </figure>
         <table class="param-table">
           <thead>
             <tr><th>REC shows</th><th>What's happening</th><th>Tapping REC…</th></tr>
@@ -1695,11 +1614,10 @@
           <li><strong>Long-press REC</strong> for the quick options card. Each option is a row of buttons: tap one to choose it. <strong>Recordings ›</strong> at the bottom opens your recordings. Tap <strong>✕</strong> or anywhere outside the card to close it.</li>
           <li><strong>Menu → Recording Settings</strong> has the same options with a short description of each choice, plus your recordings.</li>
         </ul>
-        <div class="img-slot" id="img-47">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 47</span><span class="img-slot-pri p-rec">Recommended</span><code>images/dario-rec-options.png</code></div>
-          <p><strong>Shoot:</strong> The quick options card open from a long-press on ● REC, showing every row — Format, Bit Depth, the Sample Rate read-out, Start, Stop with the Bars row visible (so set Stop to After Bars), Tail and Trim Leading Silence — and the Recordings › link at the bottom.</p>
-          <p><strong>Caption:</strong> Long-press ● REC for the recording options. The same options are in Menu → Recording Settings.</p>
-        </div>
+        <figure class="manual-figure" id="img-47">
+          <img src="images/dario-rec-options.png" alt="Long-press ● REC for the recording options. The same options are in Menu → Recording Settings." loading="lazy" style="max-width: 412px; margin: 0 auto;">
+          <figcaption>Long-press ● REC for the recording options. The same options are in Menu → Recording Settings.</figcaption>
+        </figure>
         <p>The options belong to Dario, not to a Groovebox, so they stay the same when you load a different Groovebox. If you change an option while recording, it applies to the next recording. The current one carries on with the settings it started with, including how it stops and its tail.</p>
 
         <p><strong>File</strong></p>
@@ -1771,11 +1689,10 @@
 
         <h4>Your recordings</h4>
         <p>Open <strong>Menu → Recording Settings</strong>. <strong>Recordings</strong> is the first section: tap <strong>Show Recordings</strong> and a wide panel slides out to the left of the Menu. You can also tap <strong>Recordings ›</strong> on the long-press card, which opens the Menu with the panel already out.</p>
-        <div class="img-slot" id="img-48">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 48</span><span class="img-slot-pri p-rec">Recommended</span><code>images/dario-recordings-panel.png</code></div>
-          <p><strong>Shoot:</strong> The Recordings panel slid out to the left of the open Menu: the waveform player at the top with a long recording loaded and the play line partway through a build, and four or five recordings in the list below, one highlighted as loaded. Use a real set rather than a short loop, so the waveform shows the shape of the music.</p>
-          <p><strong>Caption:</strong> The Recordings panel: a waveform player at the top, and your recordings underneath.</p>
-        </div>
+        <figure class="manual-figure" id="img-48">
+          <img src="images/dario-recordings-panel.png" alt="The Recordings panel: a waveform player at the top, and your recordings underneath." loading="lazy">
+          <figcaption>The Recordings panel: a waveform player at the top, and your recordings underneath.</figcaption>
+        </figure>
         <p>Each recording in the list shows its <strong>full name</strong> (long names wrap rather than being cut off), then its date and time, length, format and size. <strong>Tap a recording</strong> to load it into the player; the loaded one is highlighted. For each one you can also:</p>
         <ul>
           <li><strong>▶ Play / ❚❚ Pause</strong> — play it straight away (this loads it into the player too). It plays through Dario's output alongside anything Dario is playing, and isn't itself recorded.</li>
@@ -1861,11 +1778,10 @@
         <table class="param-table">
           <thead>
             <tr><th>Control</th><th>Range</th></tr>
-        <div class="img-slot" id="img-28">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 28</span><span class="img-slot-pri p-ess">Essential</span><code>images/dario-drum-kit.png</code></div>
-          <p><strong>Shoot:</strong> The Dario Drum Kit window: the kit selector across the top with a kit chosen, and the six voice columns (KICK · SNARE · CLOSED HAT · OPEN HAT · CLAP · TOM) each with its four faders. Move a few faders off centre so the columns don't look identical.</p>
-          <p><strong>Caption:</strong> The Dario Drum Kit: pick a kit, then four controls per drum.</p>
-        </div>
+        <figure class="manual-figure" id="img-28">
+          <img src="images/dario-drum-kit.png" alt="The Dario Drum Kit: pick a kit, then four controls per drum." loading="lazy">
+          <figcaption>The Dario Drum Kit: pick a kit, then four controls per drum.</figcaption>
+        </figure>
           </thead>
           <tbody>
             <tr><td><strong>Vol</strong></td><td>Voice level.</td></tr>
@@ -1902,11 +1818,10 @@
         <p>It's intentionally <strong>dry</strong> — two oscillators into one filter, with amp and filter envelopes. No built-in LFOs and no effects; the sound stays clean and you shape it with Dario's own MODULATE LFOs and effects layer if you want more.</p>
         <p>Play a chord and up to eight notes sound at once; when they run out, the oldest makes way for the new one. Releasing a key fades the note out through its release stage — unlike the Drum Kit, which is one-shot.</p>
         <p>Open its window for the one-screen editor: a <strong>patch selector</strong> across the top and control cards left to right — <strong>OSC 1 · OSC 2 · AMP ENV · FILTER ENV · FILTER · GLIDE · OUT</strong>. Tap the small <span class="ui">▶</span> next to the title to audition the current patch.</p>
-        <div class="img-slot" id="img-29">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 29</span><span class="img-slot-pri p-ess">Essential</span><code>images/dario-poly-synth.png</code></div>
-          <p><strong>Shoot:</strong> The Dario Poly Synth window with a patch loaded that uses most of the controls — Pad or Supersaw — so the two oscillator cards, both envelopes, the filter card, GLIDE and OUT are all visibly set rather than at defaults. Include the patch selector and the ▶ audition button.</p>
-          <p><strong>Caption:</strong> The Dario Poly Synth: two oscillators, two envelopes, a filter and glide, on one screen.</p>
-        </div>
+        <figure class="manual-figure" id="img-29">
+          <img src="images/dario-poly-synth.png" alt="The Dario Poly Synth: two oscillators, two envelopes, a filter and glide, on one screen." loading="lazy">
+          <figcaption>The Dario Poly Synth: two oscillators, two envelopes, a filter and glide, on one screen.</figcaption>
+        </figure>
 
         <h4>Patches</h4>
         <p>Fifteen ship: <strong>Init, Bass, Pad, Lead, Keys, Pluck, Brass, Strings, Bass 2, Stab, Supersaw, Reese, Hollow, Organ</strong> and <strong>Bell</strong>. Selecting a patch resets every control <em>except</em> OUT.</p>
@@ -1933,11 +1848,10 @@
         <p class="lead">A built-in effects chain pinned to the top of the <strong>effect</strong> picker — a per-track insert, an FX 1 / FX 2 bus slot, or a MASTER insert. One insert gives you seven independently-switchable stages, in this order:</p>
         <p><strong>Drive → Distortion → Comp → Delay → Reverb → Gain → Limiter</strong></p>
         <p>Each stage has its own <strong>power toggle</strong> in its card header, so you use only the stages you want.</p>
-        <div class="img-slot" id="img-30">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 30</span><span class="img-slot-pri p-ess">Essential</span><code>images/dario-fx.png</code></div>
-          <p><strong>Shoot:</strong> The Dario FX window showing the full chain — Drive, Distortion, Comp, Delay, Reverb, Gain, Limiter — with some stages powered on and others off, so the per-stage power toggles read clearly. Have the Delay on Sync so its Time fader shows a musical division, and make sure the value read-outs at the top of each fader are legible.</p>
-          <p><strong>Caption:</strong> Dario FX: seven stages in a fixed order, each with its own power toggle.</p>
-        </div>
+        <figure class="manual-figure" id="img-30">
+          <img src="images/dario-fx.png" alt="Dario FX: seven stages in a fixed order, each with its own power toggle." loading="lazy">
+          <figcaption>Dario FX: seven stages in a fixed order, each with its own power toggle.</figcaption>
+        </figure>
         <table class="param-table">
           <thead>
             <tr><th>Stage</th><th>What it is</th><th>Controls</th></tr>
@@ -1965,11 +1879,10 @@
         <p class="lead">Send a track's notes to an external MIDI device — a hardware synth, a drum machine, or another app — instead of making sound in Dario. Load the built-in <strong>MIDI Out</strong> "instrument" into a track's instrument slot, alongside Dario Drum Kit and Poly Synth.</p>
         <p>Whatever drives that track — the built-in step sequencer, a hosted AUv3 MIDI chain, or live EXT MIDI in — is routed straight out to the chosen device. The track produces no audio of its own.</p>
         <p>Open its window to choose the <strong>Destination</strong> and <strong>Channel</strong>.</p>
-        <div class="img-slot" id="img-31">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 31</span><span class="img-slot-pri p-rec">Recommended</span><code>images/dario-midi-out.png</code></div>
-          <p><strong>Shoot:</strong> The MIDI Out window with a real destination selected (a piece of hardware or another app, by name) and the Channel set — ideally showing the Pass-through option in the list. If you can catch a destination showing "(offline)", that's worth a second shot.</p>
-          <p><strong>Caption:</strong> MIDI Out: pick the destination and the channel, and the track's notes go to your hardware instead of a plug-in.</p>
-        </div>
+        <figure class="manual-figure" id="img-31">
+          <img src="images/dario-midi-out.png" alt="MIDI Out: pick the destination and the channel, and the track&#x27;s notes go to your hardware instead of a plug-in." loading="lazy">
+          <figcaption>MIDI Out: pick the destination and the channel, and the track's notes go to your hardware instead of a plug-in.</figcaption>
+        </figure>
 
         <h4>Destination</h4>
         <p>The menu lists every external MIDI input Dario can see — other apps and hardware connected by USB, Bluetooth or network — plus <strong>None</strong>. A destination is remembered by the device itself, so a saved Groovebox reconnects to the same hardware next time. If the device isn't connected when you open the Groovebox, its name shows with <strong>(offline)</strong> and reconnects once it reappears.</p>
@@ -2011,11 +1924,10 @@
         <h3 id="audio-input">15.5 Audio Input</h3>
         <p class="lead">Run a live hardware input into a track — a synth, a drum machine, a microphone, a modular rig — and process it with that track's insert effects, sends, sidechain and mixer, exactly like a hosted instrument. Load the built-in <strong>Audio Input</strong> "instrument" into a track's instrument slot, alongside Dario Drum Kit, Poly Synth and MIDI Out.</p>
         <p>Dario asks for microphone/input permission the first time. The track stays silent until you open its window (tap the loaded slot) and tick the channels it should take.</p>
-        <div class="img-slot" id="img-32">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 32</span><span class="img-slot-pri p-rec">Recommended</span><code>images/dario-audio-input.png</code></div>
-          <p><strong>Shoot:</strong> The Audio Input window with a multi-channel interface connected, in STEREO mode, showing the read-only INPUT DEVICE label with its "set in Menu › Audio Engine" hint, the MONO/STEREO switch, and the pair grid with one pair ticked and plenty of others visible (In 1 and In 2 … In 15 and In 16). A many-input device is what sells the feature.</p>
-          <p><strong>Caption:</strong> The Audio Input window: the device is read-only here, and this track picks its own channels.</p>
-        </div>
+        <figure class="manual-figure" id="img-32">
+          <img src="images/dario-audio-input.png" alt="The Audio Input window: the device is read-only here, and this track picks its own channels." loading="lazy">
+          <figcaption>The Audio Input window: the device is read-only here, and this track picks its own channels.</figcaption>
+        </figure>
 
         <h4>The input device is global</h4>
         <p>iOS binds <strong>one</strong> hardware input for the whole app, so the device is chosen <em>once</em>, in <strong>Menu → Audio Engine → Audio Input</strong> — not per track. Every Audio Input and <a href="#external-instrument">External Instrument</a> track shares it; only the <strong>channels</strong> are per track. Each track's own window shows the device as a read-only label, with a reminder of where to change it.</p>
@@ -2042,11 +1954,10 @@
         <h3 id="external-instrument">15.6 External Instrument</h3>
         <p class="lead"><a href="#midi-out">MIDI Out</a> and <a href="#audio-input">Audio Input</a> on a single track: Dario sends the track's notes out to an external device <em>and</em> brings that device's audio back into the same track. The classic external-instrument round-trip — ideal for a USB synth that carries MIDI and audio down one cable.</p>
         <p>Load it into a track's instrument slot like any other built-in; Dario asks for input permission the first time. Its window is simply the two editors side by side — <strong>left = MIDI Out</strong> (Destination and Channel), <strong>right = Audio Input</strong> (the device read-out, MODE, and the channel grid).</p>
-        <div class="img-slot" id="img-33">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 33</span><span class="img-slot-pri p-rec">Recommended</span><code>images/dario-external-instrument.png</code></div>
-          <p><strong>Shoot:</strong> The External Instrument window showing both halves at once — MIDI Out on the left with a real hardware destination and channel, Audio Input on the right with the device read-out and a stereo pair ticked. The whole point is the side-by-side layout, so frame the full window.</p>
-          <p><strong>Caption:</strong> External Instrument: MIDI out to the device on the left, its audio back in on the right.</p>
-        </div>
+        <figure class="manual-figure" id="img-33">
+          <img src="images/dario-external-instrument.png" alt="External Instrument: MIDI out to the device on the left, its audio back in on the right." loading="lazy">
+          <figcaption>External Instrument: MIDI out to the device on the left, its audio back in on the right.</figcaption>
+        </figure>
         <ul>
           <li><strong>The MIDI side</strong> works exactly as in <a href="#midi-out">15.4 MIDI Out</a>, including the mixer faders mirroring as CCs.</li>
           <li><strong>The audio side</strong> works exactly as in <a href="#audio-input">15.5 Audio Input</a>: the global input device, with this track's own channels.</li>
@@ -2073,11 +1984,10 @@
 
         <h4>Reading the log</h4>
         <p>A scrolling table, one row per MIDI event, newest at the bottom, with alternating row backgrounds. It keeps the last <strong>250 events</strong>.</p>
-        <div class="img-slot" id="img-34">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 34</span><span class="img-slot-pri p-rec">Recommended</span><code>images/dario-midi-monitor.png</code></div>
-          <p><strong>Shoot:</strong> The Dario MIDI Monitor with a busy log — a mix of NOTE ON / NOTE OFF, CC and bend rows across a couple of channels, so the TIME / SRC / CH / TYPE / DATA columns are all populated. Include the filter row (ALL / NOTES / CC / OTHER, FREEZE, CLEAR, CH ALL) at the top.</p>
-          <p><strong>Caption:</strong> The MIDI Monitor: every event at that point in the chain, with timing, channel, type and payload.</p>
-        </div>
+        <figure class="manual-figure" id="img-34">
+          <img src="images/dario-midi-monitor.png" alt="The MIDI Monitor: every event at that point in the chain, with timing, channel, type and payload." loading="lazy">
+          <figcaption>The MIDI Monitor: every event at that point in the chain, with timing, channel, type and payload.</figcaption>
+        </figure>
         <table class="param-table">
           <thead>
             <tr><th>Column</th><th>Meaning</th></tr>
@@ -2117,11 +2027,10 @@
           <li><strong>DETAILS</strong> (right) — the selected groovebox's name and description, the AUv3 plug-ins it needs, and a <strong>Load Groovebox</strong> button.</li>
         </ul>
         <p>When you open the browser, the groovebox you currently have loaded is highlighted automatically, so you can see what's open and act on it.</p>
-        <div class="img-slot" id="img-35">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 35</span><span class="img-slot-pri p-ess">Essential</span><code>images/dario-groovebox-browser.png</code></div>
-          <p><strong>Shoot:</strong> The Groovebox browser open on the Factory category, with a groovebox selected so all three columns are populated — categories on the left, the list in the middle showing names, plug-in counts and dates, and the details panel on the right with its description, the AUv3s it needs, and the Load Groovebox button. If one of the listed plug-ins is missing from the device, that's the better shot: it shows the flagging.</p>
-          <p><strong>Caption:</strong> The Groovebox browser: category, list and details, with the plug-ins each setup needs.</p>
-        </div>
+        <figure class="manual-figure" id="img-35">
+          <img src="images/dario-groovebox-browser.png" alt="The Groovebox browser: category, list and details, with the plug-ins each setup needs." loading="lazy">
+          <figcaption>The Groovebox browser: category, list and details, with the plug-ins each setup needs.</figcaption>
+        </figure>
         <ul>
           <li><strong>User</strong> — your own saved grooveboxes. The only writable category.</li>
           <li><strong>Factory / Artist / Developer</strong> — ready-made grooveboxes with carefully selected AUv3s. Factory always includes <strong>Blank</strong>, a completely empty groovebox ready for your own plug-ins, assignments, sequencing and modulation. More curated content arrives with app updates.</li>
@@ -2209,11 +2118,10 @@
           <li>Choose <strong>Save &amp; Continue</strong> (keep it and go straight to the next control), <strong>Save &amp; Finish</strong>, or <strong>Cancel</strong>.</li>
         </ol>
         <p>So you arm <strong>once</strong> and map your whole controller in a single run.</p>
-        <div class="img-slot" id="img-36">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 36</span><span class="img-slot-pri p-rec">Recommended</span><code>images/dario-midi-learn.png</code></div>
-          <p><strong>Shoot:</strong> The MAP CONTROL card mid-learn, showing a captured mapping in the "Dario control ← controller input" form (e.g. POLY SYNTH · Cutoff ← CC 74 · Ch 1), with Save & Continue / Save & Finish / Cancel visible and the Dario surface still reachable behind it.</p>
-          <p><strong>Caption:</strong> Arm once, then tap a control and move a knob — the card shows what it captured.</p>
-        </div>
+        <figure class="manual-figure" id="img-36">
+          <img src="images/dario-midi-learn.png" alt="Arm once, then tap a control and move a knob — the card shows what it captured." loading="lazy">
+          <figcaption>Arm once, then tap a control and move a knob — the card shows what it captured.</figcaption>
+        </figure>
         <div class="callout tip">
           <strong>Faster still.</strong> While the MAP CONTROL card is up, just <strong>tap the next Dario control</strong> — it saves the current mapping and immediately starts the next one, so a bank of faders becomes tap · move · tap · move. Grabbed the wrong knob? Move a different one and the mapping updates live. Tapped the wrong Dario control? Tap another and the target switches.
         </div>
@@ -2249,11 +2157,10 @@
         <h3>5. Seeing your mappings — and conflicts</h3>
         <p><strong>Menu → MIDI Control → MIDI Mappings</strong> lists every mapping: the Dario control on top and its controller input below. Each row has a <strong>trash</strong> button, and there's a <strong>Clear All Mappings</strong> at the bottom.</p>
         <p>If the same controller input is mapped to more than one Dario control, Dario flags it with a <strong>warning triangle</strong> — on that row, and on the MAP CONTROL card while you're mapping. It's a warning, not a block: one knob controlling several things is sometimes exactly what you want.</p>
-        <div class="img-slot" id="img-37">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 37</span><span class="img-slot-pri p-opt">Optional</span><code>images/dario-midi-mappings.png</code></div>
-          <p><strong>Shoot:</strong> The MIDI Mappings list expanded with several mappings, including at least one duplicate so a warning triangle is visible on the conflicting rows, and a Snapshot pad and REC among them (they list as Snapshot 1 and Transport · Session Record). Include a per-row trash button and the Clear All Mappings action at the bottom.</p>
-          <p><strong>Caption:</strong> Every mapping in one list, with a warning triangle where two of them share a controller input.</p>
-        </div>
+        <figure class="manual-figure" id="img-37">
+          <img src="images/dario-midi-mappings.png" alt="Every mapping in one list, with a warning triangle where two of them share a controller input." loading="lazy" style="max-width: 368px; margin: 0 auto;">
+          <figcaption>Every mapping in one list, with a warning triangle where two of them share a controller input.</figcaption>
+        </figure>
 
         <h3>6. Transport buttons that send MMC</h3>
         <p>Some control surfaces — the KORG nanoKONTROL2-style transport section, for example — send their Play / Stop / Record buttons as <strong>MMC</strong> (MIDI Machine Control) rather than a CC or note. Dario follows these automatically, with no mapping needed, since MMC is a fixed standard: Play starts, Stop stops, Record arms recording while playing.</p>
@@ -2328,11 +2235,10 @@
           <li><strong>Long-press the padlock</strong> to open the scope fly-out and choose <em>what</em> the lock blocks for the current Groovebox.</li>
         </ul>
         <p>While armed, the actions you've chosen are suppressed. Everything else — moving sliders, playing, recording and playing back automation — keeps working normally.</p>
-        <div class="img-slot" id="img-38">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 38</span><span class="img-slot-pri p-rec">Recommended</span><code>images/dario-perf-lock.png</code></div>
-          <p><strong>Shoot:</strong> The Performance Lock scope fly-out open from a long-press on the padlock, with a realistic gig scope ticked (Change Parameters, Plug-in Remove/Replace, Automation Clear, Session Recording, Snapshot Slots) and the rest off, so the two newest options are in frame. Shoot it while the lock is armed so the filled 🔒 LOCKED chip is visible in the master strip in the same frame.</p>
-          <p><strong>Caption:</strong> Long-press the padlock to choose what it blocks; the armed state shows as a filled LOCKED chip.</p>
-        </div>
+        <figure class="manual-figure" id="img-38">
+          <img src="images/dario-perf-lock.png" alt="Long-press the padlock to choose what it blocks; the armed state shows as a filled LOCKED chip." loading="lazy" style="max-width: 356px; margin: 0 auto;">
+          <figcaption>Long-press the padlock to choose what it blocks; the armed state shows as a filled LOCKED chip.</figcaption>
+        </figure>
 
         <h3>What it can block</h3>
         <table class="param-table">
@@ -2366,11 +2272,10 @@
         <h2><span class="num">20</span>Themes</h2>
         <p class="lead">Dario's colours are fully themeable. Pick a theme and the whole app recolours instantly — tracks, effects, master, tabs, sliders, meters, strips and cards. Your choice is remembered across launches.</p>
         <p>Tap the <strong>hamburger</strong> menu, then under <strong>Appearance</strong> tap <strong>Theme</strong>. The change applies live — the app <em>and</em> the menu itself recolour as you choose, so you can preview each one in place.</p>
-        <div class="img-slot" id="img-39">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 39</span><span class="img-slot-pri p-rec">Recommended</span><code>images/dario-theme-classic.png</code></div>
-          <p><strong>Shoot:</strong> The same PERFORM screen, same Groovebox, in Classic. Shoot IMAGES 39, 40 and 41 back to back without touching anything else, so the only variable is the theme — then they can sit side by side in a figure-compare.</p>
-          <p><strong>Caption:</strong> Classic — the original black and cyan look.</p>
-        </div>
+        <figure class="manual-figure" id="img-39">
+          <img src="images/dario-theme-classic.png" alt="Classic — the original black and cyan look." loading="lazy">
+          <figcaption>Classic — the original black and cyan look.</figcaption>
+        </figure>
 
         <h3>The themes</h3>
         <table class="param-table">
@@ -2394,44 +2299,78 @@
           </tbody>
         </table>
 
-        <h3>The "panel" family</h3>
-        <p>Cyan Inspiration, Mauve Mystique and Sage Serenity share one design that many people find the cleanest to read:</p>
-        <div class="img-slot" id="img-40">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 40</span><span class="img-slot-pri p-rec">Recommended</span><code>images/dario-theme-cyan.png</code></div>
-          <p><strong>Shoot:</strong> The same PERFORM screen as IMAGE 39, in Cyan Inspiration — the flagship panel look. This is the one that shows what the panel family actually does: one flush surface colour, ink hairlines, grey-plastic buttons that turn solid ink when engaged. Make sure at least one button is engaged so that on-state is in the frame.</p>
-          <p><strong>Caption:</strong> Cyan Inspiration — the panel look: one flush surface, ink hairlines, and buttons that fill solid when engaged.</p>
+        <h3 id="theme-gallery">Theme gallery</h3>
+        <p>The same Groovebox on the PERFORM tab in each of the other themes, in the order listed above. Tap any picture to see it full size.</p>
+        <div class="figure-compare">
+          <figure class="manual-figure">
+            <img src="images/dario-theme-cyan.png" alt="Cyan Inspiration — a calm cyan panel." loading="lazy">
+            <figcaption>Cyan Inspiration</figcaption>
+          </figure>
+          <figure class="manual-figure">
+            <img src="images/dario-theme-mauve.png" alt="Mauve Mystique — the panel look in soft mauve." loading="lazy">
+            <figcaption>Mauve Mystique</figcaption>
+          </figure>
         </div>
-        <ul>
-          <li><strong>One flush surface colour.</strong> The page, the top and bottom strips, and the cards are all the same soft colour, so the app reads as one continuous panel.</li>
-          <li><strong>Ink hairlines.</strong> Every edge — card borders, well borders, the line under each card's header, the strip dividers — is drawn in a single high-contrast "ink" colour, so structure is scored onto the panel rather than shaded.</li>
-          <li><strong>Grey-plastic buttons.</strong> Every button rests as a grey "plastic" key with an ink border, and turns <strong>solid ink when engaged</strong>, so on-states are obvious at a glance.</li>
-        </ul>
-        <p>Cyan Inspiration is the original; Mauve Mystique and Sage Serenity are the same design in different soft hues.</p>
-        <div class="img-slot" id="img-41">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 41</span><span class="img-slot-pri p-rec">Recommended</span><code>images/dario-theme-walnut.png</code></div>
-          <p><strong>Shoot:</strong> The same screen again in Walnut Console — cream aluminium panels in a dark walnut chassis. The third of the three theme shots; shoot it in the same session as IMAGES 39 and 40.</p>
-          <p><strong>Caption:</strong> Walnut Console — cream panels set into a dark chassis.</p>
+        <div class="figure-compare">
+          <figure class="manual-figure">
+            <img src="images/dario-theme-sage.png" alt="Sage Serenity — the panel look in soft sage green." loading="lazy">
+            <figcaption>Sage Serenity</figcaption>
+          </figure>
+          <figure class="manual-figure">
+            <img src="images/dario-theme-paper.png" alt="Paper Desk — warm oat-paper stationery with coloured per-track accents." loading="lazy">
+            <figcaption>Paper Desk</figcaption>
+          </figure>
         </div>
-
-        <h3>What doesn't change</h3>
-        <p>The theme recolours <strong>Dario's own controls</strong> only. Some things stay the same on purpose:</p>
-        <ul>
-          <li>The <strong>audio level meter</strong> always uses its green → yellow → red LEDs, on every theme, so levels read the same way everywhere.</li>
-          <li><strong>Hosted plug-in windows</strong> keep a neutral dark frame, and a plug-in's own interface always draws in its own colours.</li>
-          <li>The <strong>DARIO wordmark</strong> keeps its signature multi-colour letters.</li>
-          <li><strong>Status signals</strong> stay meaningful regardless of theme: the record dot and clipping warnings stay red, and the moving sequencer playhead stays high-contrast so it's always easy to follow.</li>
-        </ul>
+        <div class="figure-compare">
+          <figure class="manual-figure">
+            <img src="images/dario-theme-walnut.png" alt="Walnut Console — cream aluminium panels set into a dark walnut chassis." loading="lazy">
+            <figcaption>Walnut Console</figcaption>
+          </figure>
+          <figure class="manual-figure">
+            <img src="images/dario-theme-cream.png" alt="Cream Retro — burnt orange and teal on cream." loading="lazy">
+            <figcaption>Cream Retro</figcaption>
+          </figure>
+        </div>
+        <div class="figure-compare">
+          <figure class="manual-figure">
+            <img src="images/dario-theme-modern-dark.png" alt="Modern Dark — emerald and blue on near-black." loading="lazy">
+            <figcaption>Modern Dark</figcaption>
+          </figure>
+          <figure class="manual-figure">
+            <img src="images/dario-theme-modern-light.png" alt="Modern Light — emerald and blue on crisp light grey." loading="lazy">
+            <figcaption>Modern Light</figcaption>
+          </figure>
+        </div>
+        <div class="figure-compare">
+          <figure class="manual-figure">
+            <img src="images/dario-theme-ocean.png" alt="Ocean — cool aqua accent over deep navy, with blue and teal tracks." loading="lazy">
+            <figcaption>Ocean</figcaption>
+          </figure>
+          <figure class="manual-figure">
+            <img src="images/dario-theme-rainforest.png" alt="Rainforest — leaf greens and earthy browns over a deep forest floor." loading="lazy">
+            <figcaption>Rainforest</figcaption>
+          </figure>
+        </div>
+        <div class="figure-compare">
+          <figure class="manual-figure">
+            <img src="images/dario-theme-sunset.png" alt="Sunset — warm amber over maroon-black, with red, orange, gold and pink tracks." loading="lazy">
+            <figcaption>Sunset</figcaption>
+          </figure>
+          <figure class="manual-figure">
+            <img src="images/dario-theme-mono.png" alt="Mono — restrained monochrome, one near-white shade for every section." loading="lazy">
+            <figcaption>Mono</figcaption>
+          </figure>
+        </div>
       </section>
 
       <section id="menu">
         <h2><span class="num">21</span>Menu &amp; Settings</h2>
         <p class="lead">The <strong>Menu</strong> is the app's settings home. Open it with the hamburger button on the right of the master strip; it slides in from the right edge as a full-height panel. Close it with the same hamburger at the top of the panel, or by tapping the dimmed area to the left.</p>
         <p>It has two levels, so the things you reach for most stay one tap away while deeper settings are tidied into their own pages. Tap <strong>‹ Menu</strong> at the top-left of any sub-page to go back.</p>
-        <div class="img-slot" id="img-42">
-          <div class="img-slot-top"><span class="img-slot-num">IMAGE 42</span><span class="img-slot-pri p-rec">Recommended</span><code>images/dario-menu.png</code></div>
-          <p><strong>Shoot:</strong> The menu panel slid in from the right edge, at its top level: the Appearance pickers (Theme, Text Size, Bottom Row Labels), the Dario User Guide row, and the full settings list with its icons and chevrons. Shoot it over a running PERFORM tab so the dimmed surface behind it is visible.</p>
-          <p><strong>Caption:</strong> The menu: Appearance at the top, then one row per settings group.</p>
-        </div>
+        <figure class="manual-figure" id="img-42">
+          <img src="images/dario-menu.png" alt="The menu: Appearance at the top, then one row per settings group." loading="lazy">
+          <figcaption>The menu: Appearance at the top, then one row per settings group.</figcaption>
+        </figure>
 
         <h3>Top level</h3>
         <ul>
