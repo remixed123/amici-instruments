@@ -30,9 +30,12 @@
 <script src="nav.js"></script>
 
 <header class="page-header">
-  <span class="page-eyebrow">User Guide</span>
+  <span class="page-eyebrow">User Guide · Beta</span>
   <h1 class="page-title">Dario User Guide</h1>
   <p class="page-lead">A complete reference for the live-performance groovebox that hosts your AUv3 plug-ins as its instruments and effects — sequences them, mixes them, modulates them, and saves the whole rig as a Groovebox.</p>
+  <div class="callout todo" style="max-width: 640px; margin: 28px auto 0; text-align: left;">
+    <strong>This guide is a beta, and a work in progress.</strong> It covers all of Dario's features, but we're still rewriting it to be simpler and easier to read. Until then, some sections are longer or more technical than they need to be. If something is unclear or wrong, please let us know through <a href="support.html">Support</a>.
+  </div>
 </header>
 
 <main>
@@ -65,6 +68,7 @@
         <li class="subsection"><a href="#tie">7.5 Tie (Legato)</a></li>
         <li class="subsection"><a href="#grids">7.6 GRIDS Drum Map</a></li>
         <li class="subsection"><a href="#modulating-seq">7.7 Modulating the Generators</a></li>
+        <li class="subsection"><a href="#sequence-the-sequencer">7.8 Sequencing the Sequencer</a></li>
         <li><a href="#param-locks">8. Parameter Locks</a></li>
         <li class="subsection"><a href="#plock-how">8.1 How a Lane Works</a></li>
         <li class="subsection"><a href="#plock-editor">8.2 The Lane Editor</a></li>
@@ -154,6 +158,7 @@
           <li><strong>Real chord progressions.</strong> Nine genre banks, from techno to Afro, plus a generator that writes endless progressions that resolve like real music. Each track follows the changes its own way — a bass walking its riff through the roots, a lead landing on the chord every beat, a line gliding smoothly from chord to chord.</li>
           <li><strong>Parts that interlock.</strong> Each track loops at its own length and speed, and its chords change at that pace. Give a bass and a pad the same progression, the bass on 8 steps and the pad on 16, and the bass runs through the chords twice for every pass of the pad. Add a 12-step lead and it drifts in and out of phase against both, so the combination keeps changing while every part still fits.</li>
           <li><strong>Patterns that evolve on their own.</strong> Put a slow LFO on a generator and the pattern rewrites itself bar by bar. Changes land on the bar line, so it never sounds like a glitch.</li>
+          <li><strong>Modulate the sequencer — or sequence the sequencer.</strong> The sequencer's own clock and rhythm controls are targets too: <strong>DIV/MULT</strong>, <strong>PLAY DIR</strong>, <strong>GROOVE</strong>, <strong>LENGTH</strong>, <strong>RATCHET</strong> and the <strong>PROG preset</strong>. Sweep them with an LFO, ride them from a PERFORM slider, or lock them per step with a Parameter Lock — a track that flips to double-time on beat four, plays backwards for the last bar, or bursts into ratchets on a single step. On a drum track each of the six sounds has its own set, so the hats can speed up while the kick holds steady. It's a quick route to rhythms, fills and stutter effects no static pattern gives you. See <a href="#sequence-the-sequencer">7.8 Sequencing the Sequencer</a>.</li>
         </ul>
         <p>Underneath, one shared Scale and Key keeps all of it in tune, so you can push every control and still get music. See <a href="#melodic">9. How Melodic Sequencing Works</a>.</p>
         <p><strong>Prefer a sequencer you already own?</strong> Any track can be played by AUv3 MIDI plug-ins instead of Dario's sequencer: a <strong>MIDI Generator</strong>, such as a step or generative sequencer, with an optional <strong>MIDI Effect</strong>, such as an arpeggiator, after it. They follow Dario's tempo and transport, and their editors open right on the SEQUENCE tab. Mix them freely: drive one track from Dario's sequencer and another from a hosted sequencer, or run a keyboard you play live through an arpeggiator. See <a href="#note-source">7.1 Note Source</a>.</p>
@@ -746,6 +751,40 @@
         <div class="callout tip">
           <strong>A slow LFO on notes-EUCLID ROTATE</strong> is a lovely way to let a Euclidean pool drift through the scale, bar by bar — the phrase keeps its shape and density while the actual notes move underneath it.
         </div>
+
+        <h3 id="sequence-the-sequencer">7.8 Sequencing the Sequencer</h3>
+        <p>The generators decide <em>what</em> plays. The sequencer's clock and rhythm controls decide <em>how</em> it moves — its speed, direction, feel, loop length and ratchets — and those are targets too. Drive them from any of three places:</p>
+        <ul>
+          <li><strong>An LFO</strong> — MODULATE tab, a track LFO's <strong>Assign → Sequencer</strong> (see <a href="#lfo-assign">10.3</a>).</li>
+          <li><strong>A PERFORM slider</strong> — long-press, <strong>Sequence</strong> (see <a href="#assign-builtin">12.2</a>).</li>
+          <li><strong>A Parameter Lock lane</strong> — <strong>ASSIGN → Sequence</strong>, to set them per step (see <a href="#param-locks">8. Parameter Locks</a>). This is the "sequence the sequencer" part: the pattern changes its own clock as it plays.</li>
+        </ul>
+
+        <h4>The targets</h4>
+        <table class="param-table">
+          <thead><tr><th>Target</th><th>What it does</th><th>LFO / slider</th><th>Parameter Lock</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Div/Mult</strong></td><td>Steps through the <span class="ui">DIV/MULT</span> speeds, /256 up to ×8 — half-time, double-time, 3/4 and the polyrhythmic ratios.</td><td>✓</td><td>✓</td></tr>
+            <tr><td><strong>Play Dir</strong></td><td>Steps through the <span class="ui">PLAY DIR</span> modes — forward, backward, ping-pong, random, pendulum, Brownian, drunk and the rest.</td><td>✓</td><td>✓</td></tr>
+            <tr><td><strong>Groove</strong></td><td>Steps through the <span class="ui">GROOVE</span> accent presets (the depth stays where you set it).</td><td>✓</td><td>✓</td></tr>
+            <tr><td><strong>Length</strong></td><td>Sets the loop length, 1–16 steps.</td><td>✓</td><td>—</td></tr>
+            <tr><td><strong>Ratchet</strong></td><td>A live ratchet override, ×1–×8. At ×1 your drawn per-step ratchets play as normal; from ×2 up, every firing step ratchets at that count.</td><td>✓</td><td>✓</td></tr>
+            <tr><td><strong>Prog Preset</strong></td><td>Steps through the presets of the current <a href="#prog-model">PROG</a> style (or the seeds, on GEN). Offered only while a progression is on.</td><td>✓</td><td>—</td></tr>
+          </tbody>
+        </table>
+        <p>Length and Prog Preset are left out of Parameter Lock lanes because changing them step by step makes no musical sense. Div/Mult, Play Dir, Groove and Prog Preset are stepped: the LFO's or slider's range is divided into equal slices, one per setting.</p>
+
+        <h4>On a DRUMS track — per sound</h4>
+        <p>On a DRUMS track, DIV/MULT, PLAY DIR, GROOVE, LENGTH and RATCHET belong to each sound. The <strong>Sequence</strong> / <strong>Sequencer</strong> list therefore opens with the six sounds — <strong>KICK · SNARE · CH · OH · CLAP · TOM</strong>, or your own names — and you tap one to reach its Div/Mult, Play Dir, Groove, Length and Ratchet. Each target is named after its sound (<span class="ui">KICK Div</span>, <span class="ui">OH Rat</span>), so one track's LFO A can push the hats into double-time while LFO B ratchets the snare, and the kick never moves.</p>
+        <p><strong>Switching lane type is safe.</strong> A per-sound target only works while the track is in DRUMS, and the track-level ones only in MONO or POLY. Switch a track from DRUMS to MONO and its per-sound assignments go quiet without being removed. Switch back and they pick straight up again, so you can't lose a setup by changing modes.</p>
+
+        <h4>When changes land</h4>
+        <p>These targets act <strong>immediately</strong>, the moment the value crosses into a new setting, rather than waiting for the bar. That's deliberate: they're performance moves. For changes that fall exactly on the grid, use a Parameter Lock (it fires as the playhead enters the step) or run the LFO in <strong>SYNC</strong>.</p>
+        <p><strong>Prog Preset</strong> doesn't restart the progression. The chords keep flowing from where they are, now drawn from the new preset. The <strong>Ratchet</strong> override isn't saved and never changes the ratchets you drew. Once nothing is assigned to it any more, it returns to ×1 on its own.</p>
+
+        <div class="callout tip">
+          <strong>Ideas to try.</strong> Lock <strong>Ratchet</strong> to ×4 on step 13 and back to ×1 on step 15 for a built-in fill on every bar. Lock <strong>Play Dir</strong> to backward on step 9 and forward on step 1 for a mirror-image second half. Put a slow, synced LFO on a hat's <strong>Div/Mult</strong> so it breathes between half- and double-time. Or set a slider to <strong>Length</strong> and shorten the loop live to build tension, then open it back out on the drop.
+        </div>
       </section>
 
       <section id="param-locks">
@@ -785,7 +824,7 @@
         <ul>
           <li><strong>A plug-in parameter</strong> — any parameter of this track's instrument or either insert effect.</li>
           <li><strong>Modulate</strong> — an LFO's rate, range, shape and the rest.</li>
-          <li><strong>Sequence</strong> — one of this track's own sequencer parameters: GATE, <strong>Velocity</strong>, and the active generator's controls.</li>
+          <li><strong>Sequence</strong> — one of this track's own sequencer parameters: GATE, <strong>Velocity</strong>, the active generator's controls, and the clock and rhythm controls <strong>Div/Mult</strong>, <strong>Play Dir</strong>, <strong>Groove</strong> and <strong>Ratchet</strong> (per sound on a DRUMS track) — see <a href="#sequence-the-sequencer">7.8 Sequencing the Sequencer</a>.</li>
           <li><strong>Sidechain</strong> — the global ducker's Depth, Attack, Hold or Release.</li>
           <li><strong>Send MIDI</strong> — a CC, Program Change, pitch bend or pressure out to your hardware, stepped per lock. Offered when the track's instrument is <a href="#midi-out">MIDI Out</a> or External Instrument.</li>
         </ul>
@@ -1067,7 +1106,7 @@
         <h4>BUILT-IN</h4>
         <ul>
           <li><strong>Mixer</strong> (track LFOs) — Volume, Pan, FX 1 Send, FX 2 Send. These drive the track's real PERFORM sliders, which you'll see move.</li>
-          <li><strong>Sequencer</strong> (track LFOs) — the generator controls for that track's current setup, so the list changes with the mode: <strong>GRIDS</strong> → X / Y / Chaos; <strong>EUCLID</strong> → Pulses / Rotate; <strong>PROB</strong> → Chance; <strong>WALK</strong> → Range / Gravity; <strong>TURING</strong> → Range / Change; <strong>TECHNO</strong> → Gravity / Jump; notes-<strong>EUCLID</strong> → Count / Rotate. <strong>GATE</strong> and <strong>Velocity</strong> are always available — Velocity scales every note the track emits, to its own instrument <em>and</em> its MIDI Out, so a slow LFO can swell or duck the dynamics. On a MONO or POLY lane you also get the <strong>pitch and harmony movers</strong>: <strong>Octave</strong> and <strong>Arp Mode</strong> always, <strong>Prog Algo</strong> while a progression is on, <strong>Arp Octaves</strong> once ARP is on, and <strong>Inversion</strong> on POLY. When each change lands is covered in <a href="#modulating-seq">7.7 Modulating the Generators</a>.</li>
+          <li><strong>Sequencer</strong> (track LFOs) — the generator controls for that track's current setup, so the list changes with the mode: <strong>GRIDS</strong> → X / Y / Chaos; <strong>EUCLID</strong> → Pulses / Rotate; <strong>PROB</strong> → Chance; <strong>WALK</strong> → Range / Gravity; <strong>TURING</strong> → Range / Change; <strong>TECHNO</strong> → Gravity / Jump; notes-<strong>EUCLID</strong> → Count / Rotate. <strong>GATE</strong> and <strong>Velocity</strong> are always available — Velocity scales every note the track emits, to its own instrument <em>and</em> its MIDI Out, so a slow LFO can swell or duck the dynamics. On a MONO or POLY lane you also get the <strong>pitch and harmony movers</strong>: <strong>Octave</strong> and <strong>Arp Mode</strong> always, <strong>Prog Algo</strong> while a progression is on, <strong>Arp Octaves</strong> once ARP is on, and <strong>Inversion</strong> on POLY. The clock and rhythm controls are here too: <strong>Div/Mult</strong>, <strong>Play Dir</strong>, <strong>Groove</strong>, <strong>Length</strong>, <strong>Ratchet</strong> and, with a progression on, <strong>Prog Preset</strong>. On a DRUMS track the list opens with the six sounds, each with its own Div/Mult, Play Dir, Groove, Length and Ratchet — see <a href="#sequence-the-sequencer">7.8 Sequencing the Sequencer</a>. When each change lands is covered in <a href="#modulating-seq">7.7 Modulating the Generators</a>.</li>
           <li><strong>Parameter Lock</strong> — toggles one of that track's six <a href="#param-locks">lock lanes</a> on and off as the LFO crosses its midpoint, so a slow LFO can gate whole lanes of per-step automation in and out. LFO A / B offer <strong>FX Parameter Lock</strong> instead, for the FX track's lanes. (High means bypassed, matching the mute convention.)</li>
           <li><strong>Sidechain</strong> (every LFO, because the ducker is global) — Depth, Attack, Hold, Release. It drives the live setting whether or not the sidechain is switched on. See <a href="#sidechain">6.4 Sidechain</a>.</li>
         </ul>
@@ -1086,7 +1125,7 @@
           <li><strong>Transport-locked.</strong> Every LFO advances only while the transport plays, holds still when stopped, and <strong>retriggers to its PHASE on Play</strong> — aligned to the shared downbeat under Link, the external Start under MIDI Clock In, or the first beat under the internal clock. SYNC only chooses whether the rate is a tempo division or a fixed Hz; both retrigger the same way.</li>
           <li><strong>GATE adds per-note key-sync</strong> (track LFOs). With GATE on, the LFO also retriggers to its PHASE on every note the track's <em>built-in</em> step sequencer plays — a filter sweep or tremolo that restarts on each hit. Notes from a hosted MIDI generator or external MIDI in don't trigger it.</li>
           <li><strong>They drive the real control.</strong> A mixer target moves the track's actual PERFORM slider; a plug-in-parameter target moves that parameter, and any PERFORM slider mapped to it follows and locks.</li>
-          <li><strong>Sequencer targets change on the bar</strong> — see <a href="#modulating-seq">7.7 Modulating the Generators</a>. GATE, CHANCE and the pitch and harmony movers (Octave, Arp Mode, Arp Octaves, Inversion, Prog Algo) are the exceptions and apply straight away.</li>
+          <li><strong>Sequencer targets change on the bar</strong> — see <a href="#modulating-seq">7.7 Modulating the Generators</a>. GATE, CHANCE, the pitch and harmony movers (Octave, Arp Mode, Arp Octaves, Inversion, Prog Algo) and the clock and rhythm controls (<a href="#sequence-the-sequencer">7.8</a>) are the exceptions and apply straight away.</li>
           <li><strong>Colour follows the theme</strong> — track LFOs take the track colour, LFO A / B the distinct LFO accent.</li>
         </ul>
         <div class="callout note">
@@ -1235,7 +1274,8 @@
         <p>A button can also bypass a <a href="#param-locks">lock lane</a>, so whole lanes of per-step automation drop in and out live. <strong>Parameter Lock</strong> on a track button reaches that track's six lanes; <strong>FX Parameter Lock</strong> reaches the FX track's, and is offered on any button. Following the mute convention, <strong>lit means bypassed</strong>.</p>
 
         <h4>Sequence (sequencer parameter)</h4>
-        <p>On track <strong>sliders</strong> only. Steers one of that track's own algorithmic-sequencer parameters by hand from PERFORM. You get the same generator targets as an LFO, following the track's current generator, plus <strong>GATE</strong> and <strong>Velocity</strong> — see <a href="#lfo-assign">10.3 The Assign Card — Up to Six Targets</a> — but not the LFO-only pitch and harmony movers. Changes land on the bar, as described in <a href="#modulating-seq">7.7 Modulating the Generators</a>.</p>
+        <p>On track <strong>sliders</strong> only. Steers one of that track's own algorithmic-sequencer parameters by hand from PERFORM. You get the same generator targets as an LFO, following the track's current generator, plus <strong>GATE</strong> and <strong>Velocity</strong> — see <a href="#lfo-assign">10.3 The Assign Card — Up to Six Targets</a> — but not the LFO-only pitch and harmony movers. Generator changes land on the bar, as described in <a href="#modulating-seq">7.7 Modulating the Generators</a>.</p>
+        <p>The sequencer's clock and rhythm controls are here as well — <strong>Div/Mult</strong>, <strong>Play Dir</strong>, <strong>Groove</strong>, <strong>Length</strong>, <strong>Ratchet</strong> and <strong>Prog Preset</strong> — and on a DRUMS track the list opens with the six sounds so each can be ridden on its own. These act immediately. See <a href="#sequence-the-sequencer">7.8 Sequencing the Sequencer</a>.</p>
 
         <h4>Sidechain (ducker envelope)</h4>
         <p>Hand-drive one of the global sidechain ducker's four envelope controls — <strong>Depth</strong>, <strong>Attack</strong>, <strong>Hold</strong> or <strong>Release</strong> — the same shape you set by long-pressing the SC button.</p>
