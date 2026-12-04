@@ -109,11 +109,12 @@
         <li><a href="#builtins">15. Built-in Plug-ins</a></li>
         <li class="subsection"><a href="#drum-kit">15.1 Dario Drum Kit</a></li>
         <li class="subsection"><a href="#poly-synth">15.2 Dario Poly Synth</a></li>
-        <li class="subsection"><a href="#dario-fx">15.3 Dario FX</a></li>
-        <li class="subsection"><a href="#midi-out">15.4 MIDI Out</a></li>
-        <li class="subsection"><a href="#audio-input">15.5 Audio Input</a></li>
-        <li class="subsection"><a href="#external-instrument">15.6 External Instrument</a></li>
-        <li class="subsection"><a href="#midi-monitor">15.7 Dario MIDI Monitor</a></li>
+        <li class="subsection"><a href="#dario-fx">15.3 Dario FX Studio</a></li>
+        <li class="subsection"><a href="#dario-fx-motion">15.4 Dario FX Motion</a></li>
+        <li class="subsection"><a href="#midi-out">15.5 MIDI Out</a></li>
+        <li class="subsection"><a href="#audio-input">15.6 Audio Input</a></li>
+        <li class="subsection"><a href="#external-instrument">15.7 External Instrument</a></li>
+        <li class="subsection"><a href="#midi-monitor">15.8 Dario MIDI Monitor</a></li>
         <li><a href="#grooveboxes">16. Grooveboxes</a></li>
         <li class="subsection"><a href="#gb-browser">16.1 The Browser</a></li>
         <li class="subsection"><a href="#gb-saving">16.2 Saving</a></li>
@@ -303,7 +304,7 @@
           <li><strong>Right edge</strong> — the master column, top to bottom: <strong>PAN</strong> (bipolar, up = Right, with a centre detent), <strong>GAIN</strong> (0–200 %), <strong>SC</strong> (sidechain — tap to toggle, long-press for settings) and <strong>CLR</strong> (arms tap-to-clear for automation; hold to clear all of it on the tab).</li>
         </ul>
         <div class="callout note">
-          <strong>Limiting lives in Dario FX.</strong> Earlier builds had separate <span class="ui">CMP</span> and <span class="ui">LIM</span> buttons in this column. They were removed — <a href="#dario-fx">Dario FX</a> carries both a compressor and the limiter, so put one on a MASTER slot when you want them.
+          <strong>Limiting lives in Dario FX Studio.</strong> Earlier builds had separate <span class="ui">CMP</span> and <span class="ui">LIM</span> buttons in this column. They were removed — <a href="#dario-fx">Dario FX Studio</a> carries both a glue compressor and the limiter, each with a one-tap AUTO mode, so put it on a MASTER slot when you want them.
         </div>
         <p>The four per-track buttons follow the app <strong>Text Size</strong> setting and can be switched to single letters with <strong>Bottom Row Labels</strong> — see <a href="#menu">21. Menu &amp; Settings</a>.</p>
 
@@ -368,7 +369,7 @@
         <p>Dario hosts AUv3s <strong>out of process</strong>, the same way AUM and Drambo do. Practically, that means a badly-behaved plug-in can crash without taking Dario down with it: the slot goes quiet, the rest of your rig keeps playing, and you can reload it.</p>
 
         <h3>Hardware audio input</h3>
-        <p>A track's source slot can host <strong>Audio Input</strong> instead of an instrument, bringing a live hardware input into that track's channel — through its inserts, its sends, its sidechain and the mixer like any other track. <strong>External Instrument</strong> goes a step further: it sends the track's notes out to a hardware synth <em>and</em> returns that synth's audio into the same track. See <a href="#audio-input">15.5 Audio Input</a> and <a href="#external-instrument">15.6 External Instrument</a>.</p>
+        <p>A track's source slot can host <strong>Audio Input</strong> instead of an instrument, bringing a live hardware input into that track's channel — through its inserts, its sends, its sidechain and the mixer like any other track. <strong>External Instrument</strong> goes a step further: it sends the track's notes out to a hardware synth <em>and</em> returns that synth's audio into the same track. See <a href="#audio-input">15.6 Audio Input</a> and <a href="#external-instrument">15.7 External Instrument</a>.</p>
       </section>
 
       <section id="perform">
@@ -1251,6 +1252,7 @@
         <p>The control then drives that parameter <strong>directly</strong> through the plug-in's parameter tree: full resolution, every published parameter, and <strong>two-way</strong> — move the parameter inside the plug-in's own window and Dario's control follows.</p>
         <p><strong>Value mapping is musical:</strong> continuous parameters map linearly, logarithmic ones like frequency distribute perceptually, and stepped or list parameters such as waveform and filter type snap to their discrete values.</p>
         <p>A mapped control shows a <strong>link</strong> badge.</p>
+        <p><strong>Dario's own effects add buttons, not just knobs.</strong> <a href="#dario-fx">Dario FX Studio</a> and <a href="#dario-fx-motion">Dario FX Motion</a> list every control by effect name (<span class="ui">Reverb Decay</span>, <span class="ui">Phaser Mix</span>), plus a button for each Type or mode option (<span class="ui">Drive Tube</span>, <span class="ui">Flanger Tape</span>) and each preset (<span class="ui">Delay Preset Dub</span>). Put them on PERFORM buttons to switch sounds live, or on Parameter Lock lanes to switch them per step.</p>
 
         <div class="callout note">
           <strong>The same dialog drives Parameter Locks.</strong> Assigning a <a href="#param-locks">lock lane</a> on the SEQUENCE tab opens this dialog, so a lock reaches everything a PERFORM control can. (The FX track's lanes use the MODULATE-style picker instead.)
@@ -1802,8 +1804,8 @@
 
       <section id="builtins">
         <h2><span class="num">15</span>Built-in Plug-ins</h2>
-        <p class="lead">Dario ships with seven plug-ins of its own — two instruments, an effects chain, a MIDI router, a hardware audio input, an external-instrument round-trip and a MIDI monitor. They aren't separate AUv3s you have to buy or install; they live inside Dario and are pinned to the top of the relevant picker.</p>
-        <p>Those with parameters behave like any hosted plug-in: they're assignable to PERFORM sliders, recordable as automation, modulatable by an LFO, MIDI-learnable, and saved with the Groovebox. All seven save their setup with the Groovebox.</p>
+        <p class="lead">Dario ships with eight plug-ins of its own — two instruments, two effects chains, a MIDI router, a hardware audio input, an external-instrument round-trip and a MIDI monitor. They aren't separate AUv3s you have to buy or install; they live inside Dario and are pinned to the top of the relevant picker.</p>
+        <p>Those with parameters behave like any hosted plug-in: they're assignable to PERFORM sliders, recordable as automation, modulatable by an LFO, MIDI-learnable, and saved with the Groovebox. All eight save their setup with the Groovebox.</p>
 
         <h3 id="drum-kit">15.1 Dario Drum Kit</h3>
         <p class="lead">A six-voice analog drum machine built from Bruno's analog synthesis engines. It sits at the very top of the instrument picker.</p>
@@ -1884,38 +1886,187 @@
           <strong>It pairs beautifully with MONO and POLY lanes.</strong> Notes follow the incoming pitch and the global Scale and Key, so a POLY lane with a DIA7 chord and a progression turns the Pad patch into a full comping part with no further setup.
         </div>
 
-        <h3 id="dario-fx">15.3 Dario FX</h3>
-        <p class="lead">A built-in effects chain pinned to the top of the <strong>effect</strong> picker — a per-track insert, an FX 1 / FX 2 bus slot, or a MASTER insert. One insert gives you seven independently-switchable stages, in this order:</p>
+        <h3 id="dario-fx">15.3 Dario FX Studio</h3>
+        <p class="lead">A built-in channel strip for tone, dynamics and space, pinned to the top of the <strong>effect</strong> picker — a per-track insert, an FX 1 / FX 2 bus slot, or a MASTER insert. One insert gives you seven independently-switchable stages, in this order:</p>
         <p><strong>Drive → Distortion → Comp → Delay → Reverb → Gain → Limiter</strong></p>
-        <p>Each stage has its own <strong>power toggle</strong> in its card header, so you use only the stages you want.</p>
+        <p>Each stage has its own <strong>power toggle</strong> in its card header, so you use only the stages you want. Its creative sibling, <a href="#dario-fx-motion">Dario FX Motion</a>, sits just below it in the picker: Studio polishes, Motion mangles.</p>
         <figure class="manual-figure" id="img-30">
-          <img src="images/dario-fx.png" alt="Dario FX: seven stages in a fixed order, each with its own power toggle." loading="lazy">
-          <figcaption>Dario FX: seven stages in a fixed order, each with its own power toggle.</figcaption>
+          <img src="images/dario-fx.png" alt="Dario FX Studio: seven stages in a fixed order, each with its own power toggle." loading="lazy">
+          <figcaption>Dario FX Studio: seven stages in a fixed order, each with its own power toggle.</figcaption>
         </figure>
         <table class="param-table">
           <thead>
-            <tr><th>Stage</th><th>What it is</th><th>Controls</th></tr>
+            <tr><th>Stage</th><th>What it is</th><th>Faders</th><th>Switches, presets, meter</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong>Drive</strong></td><td>Warm overdrive and saturation.</td><td>Type (Soft, Hard, Tube, Fold), Drive, Tone, Mix</td></tr>
-            <tr><td><strong>Distortion</strong></td><td>The harsher cousin of Drive, voiced for the acid / 303 sound — a mid-forward diode clipper with a high-pass and midrange emphasis feeding it, for that "honk".</td><td>Type (Overdrive, Distortion, Fuzz), Drive, Tone, Bias (asymmetry, adds even harmonics), Mix</td></tr>
-            <tr><td><strong>Comp</strong></td><td>A stereo-linked compressor.</td><td>Threshold, Ratio, Attack, Release, Auto Gain</td></tr>
-            <tr><td><strong>Delay</strong></td><td>A tape-flavoured delay.</td><td>Mix, Time, Feedback, Sync, Wow</td></tr>
-            <tr><td><strong>Reverb</strong></td><td>A lush stereo reverb, running at its best quality.</td><td>Mix, Decay, Damping (Dark, Warm, Clear, Bright), Size, Pre-Delay, Wide</td></tr>
-            <tr><td><strong>Gain</strong></td><td>An output level sitting just before the Limiter, so it sets how hard the chain hits the ceiling — and the chain's overall level when the Limiter is off.</td><td>Level (−24…+24 dB)</td></tr>
-            <tr><td><strong>Limiter</strong></td><td>A brickwall limiter that catches peaks. This is the only limiter in Dario.</td><td>Ceiling, Release</td></tr>
+            <tr><td><strong>Drive</strong></td><td>Musical saturation that warms and thickens.</td><td>Amt, Tone, Mix</td><td>Type (Tape, Hard, Tube, Iron), Keep Low · Crunch, Edge · HEAT</td></tr>
+            <tr><td><strong>Distortion</strong></td><td>Four pedal circuits, voiced for acid by default.</td><td>Drive, Low, High, Tone, Bias, Mix</td><td>Type (Overdrive, Distortion, Fuzz, Fold) · Grit, Acid, Buzz, Warp · HEAT</td></tr>
+            <tr><td><strong>Compressor</strong></td><td>A stereo-linked bus / glue compressor.</td><td>Thres (Glue), Ratio, Att, Rel, HPF, Mix</td><td>AUTO, AUTO REL, AUTO GAIN, SYNC · Glue, Punch, Smash · GR</td></tr>
+            <tr><td><strong>Delay</strong></td><td>Stereo echo, clean or tape.</td><td>Mix, Time, FBack</td><td>Sync, Wow, Ping, Duck · Slap, Dub, Wide · ECHO</td></tr>
+            <tr><td><strong>Reverb</strong></td><td>True-stereo reverb with early reflections.</td><td>Mix, Decay, Size, PreD, Wide</td><td>Damping (Dark, Warm, Clear, Bright) · Room, Plate, Hall, Space · WET</td></tr>
+            <tr><td><strong>Gain</strong></td><td>Output level, just before the Limiter.</td><td>Level (−24…+24 dB)</td><td>—</td></tr>
+            <tr><td><strong>Limiter</strong></td><td>Lookahead, true-peak brickwall limiter. The only limiter in Dario.</td><td>Ceil, Rel (Loud)</td><td>AUTO, AUTO REL, TP · GR</td></tr>
           </tbody>
         </table>
-        <p><strong>The Delay's Time fader does double duty.</strong> With <span class="ui">Sync</span> off it sets milliseconds; with Sync on the same fader steps through musical divisions — 1/32 up to several bars — and snaps to them, tracking the Groovebox tempo. The current value shows at the top of the fader either way.</p>
-        <div class="callout tip">
-          <strong>Great on acid.</strong> For a screaming 303 line, put Dario FX <em>after</em> the synth so the resonant filter drives the Distortion. Start on the Distortion mode, raise Drive, dial Tone, and nudge Bias for grit. Distortion after a resonant filter is what makes the resonance scream — the order matters more than the clip shape.
-        </div>
-        <p><strong>Every fader shows its value</strong> at the top of its well — dB, ms, a ratio, a percentage, or a delay division — so you can dial exact settings. The whole chain saves with your Groovebox.</p>
+        <p><strong>Every fader shows its value</strong> at the top of its well — dB, ms, a ratio, a percentage, a frequency or a note division. <strong>Presets</strong> load a starting point into the stage's controls, so tweak from there. <strong>Meters</strong> sit beside the switches and show what the stage is doing right now. The whole chain saves with your Groovebox.</p>
+
+        <h4>Drive</h4>
+        <p>Each <strong>Type</strong> is a different kind of analogue saturation. Everything runs oversampled, so even bright leads stay free of the harsh "digital" edge cheap distortion adds.</p>
+        <ul>
+          <li><strong>Tape</strong> pushes the highs harder than the lows, so the top softens and glues while the bass stays round. <strong>Hard</strong> clips flat for edge and buzz. <strong>Tube</strong> adds mostly the warm second harmonic and <em>blooms</em> — hit it harder and it grows richer, like a valve amp sagging. <strong>Iron</strong> is transformer saturation: the low-mids thicken first, for weight.</li>
+          <li><strong>Keep Low</strong> — passes everything below 120 Hz around the saturator untouched. The sub stays tight while the harmonics are added above it: this is how to drive a bass hard without mud.</li>
+          <li><strong>Amt</strong> (0–36 dB) — how hard it's pushed. <strong>Tone</strong> tilts around 1 kHz, up to 6 dB darker or brighter; the centre reads Flat. <strong>Mix</strong> blends with the clean sound and never goes thin, at any setting.</li>
+          <li><strong>HEAT</strong> — how far past the knee the signal is pushed. A few dB is warmth, 10–20 dB obvious drive, 30 dB and up heavy saturation.</li>
+          <li><strong>Crunch</strong> (Tube, Keep Low on) is for bass and leads that need to cut through; <strong>Edge</strong> (Hard, bright) for aggressive leads and stabs.</li>
+        </ul>
         <div class="callout note">
-          <strong>Fixed stage order, one instance per slot.</strong> You can't put the reverb before the drive, or reuse just the delay on one track — that's the trade for getting a full mastering-style chain out of a single slot instead of burning four.
+          <strong>Drive and Distortion keep their own level.</strong> Turning the drive up or changing Type changes the <em>character</em>, not the volume, so switching the stage on and off is a fair comparison. Use the Gain stage when you want the chain louder.
         </div>
 
-        <h3 id="midi-out">15.4 MIDI Out</h3>
+        <h4>Distortion</h4>
+        <p>The louder, more colourful stage, built like a pedal board. A high-pass in front keeps the low end tight.</p>
+        <ul>
+          <li><strong>Type</strong> — <strong>Overdrive</strong> lifts the mids and clips softly: smooth and vocal. <strong>Distortion</strong> drives the same mid lift into a hard clip: the screaming 303. <strong>Fuzz</strong> clips twice for a near-square, sustaining buzz with scooped mids. <strong>Fold</strong> is a wavefolder: the timbre keeps changing with level, a moving, FM-like sound.</li>
+          <li><strong>Drive</strong> (0–48 dB; 0–24 dB on Fold) — how hard the circuit is pushed.</li>
+          <li><strong>Low / High</strong> (±12 dB) — EQ <em>before</em> the clipper, choosing which part of the sound distorts hardest. Cut Low for a tighter sound, boost High for bite, boost Low for a fatter fuzz.</li>
+          <li><strong>Tone</strong> — a low-pass after the clipper, 1.2–18 kHz, to tame fizz the way a pedal's tone knob does. <strong>Bias</strong> clips the two halves of the wave differently for thicker, tube-like grit. <strong>Mix</strong> blends with the clean sound.</li>
+          <li><strong>Grit</strong> — Overdrive kept musical, for leads, keys and pads. <strong>Acid</strong> — the Distortion circuit with extra bite, for 303 lines. <strong>Buzz</strong> — scooped fuzz with a full low end. <strong>Warp</strong> — gentle wavefolding blended under the dry.</li>
+        </ul>
+        <div class="callout tip">
+          <strong>Great on acid.</strong> Put Dario FX Studio <em>after</em> the synth so its resonant filter drives the Distortion. Tap <strong>Acid</strong>, raise Drive, dial Tone and nudge Bias for grit. Distortion after a resonant filter is what makes the resonance scream.
+        </div>
+
+        <h4>Compressor</h4>
+        <p>A stereo-linked bus compressor built to make a mix feel like one thing rather than to squash it — for the MASTER and drum buses as much as single tracks.</p>
+        <ul>
+          <li><strong>GR</strong> meter — the gain reduction right now, 0–12 dB. Set a bus compressor <em>by</em> this: for glue you want 1–3 dB on the loud parts, returning to zero between them. Sitting at 6 dB or more is squashing, not gluing.</li>
+          <li><strong>Thres</strong> (−40…0 dB) — where compression starts. <strong>Ratio</strong> (1:1…20:1) — 2:1 is transparent glue, 4:1 firmer, 10:1 and up an effect-like squash; the knee softens automatically at low ratios.</li>
+          <li><strong>Att</strong> (0.1–100 ms) — slow attacks (10–30 ms) let drum transients through; fast ones flatten them. <strong>Rel</strong> (10 ms–2.4 s) — short pumps and adds energy, long is smoother.</li>
+          <li><strong>HPF</strong> (Off, 20–500 Hz) — stops the compressor <em>hearing</em> bass, without filtering the sound. On a kick- and bass-led mix, 80–120 Hz is the difference between pumping on every kick and gluing.</li>
+          <li><strong>Mix</strong> — below 100 % gives parallel compression: density and sustain with the transients kept. Try 10:1, a fast attack and 30–50 % on drums.</li>
+          <li><strong>AUTO</strong> — one-fader glue. <strong>Thres</strong> becomes <strong>Glue</strong>, the amount of gain reduction you want (2 dB is classic mix-bus glue). The compressor sets its own threshold from the loud parts of your music, re-aiming once per bar, and chooses ratio, attack and release for you. The locked faders show what AUTO is doing.</li>
+          <li><strong>AUTO REL</strong> — recovers quickly after a short hit and slowly after a long loud passage, so it follows the song instead of pumping against it. <strong>SYNC</strong> steps Rel through note divisions (1/16 to 2 bars) in time with the song.</li>
+          <li><strong>AUTO GAIN</strong> — adds back what the compressor took away, so the output stays as loud as the input. Moving Thres doesn't move your level, and switching the stage off is an honest comparison.</li>
+          <li><strong>Glue</strong> (2:1, slow attack, 100 Hz HPF) for mix-bus cohesion, <strong>Punch</strong> (4:1, 10 ms) for drum-bus weight, <strong>Smash</strong> (10:1, fast, 50 % Mix) for parallel crush. Adjust Thres until GR shows what you want.</li>
+        </ul>
+        <div class="callout tip">
+          <strong>Learn it by exaggerating.</strong> Glue is meant to be felt more than heard. Lower Thres until GR shows 6–10 dB, flip AUTO REL, HPF and Mix while the music plays, then back it off to 1–3 dB once you know what you're listening for.
+        </div>
+
+        <h4>Delay</h4>
+        <p>Every repeat is filtered and gently saturated on its way round, so each echo is a little darker and softer than the last, the way a tape or analogue echo behaves.</p>
+        <ul>
+          <li><strong>Mix</strong> — up to 50 % the dry stays at full level and the echo rises under it; above 50 % the dry fades, so <strong>100 % is echo only</strong>. Use 100 % on an FX 1 / FX 2 send bus, 20–40 % as an insert.</li>
+          <li><strong>Time</strong> — with <strong>Sync</strong> off, 20 ms to 1 s. With Sync on, the same fader steps through note divisions from 1/32 to 4 bars and follows the tempo.</li>
+          <li><strong>FBack</strong> — how many repeats; at 50 % each echo is half as loud as the last. Near the top they sustain and, with Wow on, can swell dub-style without ever running away.</li>
+          <li><strong>Wow</strong> — tape character: the echoes drift slightly in pitch and darken on every pass. Off, they're clean and digital. <strong>Ping</strong> bounces the echoes left and right. <strong>Duck</strong> dips the echoes while the part is playing and lets them swell in the gaps, so a busy line stays clear.</li>
+          <li><strong>ECHO</strong> meter — the level of the echo you're hearing.</li>
+          <li><strong>Slap</strong> — one short slapback that thickens without sounding like an echo. <strong>Dub</strong> — dotted-eighth tape echo with long, darkening repeats. <strong>Wide</strong> — clean eighth-note ping-pong that ducks under the part.</li>
+        </ul>
+
+        <h4>Reverb</h4>
+        <p>Early reflections tell your ear how big the room is; a dense tail then fades away evenly, drifting very slightly so long reverbs stay smooth instead of metallic. It's true stereo: a part panned left keeps its place.</p>
+        <ul>
+          <li><strong>Mix</strong> — the same law as the Delay: <strong>100 % is reverb only</strong>, for an FX 1 / FX 2 send bus.</li>
+          <li><strong>Decay</strong> — how long the tail lasts, shown in seconds; it grows with <strong>Size</strong>, which runs from a small booth to a huge hall.</li>
+          <li><strong>PreD</strong> (0–100 ms) — a gap before the reverb starts. 10–30 ms keeps vocals, leads and drums upfront while the space blooms behind them.</li>
+          <li><strong>Wide</strong> — the reverb's stereo width: 0 is mono, about 70 % natural, 100 % extra wide. The dry sound isn't affected.</li>
+          <li><strong>Damping</strong> — <strong>Dark · Warm · Clear · Bright</strong> set the tail's tone, from a soft, distant space to a shiny plate. Each also trims the reverb's low end so the tail never muddies your bass.</li>
+          <li><strong>WET</strong> meter — the level of the reverb itself. If it sits close to your dry level, the reverb is probably too loud.</li>
+          <li><strong>Room</strong> (small and warm) and <strong>Plate</strong> (bright and dense) are everyday spaces. <strong>Hall</strong> is a big hall of about 4 seconds; <strong>Space</strong> a huge, dark wash of about 15 seconds for pads and breakdowns.</li>
+        </ul>
+
+        <h4>Gain and Limiter</h4>
+        <p><strong>Gain</strong> sits just before the Limiter, so turning it up drives the Limiter harder for a louder, more squashed sound. With the Limiter off it's simply the chain's output level.</p>
+        <p>The <strong>Limiter</strong> stops the output ever going over the ceiling. It looks a moment ahead so it can turn down <em>before</em> a peak arrives, which keeps drums punchy and avoids crackly clipping.</p>
+        <ul>
+          <li><strong>Ceil</strong> (−12…0 dB) — the level the output never exceeds. −1 dB is the usual choice for anything you'll export or stream.</li>
+          <li><strong>Rel</strong> (10 ms–1 s) — how quickly it lets go. Short is louder but can distort bass; long is smoother but can sound squashed.</li>
+          <li><strong>GR</strong> meter — 2–4 dB on the loudest hits is normal on a finished master. 6 dB or more all the time is squashing the mix flat.</li>
+          <li><strong>AUTO</strong> — sets how loud your track is. <strong>Rel</strong> becomes <strong>Loud</strong>, a target from −24 to −6 LUFS (−14 is where the main streaming services play; −9 to −7 is a loud club master). The Limiter measures your music and slowly brings it to the target, holding still through silence. It won't limit by more than about 6 dB to get there: if GR sits around 6 dB and it still isn't loud enough, push the mix harder going in or lower the target.</li>
+          <li><strong>AUTO REL</strong> — a release that adapts to the music, quick after a single hit and slower through a loud passage. AUTO runs it for you.</li>
+          <li><strong>TP</strong> (true peak, on by default) — also catches the peaks that hide between samples and only appear after conversion. Leave it on.</li>
+        </ul>
+        <div class="callout note">
+          <strong>Put the Limiter on MASTER.</strong> Looking ahead delays the sound by about 1.6 ms while the Limiter is on. You can't hear that on MASTER or a single track, but on an FX 1 / FX 2 bus the late return can blend with the dry sound and colour it.
+        </div>
+        <div class="callout tip">
+          <strong>A finished master in two moves.</strong> Put Dario FX Studio on a MASTER slot. Switch on the Compressor, tap <strong>AUTO</strong>, and set Glue to about 2 dB. Then switch on the Limiter, tap <strong>AUTO</strong>, set Ceil to −1 dB and Loud to −14 LUFS (louder for club tracks). The Compressor holds the mix together; the Limiter sets the final level.
+        </div>
+
+        <h4 id="fx-assign">Assigning FX Studio controls</h4>
+        <p>Every control can go on a PERFORM slider or button, an LFO, a Parameter Lock lane or a MIDI controller. In the plug-in parameter list each is named after its stage and listed in chain order — <span class="ui">Drive Mix</span>, <span class="ui">Delay Feedback</span>, <span class="ui">Reverb Pre-Delay</span>, and <span class="ui">Drive On</span>, <span class="ui">Reverb On</span> and so on for the power switches.</p>
+        <ul>
+          <li><strong>Type and Damping buttons.</strong> Each option has its own entry — <span class="ui">Drive Tape</span>, <span class="ui">Distortion Fuzz</span>, <span class="ui">Reverb Dark</span> and the rest. They behave like radio buttons: pressing one chooses it and lights it, and the others go dark.</li>
+          <li><strong>Preset buttons.</strong> Every preset is there too — <span class="ui">Comp Preset Glue</span>, <span class="ui">Delay Preset Dub</span>, <span class="ui">Reverb Preset Hall</span> — so a PERFORM button or a Parameter Lock can jump between sounds mid-set.</li>
+          <li><strong>The editor follows along.</strong> If a slider, LFO or automation changes the chain while its window is open, the faders and chips move to match.</li>
+        </ul>
+        <div class="callout note">
+          <strong>Fixed stage order, one instance per slot.</strong> You can't put the reverb before the drive, or reuse just the delay on one track — that's the trade for getting a full mastering-style chain out of a single slot instead of burning seven.
+        </div>
+
+        <h3 id="dario-fx-motion">15.4 Dario FX Motion</h3>
+        <p class="lead">A built-in creative effects chain for movement and destruction, pinned just under Dario FX Studio in the <strong>effect</strong> picker. One insert gives you six independently-switchable stages, in this order:</p>
+        <p><strong>Filter → Ring Mod → Phaser → Flanger → Crush → Freq Shifter</strong></p>
+        <p>Each stage has its own power toggle. Reach for <a href="#dario-fx">Studio</a> for compression, drive, delay, reverb and limiting; reach for Motion when you want the sound to move, warp or break. Motion has no tremolo: point a track LFO at that track's <strong>Volume</strong> on the MODULATE tab instead.</p>
+        <table class="param-table">
+          <thead>
+            <tr><th>Stage</th><th>What it is</th><th>Faders</th><th>Switches and presets</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Filter</strong></td><td>Resonant, sweepable multimode filter.</td><td>Cutoff, Reso, Rate, Depth</td><td>Type (LP24, LP12, BP, HP), Mod (Off, LFO, Env)</td></tr>
+            <tr><td><strong>Ring Mod</strong></td><td>Metallic, bell-like tones.</td><td>Freq, Mix</td><td>Wave (Sine, Tri, Square, Saw), Key Track (Free, Key)</td></tr>
+            <tr><td><strong>Phaser</strong></td><td>Classic sweeping notches.</td><td>Rate, Depth, Center, FB, Stereo, Mix</td><td>Stages (4, 6, 8, 12) · Classic, Reso, Deep, Stereo</td></tr>
+            <tr><td><strong>Flanger</strong></td><td>The jet and the metallic comb.</td><td>Rate, Depth, FB, Manual, Mix</td><td>Clean, Tape, Analog, Wide · Jet, Tape, Warm, Metal</td></tr>
+            <tr><td><strong>Crush</strong></td><td>Lo-fi converter grit.</td><td>Bits, Rate, Tone, Mix</td><td>Digital, Sampler, μ-law, Dither · Subtle, Retro, Phone, Smash</td></tr>
+            <tr><td><strong>Freq Shifter</strong></td><td>Moves every frequency by the same number of Hz.</td><td>Shift, FB, Spread, Mix</td><td>Shift, Echo, Dual, Low · Swirl, Wide, Clang, Spiral</td></tr>
+          </tbody>
+        </table>
+        <p>Phaser, Flanger and Crush keep their level steady as you change them, so the presets and FB don't jump the volume. Every fader shows its value, and the whole chain saves with your Groovebox.</p>
+
+        <h4>Filter</h4>
+        <p><strong>LP24</strong> is the thick, round voice that self-oscillates near the top of Reso; <strong>LP12</strong> is brighter and peakier; <strong>BP</strong> and <strong>HP</strong> thin the sound from below. <strong>Mod</strong> sweeps the cutoff: <strong>LFO</strong> for rhythmic sweeps at <strong>Rate</strong>, or <strong>Env</strong> for an auto-wah that opens with how hard you play. <strong>Depth</strong> sets how far either one moves it.</p>
+
+        <h4>Ring Mod</h4>
+        <p>Multiplies the sound by a carrier at <strong>Freq</strong> (20 Hz–2 kHz). <strong>Sine</strong> is clean; Tri, Square and Saw add grit. Set <strong>Key Track</strong> to <strong>Key</strong> and the carrier snaps to musical pitches, so it rings in tune instead of clashing. Keep <strong>Mix</strong> below 100 % for a usable blend.</p>
+
+        <h4>Phaser</h4>
+        <ul>
+          <li><strong>Stages</strong> — 4 is the classic small-pedal sound; up to 12 for a thicker, deeper swirl.</li>
+          <li><strong>Rate</strong> (0.03–10 Hz) — most of the fader is the slow 0.1–1 Hz zone where phasers sound best. <strong>Depth</strong> — how wide it sweeps, up to ±3 octaves. <strong>Center</strong> (60 Hz–6 kHz) — where the sweep sits; at zero Depth it's a fixed phase tone.</li>
+          <li><strong>FB</strong> — positive for resonant, vocal peaks; negative for a hollower tone. <strong>Stereo</strong> — offsets the right channel's sweep, up to opposite directions, for a wide swirl. <strong>Mix</strong> — 50 % gives the deepest notches; 100 % is a pitch-wobble vibrato.</li>
+          <li><strong>Classic</strong> — the gentle swoosh. <strong>Reso</strong> — vocal and resonant. <strong>Deep</strong> — 12 stages, very slow, wide. <strong>Stereo</strong> — left and right sweeping in opposite directions.</li>
+        </ul>
+
+        <h4>Flanger</h4>
+        <ul>
+          <li><strong>Clean</strong> — a modern, full-bandwidth flanger. <strong>Tape</strong> — <em>through-zero</em> flanging, like the original two-tape-machine trick: the flanged copy sweeps past the dry and cancels it completely at the crossing, the deep jet whoosh a normal flanger can't reach. It adds a fixed 2.8 ms delay to this insert while selected. <strong>Analog</strong> — a vintage pedal's warmth, darker on every feedback pass so high FB stays smooth. <strong>Wide</strong> — sweeps left and right apart for a stereo flange.</li>
+          <li><strong>Rate</strong> (0.02–10 Hz) — slow is where the jet lives. <strong>Depth</strong> — how far it sweeps (in Tape, how far past zero). <strong>FB</strong> — positive rings metallic, negative goes hollow and tubular. <strong>Manual</strong> — where the sweep starts, in ms; shorter is brighter (in Tape, where the zero point sits). <strong>Mix</strong> — as on the Phaser.</li>
+          <li><strong>Jet</strong> — the classic whoosh. <strong>Tape</strong> — through-zero at a slow rate. <strong>Warm</strong> — Analog and Wide, vintage warmth in stereo. <strong>Metal</strong> — hollow, tubular ring.</li>
+        </ul>
+
+        <h4>Crush</h4>
+        <ul>
+          <li><strong>Digital</strong> — raw modern bitcrush: hard steps, maximum aliasing. <strong>Sampler</strong> — a vintage sampler: filtered and smooth, warm and muffled rather than fizzy. <strong>μ-law</strong> — the companded 8-bit sound of telephones and early samplers: quiet detail survives, loud parts grit up. <strong>Dither</strong> — trades the gated fizz of low bit depths for a steady hiss, so fading tails stop cutting off.</li>
+          <li><strong>Bits</strong> (1–16) — glides smoothly between whole bits, so it's great on an LFO. <strong>Rate</strong> — the sample rate, 48 kHz down to 750 Hz. <strong>Tone</strong> — the output filter, 1 kHz to Open. <strong>Mix</strong>.</li>
+          <li>From subtle to full: <strong>Subtle</strong> (12-bit sheen), <strong>Retro</strong> (8-bit console grit), <strong>Phone</strong> (telephone / walkie-talkie), <strong>Smash</strong> (4-bit aliasing destruction).</li>
+        </ul>
+
+        <h4>Freq Shifter</h4>
+        <p>Unlike Ring Mod, which adds tones above <em>and</em> below, a frequency shifter moves <strong>every</strong> frequency up or down by the same number of Hz, so the harmonics stop lining up. A few Hz against the dry gives an endless swirl; a few hundred turns things metallic.</p>
+        <ul>
+          <li><strong>Shift</strong> (±2 kHz) — finest near the centre, so slow sub-Hz swirls are easy to set. Up brightens and goes metallic; down darkens. <strong>FB</strong> — shifts each pass again for the endless "barber-pole" spiral. <strong>Spread</strong> — pushes left up and right down, up to ±50 Hz, for stereo movement. <strong>Mix</strong> — 50 % gives the classic beating against the dry.</li>
+          <li><strong>Shift</strong> mode is the straight shifter. <strong>Echo</strong> puts a tempo-synced dotted-1/8 echo inside the feedback, so repeats climb (positive Shift) or fall (negative) as they fade; FB sets how many, and small shifts of 5–30 Hz sound best. <strong>Dual</strong> shifts left up and right down by the same amount. <strong>Low</strong> keeps everything below about 150 Hz out of the shifter, so kick and bass stay solid — turn it on for drums and full mixes.</li>
+          <li><strong>Swirl</strong> — an endless barber-pole phaser. <strong>Wide</strong> — a slow rotating stereo widener. <strong>Clang</strong> — metallic and bell-like, bass intact. <strong>Spiral</strong> — dotted-1/8 echoes that fall away.</li>
+        </ul>
+
+        <h4>Assigning FX Motion controls</h4>
+        <p>It works exactly like <a href="#fx-assign">FX Studio</a>. Parameters are named after their effect in chain order (<span class="ui">Phaser Mix</span>, <span class="ui">Crush Bits</span>, <span class="ui">Freq Shifter Shift Amount</span>, <span class="ui">Phaser On</span>). Every first-row option has its own radio-style button (<span class="ui">Filter LP24</span>, <span class="ui">Filter Mod LFO</span>, <span class="ui">Phaser 8 Stages</span>, <span class="ui">Flanger Tape</span>, <span class="ui">Crush μ-law</span>, <span class="ui">Freq Shifter Echo</span>), and every preset is assignable (<span class="ui">Flanger Preset Jet</span>, <span class="ui">Crush Preset Smash</span>). The on/off switches — <span class="ui">Flanger Wide</span>, <span class="ui">Crush Dither</span>, <span class="ui">Freq Shifter Keep Low</span>, <span class="ui">Ring Mod Key Track</span> — are assignable as they are.</p>
+        <div class="callout tip">
+          <strong>Ride the movers.</strong> Put Freq Shifter <strong>Shift</strong> on a PERFORM slider, or a slow LFO around its centre to sweep between rising and falling swirls. An LFO on Filter <strong>Cutoff</strong>, Flanger <strong>Rate</strong> or Crush <strong>Bits</strong> gives evolving, hands-free motion.
+        </div>
+
+        <h3 id="midi-out">15.5 MIDI Out</h3>
         <p class="lead">Send a track's notes to an external MIDI device — a hardware synth, a drum machine, or another app — instead of making sound in Dario. Load the built-in <strong>MIDI Out</strong> "instrument" into a track's instrument slot, alongside Dario Drum Kit and Poly Synth.</p>
         <p>Whatever drives that track — the built-in step sequencer, a hosted AUv3 MIDI chain, or live EXT MIDI in — is routed straight out to the chosen device. The track produces no audio of its own.</p>
         <p>Open its window to choose the <strong>Destination</strong> and <strong>Channel</strong>.</p>
@@ -1961,7 +2112,7 @@
           <strong>Re-blast on reload.</strong> Whenever a MIDI Out track loads, the device reconnects, or a Groovebox or Snapshot is loaded, Dario re-sends the whole state for the track — the four mixer CCs <em>and</em> every assignable SEND target at its saved position — so the device lines up with what's on screen straight away.
         </div>
 
-        <h3 id="audio-input">15.5 Audio Input</h3>
+        <h3 id="audio-input">15.6 Audio Input</h3>
         <p class="lead">Run a live hardware input into a track — a synth, a drum machine, a microphone, a modular rig — and process it with that track's insert effects, sends, sidechain and mixer, exactly like a hosted instrument. Load the built-in <strong>Audio Input</strong> "instrument" into a track's instrument slot, alongside Dario Drum Kit, Poly Synth and MIDI Out.</p>
         <p>Dario asks for microphone/input permission the first time. The track stays silent until you open its window (tap the loaded slot) and tick the channels it should take.</p>
         <figure class="manual-figure" id="img-32">
@@ -1991,7 +2142,7 @@
           <strong>It's saved with the Groovebox.</strong> The input device (remembered by the device itself, not its position in a list) plus each track's channels and MONO/STEREO all come back when you reopen the Groovebox. If that interface isn't connected, an orange note says so in both the track's window and Audio Engine settings — reconnect it, or pick another input. An interface that enumerates a moment <em>after</em> the Groovebox opens is picked up automatically, so the track comes up playing without you opening its window.
         </div>
 
-        <h3 id="external-instrument">15.6 External Instrument</h3>
+        <h3 id="external-instrument">15.7 External Instrument</h3>
         <p class="lead"><a href="#midi-out">MIDI Out</a> and <a href="#audio-input">Audio Input</a> on a single track: Dario sends the track's notes out to an external device <em>and</em> brings that device's audio back into the same track. The classic external-instrument round-trip — ideal for a USB synth that carries MIDI and audio down one cable.</p>
         <p>Load it into a track's instrument slot like any other built-in; Dario asks for input permission the first time. Its window is simply the two editors side by side — <strong>left = MIDI Out</strong> (Destination and Channel), <strong>right = Audio Input</strong> (the device read-out, MODE, and the channel grid).</p>
         <figure class="manual-figure" id="img-33">
@@ -1999,13 +2150,13 @@
           <figcaption>External Instrument: MIDI out to the device on the left, its audio back in on the right.</figcaption>
         </figure>
         <ul>
-          <li><strong>The MIDI side</strong> works exactly as in <a href="#midi-out">15.4 MIDI Out</a>, including the mixer faders mirroring as CCs.</li>
-          <li><strong>The audio side</strong> works exactly as in <a href="#audio-input">15.5 Audio Input</a>: the global input device, with this track's own channels.</li>
+          <li><strong>The MIDI side</strong> works exactly as in <a href="#midi-out">15.5 MIDI Out</a>, including the mixer faders mirroring as CCs.</li>
+          <li><strong>The audio side</strong> works exactly as in <a href="#audio-input">15.6 Audio Input</a>: the global input device, with this track's own channels.</li>
         </ul>
         <p>A typical setup: load <strong>External Instrument</strong>, point the Destination at your synth's MIDI input and set the Channel to match it, then tick the channels the synth returns on (e.g. STEREO <span class="ui">In 1 and In 2</span>). Sequence the track, play it live from a keyboard, or drive it from an AUv3 — the synth plays and its audio arrives back inside Dario's mix. With a multi-input interface you can run several external synths at once, one per track, each on its own audio channels.</p>
         <p>Everything is saved with the Groovebox: the MIDI destination (by device, shown <strong>(offline)</strong> until it reconnects) and channel, plus the audio channels and MONO/STEREO.</p>
 
-        <h3 id="midi-monitor">15.7 Dario MIDI Monitor</h3>
+        <h3 id="midi-monitor">15.8 Dario MIDI Monitor</h3>
         <p class="lead">A troubleshooting tool that shows the MIDI flowing at a point in a track's chain — so you can see exactly what a hosted MIDI generator is producing, or what an external controller is sending in, note by note.</p>
         <p>It's a <strong>MIDI plug-in</strong>, so it lives in the SEQUENCE tab's MIDI-processor slots. It makes no sound and changes nothing about your MIDI: it's a transparent window onto the stream at its position, adding no latency.</p>
 
@@ -2528,7 +2679,7 @@
           <li>Check the input <strong>device</strong> in <strong>Menu → Audio Engine → Audio Input</strong> — it's global, shared by every input track, and it's the first thing to get wrong. If no inputs are listed, connect the interface or allow microphone access in <strong>Settings › Dario</strong>.</li>
           <li>Open the track's window and confirm <strong>channels are ticked</strong>. Switching <span class="ui">MODE</span> between MONO and STEREO clears the selection, so re-pick after flipping it.</li>
           <li>An <strong>orange note saying the device isn't connected</strong> means the Groovebox was saved with an interface that's now unplugged — reconnect it, or choose an available input.</li>
-          <li>An <strong>orange warning naming a different device</strong> means iOS aggregated your two interfaces and routed one of its own choosing. Try swapping the order you plug the USB cables in, then set <strong>Audio Output</strong> and <strong>Audio Input</strong> again; or patch the source into your main interface's inputs. See <a href="#audio-input">15.5 Audio Input</a>.</li>
+          <li>An <strong>orange warning naming a different device</strong> means iOS aggregated your two interfaces and routed one of its own choosing. Try swapping the order you plug the USB cables in, then set <strong>Audio Output</strong> and <strong>Audio Input</strong> again; or patch the source into your main interface's inputs. See <a href="#audio-input">15.6 Audio Input</a>.</li>
           <li>Remember the input track is a normal track — check its <strong>Vol</strong>, <strong>MUTE</strong> and whether another track is soloed.</li>
         </ul>
 
