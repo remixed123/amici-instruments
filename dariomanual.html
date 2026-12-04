@@ -121,6 +121,7 @@
         <li class="subsection"><a href="#gb-loading">16.3 Loading</a></li>
         <li class="subsection"><a href="#gb-sharing">16.4 Export &amp; Import</a></li>
         <li class="subsection"><a href="#gb-captured">16.5 What's Captured</a></li>
+        <li class="subsection"><a href="#gb-recovery">16.6 Session Recovery</a></li>
         <li><a href="#midi-learn">17. MIDI Control (MIDI Learn)</a></li>
         <li><a href="#clock-sync">18. Clock &amp; Sync</a></li>
         <li><a href="#perf-lock">19. Performance Lock</a></li>
@@ -2213,7 +2214,7 @@
         <h3 id="gb-browser">16.1 The Browser</h3>
         <p>Tap the <strong>Groovebox</strong> pill in the master strip. The browser is a fly-out in three columns:</p>
         <ul>
-          <li><strong>CATEGORY</strong> (left) — Factory, Artist, Developer, User.</li>
+          <li><strong>CATEGORY</strong> (left) — Factory, Artist, Developer, User. Pinned underneath is <strong>ON LAUNCH</strong>, which sets what Dario does with your last session when it next opens — see <a href="#gb-recovery">16.6 Session Recovery</a>.</li>
           <li><strong>GROOVEBOX</strong> (middle) — the grooveboxes in the selected category. Each row shows its name, how many plug-ins it uses, and when it was last saved.</li>
           <li><strong>DETAILS</strong> (right) — the selected groovebox's name and description, the AUv3 plug-ins it needs, and a <strong>Load Groovebox</strong> button.</li>
         </ul>
@@ -2282,6 +2283,24 @@
         <div class="callout note">
           <strong>Stubborn plug-in state is handled.</strong> A few AUv3s — some MIDI sequencers especially — don't accept their saved state the instant they're loaded: they run their own start-up first and drop an early restore, so their pattern would come back empty. Dario re-applies the state over a short window until it sticks, so these restore correctly on Groovebox open, reload and Snapshot, the same way they do in AUM.
         </div>
+
+        <h3 id="gb-recovery">16.6 Session Recovery</h3>
+        <p>Dario keeps a running copy of your session on the iPad as you work. If Dario crashes, the iPad loses power, or you swipe Dario away, the next launch offers it back — including changes you hadn't saved. Recovery is kept separately, so it never writes over your saved Grooveboxes.</p>
+        <p>At launch a card asks <strong>PICK UP WHERE YOU LEFT OFF?</strong>, naming the Groovebox, how long ago it was captured, and whether it had unsaved changes:</p>
+        <ul>
+          <li><strong>RESUME</strong> — restores the session exactly as it was, every plug-in's sound included.</li>
+          <li><strong>OPEN LAST SAVED</strong> — opens the saved version of that Groovebox instead (greyed out if it was never saved).</li>
+          <li><strong>START BLANK</strong> — starts fresh. The ✕ does the same.</li>
+        </ul>
+        <p>Dario never starts playing on its own after a resume — press Play when you're ready.</p>
+        <h4>ON LAUNCH</h4>
+        <p>Set under the categories in the Groovebox browser: <strong>ASK</strong> (the default) shows the card, <strong>RESUME</strong> reopens your last session automatically, and <strong>BLANK</strong> always starts blank.</p>
+        <h4>How current it is</h4>
+        <p>Sequences, mixer, LFOs, automation and settings are saved every few seconds, even mid-performance. Each plug-in's own sound is saved at quiet moments — pressing Stop, closing a plug-in window, loading or removing a plug-in — and whenever Dario goes to the background. A sudden power loss can lose the last few seconds, and plug-in tweaks made since the last quiet moment.</p>
+        <div class="callout note">
+          <strong>A plug-in that crashes won't trap you.</strong> If Dario closes while resuming, the next launch says <strong>DARIO CLOSED WHILE RESUMING</strong> instead of trying again. <strong>RESUME WITHOUT &lt;PLUG-IN&gt;</strong> brings back everything except the plug-in that was loading, so you can reload it from its slot yourself; <strong>TRY AGAIN</strong> and <strong>START BLANK</strong> are there too.
+        </div>
+        <p>Recovery is a safety net, not a save: use <a href="#gb-saving">Save</a> to keep a Groovebox for good.</p>
       </section>
 
       <section id="midi-learn">
