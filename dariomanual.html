@@ -555,7 +555,7 @@
           <li><strong>PLAY DIR</strong> — playhead direction: <strong>FORWARD</strong>, <strong>BACKWARDS</strong>, <strong>PING PONG</strong> (bounce), <strong>PENDULUM</strong> (bounce without repeating the ends), <strong>RANDOM</strong>, <strong>FWD + RAND</strong> (one pass forward, one random, repeat), <strong>BROWNIAN</strong> / <strong>DRUNK</strong> (random walks), and <strong>ALTERNATE</strong> (flips each cycle).</li>
           <li><strong>GROOVE</strong> — a <strong>velocity groove</strong> shaping how hard each step hits: downbeat, back-beat and off-beat accents, alternating hats, ghost notes, 3-vs-4, crescendo and decrescendo, swing, humanize, random. Accents follow the <em>beat</em> (metric position), so they stay musical under any PLAY DIR. In GROOVE mode the last four steps become the <strong>DEPTH</strong> control (<span class="ui">LOW · MID · HIGH · VHIGH</span>) — how strongly the groove shapes velocity.</li>
           <li><strong>LENGTH</strong> — the loop's <strong>last step</strong>, so a lane can be shorter than 16. Tap a step to make it the end; steps beyond it dim out. DIV/MULT, PLAY DIR and GROOVE all respect the shortened length.</li>
-          <li><strong>RATCHET</strong> — a <strong>per-step</strong> editor. Drag a cell up or down to set <span class="ui">×1</span>–<span class="ui">×8</span> re-triggers, subdividing that step into evenly-spaced hits. Hat rolls and snare buzzes.</li>
+          <li><strong>RATCHET</strong> — a <strong>per-step</strong> editor. Drag a cell up or down to set <span class="ui">×1</span>–<span class="ui">×8</span> re-triggers, subdividing that step into evenly-spaced hits. Hat rolls and snare buzzes. Greyed out on a POLY lane with ARP on, since the arp does the subdividing.</li>
           <li><strong>VEL</strong> — a <strong>per-step velocity</strong> editor (1–127). Drag a cell to set how hard that step hits: a loud step is an accent, a quiet one a ghost note. This is standard MIDI velocity, so every hosted synth and drum responds to it. GROOVE shapes on top.</li>
           <li><strong>CHANNEL</strong> — the <strong>MIDI channel (1–16)</strong> this lane sends its notes on to the track's instrument. Tap it and the 16 cells become a channel picker; the button shows the current channel and lights when it's anything but <strong>1</strong>, the default. In <span class="ui">DRUMS</span> mode the picker follows the selected <strong>SOUND</strong>, so each drum sound can send on its own channel.</li>
           <li><strong>NOTE</strong> — <span class="ui">DRUMS</span> only, sitting to the right of CHANNEL: the <strong>MIDI note</strong> the selected <strong>SOUND</strong> sends to the track's instrument, so you can line each lane up with whatever pad your drum plug-in maps. It's a <strong>two-stage palette</strong> across the step surface — tap an <strong>octave</strong> first (<span class="ui">OCT −1</span> … <span class="ui">OCT 9</span>, the full MIDI range, with octaves 2 and 3 flagged as the <span class="ui">GM KIT</span> and <span class="ui">GM PERC</span> ranges), then the <strong>semitone</strong> (<span class="ui">C</span> … <span class="ui">B</span>). In the second stage a <span class="ui">‹ BACK</span> cell on the far left returns to the octave list, and <span class="ui">OCT −</span> / <span class="ui">OCT +</span> cells bracket the twelve notes so you can shift octave without leaving the note view. General MIDI drum names (Kick, Snare, CH, OH, Clap, Tom, Crash, Ride…) ride along as labels, so the standard kit notes are easy to find. The button shows the current note — <span class="ui">C2</span> — and lights when it's moved off that sound's GM default. Each sound keeps its own note.</li>
@@ -631,8 +631,8 @@
 
         <h4>Buttons (NOTES)</h4>
         <ul>
-          <li><strong>ARP</strong> — an <strong>arpeggiator overlay</strong> that layers on top of whatever note source is chosen; it does <em>not</em> replace it. <span class="ui">OFF · UP · DOWN · UP-DN · DN-UP · RANDOM</span>. When on, the note source becomes the arp's <strong>moving root</strong> and the CHORD's tones are cycled across the steps — so you can arpeggiate a MANUAL line, a WALK or a TURING line. In MONO it's a classic single-note arpeggio; in POLY it tracks each arp note as a chord. Its slider is <strong>OCTS</strong> (1–4).</li>
-          <li><strong>CHORD</strong> — shown when the lane is POLY <em>or</em> ARP is on. The chord shape built on each root: the <strong>diatonic</strong> voicings <span class="ui">DIA</span> (triad), <span class="ui">DIA7</span> (seventh) and <span class="ui">DIA9</span> (ninth), which are always in key with the quality following the scale; plus the fixed "planing" shapes <span class="ui">MAJ · MIN · MAJ7 · MIN7 · DOM7 · SUS2 · SUS4 · 5TH</span>.</li>
+          <li><strong>ARP</strong> <em>(POLY lanes only)</em> — a classic arpeggiator: <span class="ui">OFF · UP · DOWN · UP-DN · DN-UP · RANDOM</span>. Each step's chord — its root from ALGO, PITCH and PROG, shaped by CHORD and INV — becomes the <strong>held notes</strong>, and the arp plays them one at a time for as long as the chord is held. See <a href="#arp">ARP — the arpeggiator</a> below.</li>
+          <li><strong>CHORD</strong> <em>(POLY lanes only)</em> — the chord each step plays, and the notes ARP arpeggiates. The chord shape built on each root: the <strong>diatonic</strong> voicings <span class="ui">DIA</span> (triad), <span class="ui">DIA7</span> (seventh) and <span class="ui">DIA9</span> (ninth), which are always in key with the quality following the scale; plus the fixed "planing" shapes <span class="ui">MAJ · MIN · MAJ7 · MIN7 · DOM7 · SUS2 · SUS4 · 5TH</span>.</li>
           <li><strong>PROG</strong> — a <strong>harmonic-progression overlay</strong> that moves the harmony through a chord sequence, <strong>one chord per loop</strong>. In POLY it becomes a chord progression; in MONO the melodic line follows each chord in turn. See below.</li>
           <li><strong>PROG ALGO</strong> — <em>how</em> the progression is applied to your line: <span class="ui">TRANSPOSE · REHARM · GUIDE · SMOOTH</span>. See <a href="#prog-algo">PROG ALGO</a> below.</li>
           <li><strong>INV</strong> — POLY chord inversion: <span class="ui">ROOT · 1ST · 2ND · 3RD</span>, lifting the lowest chord tones an octave. Same notes, different voicing and bass note — handy for smoother voice-leading through a progression. Disabled on a MONO lane.</li>
@@ -680,6 +680,26 @@
         </ul>
         <div class="callout note">
           <strong>Block-chord pads: stay on TRANSPOSE.</strong> On a POLY lane the other three can build a different chord from the one the progression names when every step sits on the root — see <a href="#poly-model">9.3 POLY — A Chord per Step</a>.
+        </div>
+
+        <h4 id="arp">ARP — the arpeggiator</h4>
+        <p>On a <strong>POLY</strong> lane, ARP turns each step's chord into an arpeggio. Think of it as a player holding the chord down on an arpeggiator: the chord is the held notes, spread over <strong>OCTS</strong> octaves, and the arp plays them one at a time, in the ARP mode's order, for as long as the chord is held. ARP and CHORD are hidden on MONO lanes.</p>
+        <ul>
+          <li><strong>GATE sets how long the chord is held.</strong> GATE is a share of the time until the next chord, so <strong>HOLD</strong> (or near 100 %) runs the arp right up to the next chord, and a lower GATE plays a short burst and stops. An empty step holds nothing.</li>
+          <li><strong>Each new chord restarts the pattern</strong> from its first note. <strong>TIE</strong> a step into the next chord to keep the hand down: the arp carries on and moves to the new notes without restarting.</li>
+          <li><strong>The notes take the chord step's</strong> VELOCITY and GROOVE, and every one stays in the Scale and Key. RANDOM never plays the same note twice in a row; UP-DN and DN-UP don't repeat the top and bottom notes.</li>
+          <li><strong>SIDECHAIN</strong> and a GATE-synced LFO trigger once, on the chord, not on every arp note. <strong>RATCHET</strong> is greyed out while ARP is on.</li>
+        </ul>
+        <table class="param-table">
+          <thead><tr><th>Slider</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><strong>OCTS</strong></td><td>How many octaves the held chord spans, 1–4.</td></tr>
+            <tr><td><strong>RATE</strong></td><td>How fast the arp plays: <span class="ui">1/4 · 1/8 · 1/8T · 1/16 · 1/16T · 1/32</span>. Locked to the tempo, not to the lane's DIV/MULT, so arps on different tracks line up.</td></tr>
+            <tr><td><strong>ARP GATE</strong></td><td>The length of each arp note, 5–100 % of the RATE. Low is staccato; high is legato.</td></tr>
+          </tbody>
+        </table>
+        <div class="callout tip">
+          <strong>Rhythm and arp work together.</strong> Four-on-the-floor STEPS, a DIA7 chord, ARP UP at 1/16 and GATE on HOLD gives four arp notes per beat, restarting on every kick. TIE the steps together and the arp runs on across the beats instead. Add a progression and it walks through the changes.
         </div>
 
         <h4>PITCH editor and DICE</h4>
@@ -897,7 +917,6 @@
           <li><strong>Start from the base note</strong>, moved by <strong>OCTAVE</strong>.</li>
           <li><strong>The note ALGO adds a pitch offset</strong> for this step — the value you drew in MANUAL, or a generated offset in semitones from the base note.</li>
           <li><strong>PROG applies the current chord</strong>, if a progression is on — transposing the line to the chord's root, or snapping notes to its tones, as <strong>PROG ALGO</strong> says. See <a href="#prog-algo-model">9.5 PROG ALGO — Four Ways to Follow the Changes</a>.</li>
-          <li><strong>ARP overlays</strong>, if ARP is on: the CHORD's tones are cycled across the steps on top of the line from stage 3, giving a classic arpeggio.</li>
           <li><strong>Snap to the global Scale and Key</strong> — and that's the note that plays.</li>
         </ol>
         <p>GATE, velocity, TIE and RATCHET then shape how long it lasts, how hard it hits, and how it joins the next note.</p>
@@ -905,14 +924,15 @@
 
         <h3 id="poly-model">9.3 POLY — A Chord per Step</h3>
         <p>On a POLY lane, each firing step plays a chord: a root note plus the notes stacked on top by the CHORD setting.</p>
-        <p>Stages 1–5 are identical to MONO — they produce the chord's <strong>root</strong> for this step, already snapped into key. Then:</p>
-        <ol start="6">
+        <p>Stages 1–4 are identical to MONO — they produce the chord's <strong>root</strong> for this step, already snapped into key. Then:</p>
+        <ol start="5">
           <li><strong>CHORD builds the stack</strong> on that root, and <strong>INV</strong> applies the inversion.
             <ul>
               <li><strong>Diatonic</strong> (DIA / DIA7 / DIA9) stacks notes <em>by scale degree</em> — root, 3rd, 5th and so on — so the chord <strong>quality</strong> (major, minor, diminished) is chosen automatically to fit the key. Always in key.</li>
               <li><strong>Fixed "planing" shapes</strong> (MAJ, MIN, MAJ7, SUS4, 5TH…) stack fixed intervals, giving the same shape on every root. These can sit outside the key — a deliberate colour.</li>
             </ul>
           </li>
+          <li><strong>ARP</strong>, if it's on, holds that chord and plays its notes one at a time instead of together — see <a href="#arp">ARP — the arpeggiator</a>.</li>
         </ol>
         <p>INV lifts the lowest tones an octave: the same chord with a different bass note, for smoother voice-leading.</p>
         <p>The key thing: with the diatonic shapes, Dario chooses each chord's quality for you from the scale. On the second degree of a major scale it builds a <strong>minor</strong> chord, on the fifth a <strong>major</strong> chord — exactly what a musician would do by hand.</p>
@@ -937,7 +957,7 @@
             <tr><td><strong>What plays</strong></td><td>One note per step</td><td>A chord per step</td></tr>
             <tr><td><strong>What PROG does</strong></td><td>Moves the melodic line onto each bar's chord — transposed, or snapped to its tones, per PROG ALGO</td><td>Changes the chord each bar</td></tr>
             <tr><td><strong>Typical use</strong></td><td>Basslines, moving leads that follow the changes</td><td>Pads, chord stabs, comping</td></tr>
-            <tr><td><strong>CHORD setting</strong></td><td>Sets the tones ARP cycles, and the tones REHARM / GUIDE / SMOOTH snap to</td><td>Picks the diatonic voicing (DIA / DIA7 / DIA9)</td></tr>
+            <tr><td><strong>CHORD setting</strong></td><td>Not shown — CHORD and ARP are POLY-only</td><td>Picks the diatonic voicing (DIA / DIA7 / DIA9) — and the notes ARP plays</td></tr>
           </tbody>
         </table>
         <div class="callout note">
@@ -1018,7 +1038,7 @@
         <h3 id="pipeline">Quick reference — the processing order</h3>
         <p>The whole model on one page — the three independent layers at the top, then the exact order Dario applies to each firing step, followed through with a worked example in <strong>Key A, Natural Minor</strong>:</p>
         <figure class="manual-figure">
-          <img src="images/dario-note-pipeline.svg" alt="A layered diagram of Dario's note pipeline. At the top, three independent layers: WHEN (the STEPS page — which steps fire and how long the loop is), WHAT PITCH (the NOTES page — which note each firing step plays and how it follows the chords via PROG and PROG ALGO), and HOW IT'S VOICED (MONO or POLY). Below, a four-stage pitch stack accumulating semitone offsets with a running MIDI value: stage 1 base note plus OCTAVE gives 72 (C5); stage 2 adds the note-ALGO per-step offset of +3 giving 75 (D#5); stage 3 applies the progression one of four PROG ALGO ways — TRANSPOSE adds the chord root, REHARM snaps every step to the nearest chord tone, GUIDE snaps only steps 1, 5, 9 and 13, SMOOTH snaps every step then shifts the bar by octaves toward the previous bar — and in this example TRANSPOSE adds +7 giving 82 (A#5); stage 4 adds the ARP chord tone, here +0. Stage 5 snaps to the global Scale and Key, shown as a twelve-semitone ruler with the seven notes of A natural minor lit — 82 (A#) sits exactly between A and B, so the tie rounds down to 81 (A5). Stage 6 branches: MONO plays that single note 81 (A5), while POLY stacks a diatonic chord on it — 81 A, 84 C, 88 E — which INV 1 then rotates to 84 C, 88 E, 93 A. Stage 7 applies GATE, velocity, GROOVE, RATCHET and TIE to shape playback. Two closing notes: one shared Scale and Key means four tracks never clash, and LENGTH and DIV/MULT set the harmonic rhythm, so the same progression with different STEPS or PROG ALGO gives related, interlocking parts.">
+          <img src="images/dario-note-pipeline.svg" alt="A layered diagram of Dario's note pipeline. At the top, three independent layers: WHEN (the STEPS page — which steps fire and how long the loop is), WHAT PITCH (the NOTES page — which note each firing step plays and how it follows the chords via PROG and PROG ALGO), and HOW IT'S VOICED (MONO or POLY). Below, a three-stage pitch stack accumulating semitone offsets with a running MIDI value: stage 1 base note plus OCTAVE gives 72 (C5); stage 2 adds the note-ALGO per-step offset of +3 giving 75 (D#5); stage 3 applies the progression one of four PROG ALGO ways — TRANSPOSE adds the chord root, REHARM snaps every step to the nearest chord tone, GUIDE snaps only steps 1, 5, 9 and 13, SMOOTH snaps every step then shifts the bar by octaves toward the previous bar — and in this example TRANSPOSE adds +7 giving 82 (A#5). Stage 4 snaps to the global Scale and Key, shown as a twelve-semitone ruler with the seven notes of A natural minor lit — 82 (A#) sits exactly between A and B, so the tie rounds down to 81 (A5). Stage 5 branches: MONO plays that single note 81 (A5), while POLY stacks a diatonic chord on it — 81 A, 84 C, 88 E — which INV 1 then rotates to 84 C, 88 E, 93 A; with ARP on (here UP at 1/16) that chord is held for GATE and played one note at a time: 84 C, 88 E, 93 A, 84 C, 88 E. CHORD and ARP are POLY-only. Stage 6 applies GATE, velocity, GROOVE, RATCHET and TIE to shape playback. Two closing notes: one shared Scale and Key means four tracks never clash, and LENGTH and DIV/MULT set the harmonic rhythm, so the same progression with different STEPS or PROG ALGO gives related, interlocking parts.">
           <figcaption>One firing step, end to end: rhythm, pitch and voicing are decided independently, PROG ALGO sets how the line follows each chord, offsets accumulate in semitones, and everything is forced into the global Scale and Key before it sounds.</figcaption>
         </figure>
         <p>The same order in words:</p>
@@ -1030,10 +1050,9 @@
             <tr><td>1</td><td>Base note + <strong>OCTAVE</strong></td></tr>
             <tr><td>2</td><td>+ note-ALGO per-step offset (MANUAL / WALK / TURING / EUCLID / TECHNO)</td></tr>
             <tr><td>3</td><td><strong>PROG</strong>, applied by <strong>PROG ALGO</strong> (current degree resolved via the harmonic parent):<br>TRANSPOSE — + the chord's root offset<br>REHARM — every step snapped to the nearest chord tone<br>GUIDE — steps 1 · 5 · 9 · 13 snapped to the nearest chord tone<br>SMOOTH — every step snapped, then the bar shifted by octaves toward the previous bar</td></tr>
-            <tr><td>4</td><td>+ ARP offset (this step's chord tone, if ARP is on)</td></tr>
-            <tr><td>5</td><td><strong>Snap</strong> to Scale + Key (nearest in-scale note; ties round down)</td></tr>
-            <tr><td>6</td><td>MONO plays that note; POLY builds the CHORD on it, then applies INV</td></tr>
-            <tr><td>7</td><td>GATE, velocity, GROOVE, RATCHET and TIE shape playback</td></tr>
+            <tr><td>4</td><td><strong>Snap</strong> to Scale + Key (nearest in-scale note; ties round down)</td></tr>
+            <tr><td>5</td><td>MONO plays that note; POLY builds the CHORD on it, then applies INV — and with ARP on, holds that chord for GATE and plays it one note at a time at the ARP RATE</td></tr>
+            <tr><td>6</td><td>GATE, velocity, GROOVE, RATCHET and TIE shape playback</td></tr>
           </tbody>
         </table>
       </section>
@@ -1108,7 +1127,7 @@
         <h4>BUILT-IN</h4>
         <ul>
           <li><strong>Mixer</strong> (track LFOs) — Volume, Pan, FX 1 Send, FX 2 Send. These drive the track's real PERFORM sliders, which you'll see move.</li>
-          <li><strong>Sequencer</strong> (track LFOs) — the generator controls for that track's current setup, so the list changes with the mode: <strong>GRIDS</strong> → X / Y / Chaos; <strong>EUCLID</strong> → Pulses / Rotate; <strong>PROB</strong> → Chance; <strong>WALK</strong> → Range / Gravity; <strong>TURING</strong> → Range / Change; <strong>TECHNO</strong> → Gravity / Jump; notes-<strong>EUCLID</strong> → Count / Rotate. <strong>GATE</strong> and <strong>Velocity</strong> are always available — Velocity scales every note the track emits, to its own instrument <em>and</em> its MIDI Out, so a slow LFO can swell or duck the dynamics. On a MONO or POLY lane you also get the <strong>pitch and harmony movers</strong>: <strong>Octave</strong> and <strong>Arp Mode</strong> always, <strong>Prog Algo</strong> while a progression is on, <strong>Arp Octaves</strong> once ARP is on, and <strong>Inversion</strong> on POLY. The clock and rhythm controls are here too: <strong>Div/Mult</strong>, <strong>Play Dir</strong>, <strong>Groove</strong>, <strong>Length</strong>, <strong>Ratchet</strong> and, with a progression on, <strong>Prog Preset</strong>. On a DRUMS track the list opens with the six sounds, each with its own Div/Mult, Play Dir, Groove, Length and Ratchet — see <a href="#sequence-the-sequencer">7.8 Sequencing the Sequencer</a>. When each change lands is covered in <a href="#modulating-seq">7.7 Modulating the Generators</a>.</li>
+          <li><strong>Sequencer</strong> (track LFOs) — the generator controls for that track's current setup, so the list changes with the mode: <strong>GRIDS</strong> → X / Y / Chaos; <strong>EUCLID</strong> → Pulses / Rotate; <strong>PROB</strong> → Chance; <strong>WALK</strong> → Range / Gravity; <strong>TURING</strong> → Range / Change; <strong>TECHNO</strong> → Gravity / Jump; notes-<strong>EUCLID</strong> → Count / Rotate. <strong>GATE</strong> and <strong>Velocity</strong> are always available — Velocity scales every note the track emits, to its own instrument <em>and</em> its MIDI Out, so a slow LFO can swell or duck the dynamics. On a MONO or POLY lane you also get the <strong>pitch and harmony movers</strong>: <strong>Octave</strong> always, <strong>Prog Algo</strong> while a progression is on, and on a POLY lane <strong>Arp Mode</strong>, <strong>Arp Octaves</strong> (once ARP is on) and <strong>Inversion</strong>. The ARP's RATE and ARP GATE aren't modulation targets yet. The clock and rhythm controls are here too: <strong>Div/Mult</strong>, <strong>Play Dir</strong>, <strong>Groove</strong>, <strong>Length</strong>, <strong>Ratchet</strong> and, with a progression on, <strong>Prog Preset</strong>. On a DRUMS track the list opens with the six sounds, each with its own Div/Mult, Play Dir, Groove, Length and Ratchet — see <a href="#sequence-the-sequencer">7.8 Sequencing the Sequencer</a>. When each change lands is covered in <a href="#modulating-seq">7.7 Modulating the Generators</a>.</li>
           <li><strong>Parameter Lock</strong> — toggles one of that track's six <a href="#param-locks">lock lanes</a> on and off as the LFO crosses its midpoint, so a slow LFO can gate whole lanes of per-step automation in and out. LFO A / B offer <strong>FX Parameter Lock</strong> instead, for the FX track's lanes. (High means bypassed, matching the mute convention.)</li>
           <li><strong>Sidechain</strong> (every LFO, because the ducker is global) — Depth, Attack, Hold, Release. It drives the live setting whether or not the sidechain is switched on. See <a href="#sidechain">6.4 Sidechain</a>.</li>
         </ul>
